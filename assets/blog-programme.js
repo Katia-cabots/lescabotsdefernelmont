@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-026
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -30,6 +30,7 @@
     {"fichier": "blog-desensibiliser-chien-bruits.html", "date": "2027-01-11", "titre": "Habituer son chien aux bruits forts, pas à pas", "resume": "La méthode de désensibilisation, expliquée simplement, pour préparer dès maintenant les orages et le prochain Nouvel An."},
     {"fichier": "blog-consoler-chien-qui-a-peur.html", "date": "2027-01-18", "titre": "Faut-il consoler un chien qui a peur ?", "resume": "« Si tu le rassures, tu renforces sa peur. » Cette phrase revient souvent. Elle est fausse, et voici pourquoi."},
     {"fichier": "blog-signaux-stress-chien.html", "date": "2027-01-25", "titre": "Les signaux de stress du chien : apprendre à les lire", "resume": "Bâillement, léchage de truffe, regard détourné : votre chien vous parle bien avant de trembler ou de fuir."},
+    {"fichier": "blog-saint-valentin-chien-amour.html", "date": "2027-02-08", "titre": "Saint-Valentin : mon chien, cet amour inconditionnel", "resume": "Il ne nous offre jamais de fleurs et monopolise parfois le canapé. Pourtant, notre chien occupe une place immense dans notre cœur."},
     {"fichier": "blog-chien-tire-laisse.html", "date": "2026-11-15", "titre": "Pourquoi mon chien tire-t-il en laisse ?", "resume": "Comprendre pourquoi un chien tire et comment y remédier pas à pas, sans bras de fer."},
     {"fichier": "blog-chien-aboie.html", "date": "2026-11-15", "titre": "Mon chien aboie sans arrêt : pourquoi, et que faire ?", "resume": "Les 4 grandes causes d'aboiement et des pistes concrètes selon la cause."},
     {"fichier": "blog-socialiser-chiot.html", "date": "2026-11-15", "titre": "Comment bien socialiser son chiot : le guide étape par étape", "resume": "La période sensible, ce qu'il faut lui faire rencontrer, et les erreurs à éviter."},

@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-026 — 22/12/2026 — Article « Saint-Valentin : mon chien, cet amour inconditionnel »
+
+- Nouvel article du blog public, texte fourni par Hélène, programmé le **lundi 8 février 2027** (dernier lundi avant la Saint-Valentin, rythme d'un article par semaine). Page `blog-saint-valentin-chien-amour.html` (données structurées Article et fil d'Ariane, image d'illustration du site 093 avec la mention « Photo d'illustration », « À lire aussi » : signaux de stress, vie de famille, éducation positive, importance de l'éducation). Ajouté à la liste `assets/blog-programme.js` : il s'importera dans l'éditeur du blog public avec les 14 autres (bouton « Importer les articles »).
+- Seul changement au texte : « Dimanche prochain » devient « La semaine prochaine » (les articles paraissent le lundi).
+- Tests : redirigé vers le blog avant le 08/02/2027, affiché à partir de cette date (horloge simulée), aucun débordement à 360 px.
+
 ## V10-025 — 22/12/2026 — Blog public modifiable dans l'admin (deux sous-onglets)
 
 - **Onglet Blog de l'admin (Admin ET Super Admin) : deux sous-onglets** (règle d'Hélène pour tous ses sites) :
