@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-031
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -24,9 +24,9 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, collection, getDocs, serverTimestamp, Timestamp
-} from "./firebase-config.js?v=V10-030";
-import { versJson, depuisJson, chiffrer, dechiffrer, LONGUEUR_MIN_PHRASE } from "./sauvegarde-coeur.js?v=V10-030";
-import { VERSION_SITE } from "./version.js?v=V10-030";
+} from "./firebase-config.js?v=V10-031";
+import { versJson, depuisJson, chiffrer, dechiffrer, LONGUEUR_MIN_PHRASE } from "./sauvegarde-coeur.js?v=V10-031";
+import { VERSION_SITE } from "./version.js?v=V10-031";
 
 export const COLLECTIONS_SAUVEGARDE = [
   'membres', 'groupes', 'presences', 'abonnements', 'annulations', 'confirmations', 'exceptions_horaire',

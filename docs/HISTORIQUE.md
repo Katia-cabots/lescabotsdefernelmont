@@ -1,5 +1,9 @@
 # Historique des versions
 
+## V10-031 — 22/12/2026 — Alerte de fin d'articles aussi pour l'Admin
+
+- Le bandeau « plus que N articles programmés » s'affiche maintenant pour l'Admin (Katia) ET le Super Admin (choix d'Hélène : ne pas tout gérer seule). Testé à 375 px, sans débordement.
+
 ## V10-030 — 22/12/2026 — Articles d'avril-mai, alerte de fin de stock
 
 - **5 nouveaux articles** (rédigés par l'autre IA avec le prompt `docs/PROMPT-REDACTION-ARTICLES.md`, légère passe anti-tics : « également », « davantage », « progressivement », « Apprenez à » réduits ; dates décalées d'une semaine car le 05/04 était déjà pris) :

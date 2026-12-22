@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-031
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,7 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-030";
+} from "./firebase-config.js?v=V10-031";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
@@ -285,7 +285,7 @@ export function initialiserBlogPublic(identifiant) {
 // ==========================================================================
 // V10-030 — ALERTE « BIENTÔT PLUS D'ARTICLES » (règle d'Hélène, tous ses sites)
 // --------------------------------------------------------------------------
-// Pour le Super Admin seulement : un bandeau s'affiche quand le dernier
+// V10-031 : pour l'Admin ET le Super Admin (choix d'Hélène) : un bandeau s'affiche quand le dernier
 // article programmé du blog public paraît dans moins de SEMAINES_MIN
 // semaines (ou s'il n'y a plus d'article à venir). Les articles retirés et
 // les brouillons ne comptent pas.
