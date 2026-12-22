@@ -1,5 +1,16 @@
 # Historique des versions
 
+## V10-029 — 22/12/2026 — 5 articles de mars 2027
+
+- Textes fournis par Hélène, réécrits avec sa skill « réécriture sans motifs d'IA » (mêmes sujets, même humour, conseils concrets ajoutés, 2 à 3 liens internes par article), un article par semaine :
+  - lundi 08/03 : « Reprendre les activités avec son chien au printemps » ;
+  - lundi 15/03 : « Éduquer son chiot : les bonnes habitudes dès le début » ;
+  - lundi 22/03 : « Printemps et chien : les dangers à ne pas sous-estimer » ;
+  - dimanche 28/03 : « Pâques avec son chien : une fête sans mauvaise surprise » (jour de Pâques 2027) ;
+  - lundi 05/04 : « Comprendre son chien : quand son corps nous parle ».
+- Ordre et annonces de fin d'article adaptés au rythme hebdomadaire (le langage du corps passe après Pâques). Pas d'image (à ajouter dans l'éditeur).
+- Tests : les 10 articles de février-mars cachés la veille et visibles le jour même, aucun débordement à 360 px.
+
 ## V10-028 — 22/12/2026 — Articles de février réécrits sans tics d'IA
 
 - Les 5 articles de février 2027 sont réécrits avec la skill d'Hélène « réécriture sans motifs d'IA » : mêmes sujets, même humour, mêmes dates. Retirés : « constitue », « il ne s'agit pas de… », énumérations par trois systématiques, paragraphes d'une phrase en rafale, morales de fin de paragraphe, « votre compagnon » répété. Ajoutés : conseils concrets (durées de séance, rappel en 5 étapes, règles d'or, sel de déneigement, xylitol, test de la caresse, aménagements pour chien âgé) et 3 à 5 liens internes par article (cours, cours d'essai offert, contact, articles liés). Descriptions Google réécrites (sans « Découvrez »), 155 caractères maximum.

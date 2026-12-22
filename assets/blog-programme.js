@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-028
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -35,6 +35,11 @@
     {"fichier": "blog-saint-valentin-amour-chien.html", "date": "2027-02-14", "titre": "Saint-Valentin : mon chien, cet amour inconditionnel", "resume": "Pas de fleurs ni de restaurant, mais une vraie complicité. Pour la Saint-Valentin, comment aimer votre chien comme il en a besoin, au quotidien."},
     {"fichier": "blog-apprendre-rappel-chien.html", "date": "2027-02-22", "titre": "Pourquoi mon chien ne revient-il pas quand je l'appelle ?", "resume": "Votre chien ne revient pas quand vous l'appelez ? Pourquoi, et comment travailler le rappel étape par étape, avec patience, récompenses et une longe."},
     {"fichier": "blog-accompagner-chien-senior.html", "date": "2027-03-01", "titre": "Mon chien vieillit, mais notre histoire continue", "resume": "Museau blanchi, siestes plus longues : comment adapter les promenades, les jeux et la maison pour que votre chien âgé reste actif et à l'aise."},
+    {"fichier": "blog-reprise-activites-chien-printemps.html", "date": "2027-03-08", "titre": "Reprendre les activités avec son chien au printemps", "resume": "Après un hiver plus calme, comment reprendre les longues balades et le sport avec votre chien sans le blesser : durées, signes de fatigue, équipement."},
+    {"fichier": "blog-education-chiot-premieres-habitudes.html", "date": "2027-03-15", "titre": "Éduquer son chiot : les bonnes habitudes dès le début", "resume": "Propreté, mordillements, règles de la maison, socialisation : les premières habitudes à donner à votre chiot, avec patience et sans punition."},
+    {"fichier": "blog-dangers-printemps-chien.html", "date": "2027-03-22", "titre": "Printemps et chien : les dangers à ne pas sous-estimer", "resume": "Bulbes et plantes toxiques, tiques, produits de jardin, faune sauvage, guêpes : les dangers du printemps pour votre chien et les bons réflexes."},
+    {"fichier": "blog-paques-avec-son-chien.html", "date": "2027-03-28", "titre": "Pâques avec son chien : une fête sans mauvaise surprise", "resume": "Chocolat, chasse aux œufs et repas de famille : comment fêter Pâques avec votre chien en protégeant sa santé, et lui offrir sa propre chasse."},
+    {"fichier": "blog-comprendre-langage-corporel-chien.html", "date": "2027-04-05", "titre": "Comprendre son chien : quand son corps nous parle", "resume": "Queue, oreilles, bâillements, grognements : apprenez à lire le langage du corps de votre chien pour mieux comprendre ce qu'il ressent."},
     {"fichier": "blog-chien-tire-laisse.html", "date": "2026-11-15", "titre": "Pourquoi mon chien tire-t-il en laisse ?", "resume": "Comprendre pourquoi un chien tire et comment y remédier pas à pas, sans bras de fer."},
     {"fichier": "blog-chien-aboie.html", "date": "2026-11-15", "titre": "Mon chien aboie sans arrêt : pourquoi, et que faire ?", "resume": "Les 4 grandes causes d'aboiement et des pistes concrètes selon la cause."},
     {"fichier": "blog-socialiser-chiot.html", "date": "2026-11-15", "titre": "Comment bien socialiser son chiot : le guide étape par étape", "resume": "La période sensible, ce qu'il faut lui faire rencontrer, et les erreurs à éviter."},
