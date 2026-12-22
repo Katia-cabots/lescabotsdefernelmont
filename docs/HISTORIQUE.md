@@ -1,5 +1,10 @@
 # Historique des versions
 
+## V10-033 — 22/12/2026 — Une semaine différente pour chaque ancien article
+
+- Les 8 articles d'origine datés du même jour (15/11/2026) reçoivent chacun un lundi différent, comme s'ils étaient parus une semaine après l'autre : 26/10 importance de l'éducation, 02/11 éducation positive, 09/11 vie de famille, 16/11 socialiser son chiot, 23/11 tirer en laisse, 30/11 aboiements, 07/12 chien qui a peur, 14/12 cours individuel. Modifié dans `assets/blog-programme.js` et dans les données structurées des pages.
+- Éditeur du blog public : bandeau « Mettre les dates à jour » (Admin et Super Admin) quand la date d'un article d'origine dans l'éditeur ne correspond plus à celle du site. Un clic réaligne ; rien ne change sans ce clic. Les nouveaux articles écrits dans l'admin ne sont jamais touchés.
+
 ## V10-032 — 22/12/2026 — Articles de mai-juin 2027
 
 - 5 articles (rédigés avec le prompt du club, passe anti-tics : « particulièrement » 16 fois, « également » 14, « davantage » 9 retirés ; descriptions sans « Apprenez / Comprenez / Initiez » ; dates décalées d'une semaine, le 10/05 étant déjà pris) :

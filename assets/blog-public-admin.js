@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-032
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-033
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,7 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-032";
+} from "./firebase-config.js?v=V10-033";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
@@ -87,6 +87,7 @@ async function charger() {
   $('listeBlogPublicRetires').innerHTML = retires.length ? retires.map(ligne).join('') : '<div class="empty-state">Aucun article retiré.</div>';
   $('btnVoirBlogPublicRetires').textContent = `Voir les articles retirés du site (${retires.length})`;
   afficherImport();
+  proposerAlignementDates();
 }
 
 // --- Import des articles d'origine (pages blog-xxx.html) -------------------
@@ -320,4 +321,40 @@ export async function verifierStockArticles() {
         : 'Blog public : plus aucun article programmé. Pensez à en préparer de nouveaux.') + '</span>';
     document.querySelector('.tab-bar')?.before(bandeau);
   } catch (e) { /* sans importance */ }
+}
+
+// ==========================================================================
+// V10-033 — DATES DES ARTICLES D'ORIGINE À RÉALIGNER
+// --------------------------------------------------------------------------
+// Quand Claude change dans le code la date de parution d'un article d'origine
+// (page blog-xxx.html déjà importée dans l'éditeur), l'éditeur garde
+// l'ancienne date. Ce bandeau propose de reprendre la date du code, en un
+// clic, pour l'Admin ou le Super Admin. Rien n'est changé sans ce clic.
+// ==========================================================================
+export function proposerAlignementDates() {
+  const z = $('blogPublicImport');
+  if (!z) return;
+  const origine = window.BlogProgramme?.ARTICLES_ORIGINE || [];
+  const ecarts = articles.filter(a => a.statut !== 'supprime' && a.origine === 'page-du-site').map(a => {
+    const code = origine.find(o => o.fichier === a.page);
+    return code && code.date !== a.datePublication ? { a, date: code.date } : null;
+  }).filter(Boolean);
+  document.getElementById('blocAlignerDates')?.remove();
+  if (!ecarts.length) return;
+  const bloc = document.createElement('div');
+  bloc.id = 'blocAlignerDates';
+  bloc.className = 'banner-alert';
+  bloc.style.cssText = 'margin-bottom:12px;';
+  bloc.innerHTML = `<span>${ecarts.length} article(s) ont une nouvelle date de parution sur le site (une semaine différente pour chacun). Mettez l'éditeur à jour pour qu'il affiche les mêmes dates.</span>
+    <button class="btn-sm primary" type="button" id="btnAlignerDates" style="margin-left:8px;">Mettre les dates à jour</button>`;
+  z.after(bloc);
+  $('btnAlignerDates').addEventListener('click', async () => {
+    $('btnAlignerDates').disabled = true;
+    for (const { a, date } of ecarts) {
+      const { id, ...donnees } = a;
+      await setDoc(doc(db, 'blog_public', id), { ...donnees, datePublication: date, dateMaj: serverTimestamp(), majPar: quiSuisJe });
+    }
+    bloc.remove();
+    await charger();
+  });
 }

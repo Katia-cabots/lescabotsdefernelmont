@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-032
+# Projet : Les Cabots de Fernelmont — V10-033
 # Met le sitemap à jour avec les articles du blog public.
 # Lancé chaque jour par GitHub Actions (.github/workflows/sitemap-blog.yml).
 # V10-025 : les articles sont lus dans Firebase (collection blog_public,
