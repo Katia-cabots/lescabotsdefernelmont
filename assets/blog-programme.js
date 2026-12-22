@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -47,7 +47,12 @@
     {"fichier": "blog-education-positive.html", "date": "2026-11-15", "titre": "Éducation positive : pourquoi ça marche mieux ?", "resume": "Ce que dit la science du comportement, et ce que ça change concrètement pour votre chien."},
     {"fichier": "blog-importance-education.html", "date": "2026-11-15", "titre": "Pourquoi bien éduquer son chien est aussi important qu'on le pense", "resume": "Sécurité, sérénité, relation de confiance : ce que l'éducation canine change vraiment."},
     {"fichier": "blog-cours-individuel-comportement.html", "date": "2026-11-15", "titre": "Cours individuel de comportement : pourquoi ça peut tout changer", "resume": "Comment un accompagnement individuel réduit le risque d'accident et prévient l'abandon."},
-    {"fichier": "blog-vie-famille-heureuse.html", "date": "2026-11-15", "titre": "Une vie de famille heureuse avec un chien bien éduqué", "resume": "Moins de stress, plus de complicité : ce que ça change vraiment au quotidien."}
+    {"fichier": "blog-vie-famille-heureuse.html", "date": "2026-11-15", "titre": "Une vie de famille heureuse avec un chien bien éduqué", "resume": "Moins de stress, plus de complicité : ce que ça change vraiment au quotidien."},
+    {"fichier": "blog-regles-education-chien-famille.html", "date": "2027-04-12", "titre": "Éducation canine : toute la famille doit jouer le jeu", "resume": "Votre chien reçoit des consignes différentes selon qui lui parle ? Comment fixer des règles communes en famille : canapé, repas, mots à utiliser."},
+    {"fichier": "blog-chien-creuse-trous-jardin.html", "date": "2027-04-19", "titre": "Pourquoi mon chien creuse-t-il des trous au jardin ?", "resume": "Votre chien transforme le jardin en chantier ? Comprenez pourquoi il creuse et testez des solutions pour préserver votre pelouse et vos plantations."},
+    {"fichier": "blog-rencontres-chiens-promenade.html", "date": "2027-04-26", "titre": "Rencontres entre chiens : faut-il toujours dire bonjour ?", "resume": "Votre chien doit-il saluer tous les chiens qu'il croise ? Comment organiser des rencontres sereines et repérer les signes de malaise."},
+    {"fichier": "blog-apprendre-chien-attendre.html", "date": "2027-05-03", "titre": "Comment apprendre à votre chien à attendre calmement ?", "resume": "Votre chien s'impatiente devant sa gamelle, une porte ou un jouet ? Des exercices courts et progressifs pour lui apprendre à attendre calmement."},
+    {"fichier": "blog-promenade-laisse-detendue.html", "date": "2027-05-10", "titre": "Promener son chien sans se faire emmener en traction", "resume": "Votre chien tire sur sa laisse pendant les promenades ? Des exercices pratiques pour retrouver une marche détendue, sans matériel coercitif."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

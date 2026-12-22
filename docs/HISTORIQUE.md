@@ -1,5 +1,18 @@
 # Historique des versions
 
+## V10-030 — 22/12/2026 — Articles d'avril-mai, alerte de fin de stock
+
+- **5 nouveaux articles** (rédigés par l'autre IA avec le prompt `docs/PROMPT-REDACTION-ARTICLES.md`, légère passe anti-tics : « également », « davantage », « progressivement », « Apprenez à » réduits ; dates décalées d'une semaine car le 05/04 était déjà pris) :
+  - 12/04 : « Éducation canine : toute la famille doit jouer le jeu » ;
+  - 19/04 : « Pourquoi mon chien creuse-t-il des trous au jardin ? » ;
+  - 26/04 : « Rencontres entre chiens : faut-il toujours dire bonjour ? » ;
+  - 03/05 : « Comment apprendre à votre chien à attendre calmement ? » ;
+  - 10/05 : « Promener son chien sans se faire emmener en traction ».
+  Créés avec `outils/ajouter_articles.py`.
+- **Liste du blog** : les articles ajoutés dans le code mais pas encore importés dans l'éditeur s'affichent aussi (avant, seuls ceux de Firebase apparaissaient une fois l'import fait) ; un article retiré dans l'admin n'est jamais repris.
+- **Alerte « bientôt plus d'articles »** (règle d'Hélène pour tous ses sites) : bandeau pour le Super Admin quand le dernier article programmé paraît dans moins de 4 semaines, ou qu'il n'y en a plus. Testé à plusieurs dates (horloge simulée) ; jamais affiché à l'Admin.
+- Tests : 47 contrôles du blog public au vert.
+
 ## V10-029 — 22/12/2026 — 5 articles de mars 2027
 
 - Textes fournis par Hélène, réécrits avec sa skill « réécriture sans motifs d'IA » (mêmes sujets, même humour, conseils concrets ajoutés, 2 à 3 liens internes par article), un article par semaine :

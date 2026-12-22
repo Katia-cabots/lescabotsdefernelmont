@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-029
+# Projet : Les Cabots de Fernelmont — V10-030
 # Ajoute des articles au blog public à partir d'un fichier texte au format du
 # « Prompt rédaction articles blog Cabots » (SLUG / DATE / TITRE / DESC /
 # ENBREF / --- / texte en mise en forme simple). Plusieurs articles par

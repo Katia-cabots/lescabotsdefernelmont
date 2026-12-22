@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-029";
+} from "./firebase-config.js?v=V10-030";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-029";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-029";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-029";
-import { initialiserBlogPublic } from "./blog-public-admin.js?v=V10-029";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-030";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-030";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-030";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-030";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-029";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-030";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-029";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-030";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -580,7 +580,7 @@ onAuthStateChanged(auth, async (user) => {
   chargerVideosAdmin();
   chargerPartenairesAdmin();
   // V10-006 : rappel de sauvegarde mensuelle (Super Admin uniquement).
-  if (estHeleneL) { verifierRappelSauvegarde(); initialiserSauvegarde(); initialiserGoogleBusiness(); }
+  if (estHeleneL) { verifierRappelSauvegarde(); initialiserSauvegarde(); initialiserGoogleBusiness(); verifierStockArticles(); }
   initialiserBlogPublic(estHeleneL ? 'super admin' : 'admin'); // V10-025 : Admin ET Super Admin
   // V10-004 : convention d'utilisation à signer par l'Admin (fenêtre
   // bloquante tant que la dernière version n'est pas signée).

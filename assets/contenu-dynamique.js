@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,7 +10,7 @@
 // 'contenu_site'), sinon garde le texte par défaut déjà présent dans le
 // HTML. Lecture seule, publique, aucune connexion requise.
 // ==========================================================================
-import { db, collection, getDocs } from "./firebase-config.js?v=V10-029";
+import { db, collection, getDocs } from "./firebase-config.js?v=V10-030";
 
 (async () => {
   try {

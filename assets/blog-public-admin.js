@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,7 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-029";
+} from "./firebase-config.js?v=V10-030";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
@@ -280,4 +280,44 @@ export function initialiserBlogPublic(identifiant) {
   quiSuisJe = identifiant || 'admin';
   $('btnNouvelArticlePublic')?.addEventListener('click', () => ouvrirEditeur(null));
   $('btnVoirBlogPublicRetires')?.addEventListener('click', () => $('listeBlogPublicRetires').classList.toggle('hidden'));
+}
+
+// ==========================================================================
+// V10-030 — ALERTE « BIENTÔT PLUS D'ARTICLES » (règle d'Hélène, tous ses sites)
+// --------------------------------------------------------------------------
+// Pour le Super Admin seulement : un bandeau s'affiche quand le dernier
+// article programmé du blog public paraît dans moins de SEMAINES_MIN
+// semaines (ou s'il n'y a plus d'article à venir). Les articles retirés et
+// les brouillons ne comptent pas.
+// ==========================================================================
+const SEMAINES_MIN = 4;
+
+export async function verifierStockArticles() {
+  try {
+    const snap = await getDocs(collection(db, 'blog_public'));
+    const pages = new Set();
+    const dates = [];
+    snap.docs.forEach(d => {
+      const x = d.data();
+      pages.add(x.page);
+      if (x.statut === 'publie') dates.push(x.datePublication);
+    });
+    (window.BlogProgramme?.ARTICLES_ORIGINE || []).forEach(a => { if (!pages.has(a.fichier)) dates.push(a.date); });
+    const auj = R.aujourdhui();
+    const futurs = dates.filter(d => d > auj).sort();
+    const dernier = futurs[futurs.length - 1] || null;
+    const limite = new Date(auj + 'T12:00:00');
+    limite.setDate(limite.getDate() + SEMAINES_MIN * 7);
+    const limiteIso = limite.toISOString().slice(0, 10);
+    if (dernier && dernier >= limiteIso) return;
+    const bandeau = document.createElement('div');
+    bandeau.id = 'bandeauStockArticles';
+    bandeau.className = 'banner-alert';
+    bandeau.style.cssText = 'margin:0 0 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;';
+    bandeau.innerHTML = '<span><i class="ico ico-file-text" aria-hidden="true"></i> ' +
+      (dernier
+        ? `Blog public : plus que ${futurs.length} article(s) programmé(s), le dernier paraît le ${R.dateLisible(dernier)}. Pensez à en préparer de nouveaux.`
+        : 'Blog public : plus aucun article programmé. Pensez à en préparer de nouveaux.') + '</span>';
+    document.querySelector('.tab-bar')?.before(bandeau);
+  } catch (e) { /* sans importance */ }
 }

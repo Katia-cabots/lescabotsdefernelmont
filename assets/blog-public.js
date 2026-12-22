@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-029
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-030
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -17,7 +17,7 @@
 // Si Firebase ne répond pas, le site retombe sur la liste de secours de
 // blog-programme.js et sur le texte écrit dans les pages d'origine.
 // ==========================================================================
-import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-029";
+import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-030";
 
 const BP = window.BlogProgramme;
 const R = window.BlogRendu;
@@ -32,9 +32,15 @@ function versEntree(id, d) {
   };
 }
 
+// V10-030 : liste Firebase + articles de la liste de secours pas encore
+// importés dans l'éditeur (ajoutés par Claude dans le code). Un article
+// retiré du site dans l'admin ("supprime") n'est jamais repris.
 async function chargerListe() {
-  const snap = await getDocs(query(collection(db, 'blog_public'), where('statut', '==', 'publie')));
-  return snap.docs.map(d => versEntree(d.id, d.data()));
+  const snap = await getDocs(query(collection(db, 'blog_public'), where('statut', 'in', ['publie', 'supprime'])));
+  const connus = new Set(snap.docs.map(d => d.data().page));
+  const publies = snap.docs.filter(d => d.data().statut === 'publie').map(d => versEntree(d.id, d.data()));
+  const pasImportes = (BP.ARTICLES_ORIGINE || []).filter(a => !connus.has(a.fichier));
+  return publies.concat(pasImportes);
 }
 
 function majMeta(nom, valeur, attr = 'name') {
