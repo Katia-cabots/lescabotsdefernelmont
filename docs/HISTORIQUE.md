@@ -1,5 +1,17 @@
 # Historique des versions
 
+## V10-036 — 23/12/2026 — Articles de juillet-août 2027
+
+- 5 articles :
+  - 19/07 : « Feux d'artifice : aider votre chien à surmonter sa peur » (avant la fête nationale du 21/07) ;
+  - 02/08 : « Pourquoi votre chien a-t-il si peur des orages ? » ;
+  - 09/08 : « Mon chien protège ses jouets : comment réagir ? » ;
+  - 16/08 : « Mon chien saute sur les visiteurs : que faire ? » ;
+  - 23/08 : « Pourquoi votre chien poursuit les vélos et les joggeurs ».
+- L'article sur la terrasse passe du 19/07 au 26/07 pour laisser la place aux feux d'artifice avant le 21/07. Annonces de fin réalignées : enfants (12/07) → feux d'artifice ; feux → terrasse ; terrasse → orages.
+- Passe anti-tics : « également » (16), « particulièrement » (11), « davantage » (5), « véritable » (2) et « compagnon » retirés.
+- Tests : chaque article caché la veille, visible le jour même, 360 px sans débordement (12/12).
+
 ## V10-035 — 23/12/2026 — Point rouge « nouvel article » pour les membres
 
 - Espace membre : le point rouge de l'onglet Blog s'allume aussi quand un article du blog public est paru depuis la dernière visite de l'onglet (avant : seulement les infos membres). Sources : articles publiés dans l'éditeur (Firebase) et pages programmées pas encore importées ; un article retiré n'est jamais signalé. Premier passage d'un membre : seulement les 14 derniers jours.

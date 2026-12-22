@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-035
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-036
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -62,7 +62,12 @@
     {"fichier": "blog-baignade-chien-securite-ete.html", "date": "2027-06-28", "titre": "Baignade avec votre chien : plaisir et sécurité", "resume": "Votre chien aime se baigner ? Préparez ses sorties aquatiques, apprenez-lui à sortir de l'eau et repérez les situations dangereuses."},
     {"fichier": "blog-voyager-chien-voiture-vacances.html", "date": "2027-07-05", "titre": "Partir en vacances avec son chien : réussir le trajet", "resume": "Préparez votre chien aux longs trajets en voiture, organisez les pauses et apprenez à reconnaître les signes d'inconfort pendant le voyage."},
     {"fichier": "blog-enfants-chiens-vacances-scolaires.html", "date": "2027-07-12", "titre": "Enfants et chiens : des vacances heureuses ensemble", "resume": "Pendant les vacances scolaires, apprenez aux enfants à respecter le chien, à reconnaître ses limites et à partager des activités sécurisées."},
-    {"fichier": "blog-chien-calme-terrasse-restaurant.html", "date": "2027-07-19", "titre": "Emmener son chien en terrasse sans stress", "resume": "Apprenez à votre chien à rester tranquille en terrasse grâce à des exercices progressifs et choisissez un environnement adapté à ses besoins."},
+    {"fichier": "blog-chien-calme-terrasse-restaurant.html", "date": "2027-07-26", "titre": "Emmener son chien en terrasse sans stress", "resume": "Apprenez à votre chien à rester tranquille en terrasse grâce à des exercices progressifs et choisissez un environnement adapté à ses besoins."},
+    {"fichier": "blog-chien-peur-feux-artifice.html", "date": "2027-07-19", "titre": "Feux d'artifice : aider votre chien à surmonter sa peur", "resume": "Votre chien redoute les feux d'artifice ? Préparez la soirée du 21 juillet et apprenez à l'accompagner lorsqu'il entend des détonations."},
+    {"fichier": "blog-chien-peur-orages-ete.html", "date": "2027-08-02", "titre": "Pourquoi votre chien a-t-il si peur des orages ?", "resume": "Votre chien anticipe les orages et cherche à se cacher ? Comprenez ses réactions et aménagez son environnement pour l'aider à retrouver son calme."},
+    {"fichier": "blog-chien-protection-ressources.html", "date": "2027-08-09", "titre": "Mon chien protège ses jouets : comment réagir ?", "resume": "Votre chien protège sa gamelle, ses jouets ou ses objets ? Comprenez la protection des ressources et adoptez des réactions sécurisées."},
+    {"fichier": "blog-chien-saute-sur-visiteurs.html", "date": "2027-08-16", "titre": "Mon chien saute sur les visiteurs : que faire ?", "resume": "Votre chien saute sur vos invités ? Apprenez-lui une autre manière de les accueillir avec des exercices progressifs et des règles simples."},
+    {"fichier": "blog-chien-poursuit-velos-joggeurs.html", "date": "2027-08-23", "titre": "Pourquoi votre chien poursuit les vélos et les joggeurs", "resume": "Votre chien réagit aux vélos ou aux joggeurs ? Comprenez ses motivations et travaillez progressivement pour sécuriser vos promenades."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
