@@ -1,5 +1,17 @@
 # Historique des versions
 
+## V10-034 — 23/12/2026 — Articles de juin-juillet 2027
+
+- 5 articles, décalés d'une semaine (le 14/06 était déjà pris par les jeux de flair) :
+  - 21/06 : « Mon chien aboie au moindre bruit : que faire ? » ;
+  - 28/06 : « Baignade avec votre chien : plaisir et sécurité » ;
+  - 05/07 : « Partir en vacances avec son chien : réussir le trajet » ;
+  - 12/07 : « Enfants et chiens : des vacances heureuses ensemble » ;
+  - 19/07 : « Emmener son chien en terrasse sans stress ».
+- Passe anti-tics (« également », « particulièrement », « davantage » retirés), intertitres rétablis, liens internes ajoutés (articles existants, activités, contact).
+- Dernière annonce : le 19/07 tombe deux jours avant la fête nationale ; au lieu d'annoncer un article qui paraîtrait après le 21/07, la fin renvoie vers l'article existant sur les feux d'artifice.
+- Tests : chaque article caché la veille, visible le jour même, 360 px sans débordement (10/10).
+
 ## V10-033 — 22/12/2026 — Une semaine différente pour chaque ancien article
 
 - Les 8 articles d'origine datés du même jour (15/11/2026) reçoivent chacun un lundi différent, comme s'ils étaient parus une semaine après l'autre : 26/10 importance de l'éducation, 02/11 éducation positive, 09/11 vie de famille, 16/11 socialiser son chiot, 23/11 tirer en laisse, 30/11 aboiements, 07/12 chien qui a peur, 14/12 cours individuel. Modifié dans `assets/blog-programme.js` et dans les données structurées des pages.

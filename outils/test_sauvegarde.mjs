@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont — V10-033
+// Projet : Les Cabots de Fernelmont — V10-034
 // Test hors navigateur du cœur de la sauvegarde : aller-retour sans perte,
 // mauvaise phrase refusée, fichier altéré refusé, phrase trop courte refusée.
 // Lancer : node outils/test_sauvegarde.mjs

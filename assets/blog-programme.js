@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-033
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-034
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -58,6 +58,11 @@
     {"fichier": "blog-apprendre-chien-rester-seul.html", "date": "2027-05-31", "titre": "Apprendre à votre chien à rester seul sereinement", "resume": "Votre chien supporte mal vos absences ? Comment préparer vos départs et lui apprendre à rester seul pas à pas, en respectant ses limites."},
     {"fichier": "blog-proteger-chien-premieres-chaleurs.html", "date": "2027-06-07", "titre": "Premières chaleurs : comment protéger votre chien ?", "resume": "Premières chaleurs : horaires de promenade, eau, sol brûlant, voiture et signes du coup de chaleur pour protéger votre chien dès le printemps."},
     {"fichier": "blog-jeux-flair-chien-initiation.html", "date": "2027-06-14", "titre": "Jeux de flair : votre chien a un talent caché", "resume": "Trois jeux de flair faciles à faire à la maison et au jardin, du débutant au chien expérimenté, pour occuper la tête de votre chien."},
+    {"fichier": "blog-chien-aboie-moindre-bruit.html", "date": "2027-06-21", "titre": "Mon chien aboie au moindre bruit : que faire ?", "resume": "Votre chien aboie à chaque bruit ? Identifiez les déclencheurs et travaillez ses réactions avec des exercices progressifs, sans punition."},
+    {"fichier": "blog-baignade-chien-securite-ete.html", "date": "2027-06-28", "titre": "Baignade avec votre chien : plaisir et sécurité", "resume": "Votre chien aime se baigner ? Préparez ses sorties aquatiques, apprenez-lui à sortir de l'eau et repérez les situations dangereuses."},
+    {"fichier": "blog-voyager-chien-voiture-vacances.html", "date": "2027-07-05", "titre": "Partir en vacances avec son chien : réussir le trajet", "resume": "Préparez votre chien aux longs trajets en voiture, organisez les pauses et apprenez à reconnaître les signes d'inconfort pendant le voyage."},
+    {"fichier": "blog-enfants-chiens-vacances-scolaires.html", "date": "2027-07-12", "titre": "Enfants et chiens : des vacances heureuses ensemble", "resume": "Pendant les vacances scolaires, apprenez aux enfants à respecter le chien, à reconnaître ses limites et à partager des activités sécurisées."},
+    {"fichier": "blog-chien-calme-terrasse-restaurant.html", "date": "2027-07-19", "titre": "Emmener son chien en terrasse sans stress", "resume": "Apprenez à votre chien à rester tranquille en terrasse grâce à des exercices progressifs et choisissez un environnement adapté à ses besoins."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
