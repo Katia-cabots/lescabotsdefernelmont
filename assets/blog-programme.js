@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-031
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-032
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -53,6 +53,11 @@
     {"fichier": "blog-rencontres-chiens-promenade.html", "date": "2027-04-26", "titre": "Rencontres entre chiens : faut-il toujours dire bonjour ?", "resume": "Votre chien doit-il saluer tous les chiens qu'il croise ? Comment organiser des rencontres sereines et repérer les signes de malaise."},
     {"fichier": "blog-apprendre-chien-attendre.html", "date": "2027-05-03", "titre": "Comment apprendre à votre chien à attendre calmement ?", "resume": "Votre chien s'impatiente devant sa gamelle, une porte ou un jouet ? Des exercices courts et progressifs pour lui apprendre à attendre calmement."},
     {"fichier": "blog-promenade-laisse-detendue.html", "date": "2027-05-10", "titre": "Promener son chien sans se faire emmener en traction", "resume": "Votre chien tire sur sa laisse pendant les promenades ? Des exercices pratiques pour retrouver une marche détendue, sans matériel coercitif."},
+    {"fichier": "blog-chien-se-roule-mauvaises-odeurs.html", "date": "2027-05-17", "titre": "Pourquoi votre chien adore se rouler dans la boue", "resume": "Votre chien se roule dans la boue et les pires odeurs ? Pourquoi il le fait, comment l'arrêter à temps et quand s'inquiéter, sans gâcher sa balade."},
+    {"fichier": "blog-adolescence-chien-comportement.html", "date": "2027-05-24", "titre": "L'adolescence du chien : où est passé mon adorable chiot ?", "resume": "Votre chien adolescent semble avoir tout oublié ? Ce qui change à cet âge et comment adapter rappel, promenades et exercices sans perdre patience."},
+    {"fichier": "blog-apprendre-chien-rester-seul.html", "date": "2027-05-31", "titre": "Apprendre à votre chien à rester seul sereinement", "resume": "Votre chien supporte mal vos absences ? Comment préparer vos départs et lui apprendre à rester seul pas à pas, en respectant ses limites."},
+    {"fichier": "blog-proteger-chien-premieres-chaleurs.html", "date": "2027-06-07", "titre": "Premières chaleurs : comment protéger votre chien ?", "resume": "Premières chaleurs : horaires de promenade, eau, sol brûlant, voiture et signes du coup de chaleur pour protéger votre chien dès le printemps."},
+    {"fichier": "blog-jeux-flair-chien-initiation.html", "date": "2027-06-14", "titre": "Jeux de flair : votre chien a un talent caché", "resume": "Trois jeux de flair faciles à faire à la maison et au jardin, du débutant au chien expérimenté, pour occuper la tête de votre chien."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

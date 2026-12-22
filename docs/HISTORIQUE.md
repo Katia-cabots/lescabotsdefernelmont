@@ -1,5 +1,15 @@
 # Historique des versions
 
+## V10-032 — 22/12/2026 — Articles de mai-juin 2027
+
+- 5 articles (rédigés avec le prompt du club, passe anti-tics : « particulièrement » 16 fois, « également » 14, « davantage » 9 retirés ; descriptions sans « Apprenez / Comprenez / Initiez » ; dates décalées d'une semaine, le 10/05 étant déjà pris) :
+  - 17/05 : « Pourquoi votre chien adore se rouler dans la boue » ;
+  - 24/05 : « L'adolescence du chien : où est passé mon adorable chiot ? » ;
+  - 31/05 : « Apprendre à votre chien à rester seul sereinement » ;
+  - 07/06 : « Premières chaleurs : comment protéger votre chien ? » ;
+  - 14/06 : « Jeux de flair : votre chien a un talent caché ».
+- Créés avec `outils/ajouter_articles.py` ; chaque article caché la veille et visible le jour même (horloge simulée), 360 px sans débordement.
+
 ## V10-031 — 22/12/2026 — Alerte de fin d'articles aussi pour l'Admin
 
 - Le bandeau « plus que N articles programmés » s'affiche maintenant pour l'Admin (Katia) ET le Super Admin (choix d'Hélène : ne pas tout gérer seule). Testé à 375 px, sans débordement.
