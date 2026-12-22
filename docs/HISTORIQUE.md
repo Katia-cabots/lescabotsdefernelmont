@@ -1,5 +1,10 @@
 # Historique des versions
 
+## V10-023 — 22/12/2026 — Pattes qui « marchent »
+
+- Dans le bandeau du haut des 26 pages, les 9 empreintes s'allument une par une (toutes les 0,45 s, avec un léger rebond), restent visibles puis s'effacent ; la marche recommence (cycle de 6,3 s). `assets/pattes.js` + bloc V10-023 de `assets/style.css`. Piste fixe si le visiteur a demandé moins d'animations, ou sans JavaScript.
+- Validé par Hélène sur aperçu animé.
+
 ## V10-022 — 22/12/2026 — Plus aucun script dans les pages, sur tout le site
 
 - Les 171 boutons fabriqués par `app-admin.js` (144) et `app-membre.js` (27) n'utilisent plus `onclick`/`onchange`/`oninput` mais `data-on-click`/`data-on-change`/`data-on-input`, lus par `assets/actions-securisees.js`. Ce lecteur n'utilise jamais `eval` : il n'accepte que `window.fonction(arguments simples)`, `document.getElementById('…').remove()` et `event.stopPropagation()`, uniquement pour les fonctions écrites par le site (jamais eval, fetch, alert, setTimeout, Function, ni aucune fonction du navigateur). Une instruction refusée n'exécute rien, même en partie.

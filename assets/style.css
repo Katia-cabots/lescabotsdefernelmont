@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-022 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-023 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -1313,3 +1313,44 @@ body { background: var(--paper); color: var(--ink); }
 .brand-tagline { color: var(--ocre); }
 /* Sur fond clair, l'ocre manque de contraste : numéros d'activité en terracotta */
 .activity-card .num { color: var(--terracotta); }
+
+/* ==========================================================================
+   V10-023 — Piste de pattes qui « marche » (assets/pattes.js)
+   Même place et même taille que la piste fixe (::after), remplacée quand le
+   script est chargé. Cycle de 6,3 s : chaque patte s'allume 0,45 s après la
+   précédente, reste visible, puis s'efface.
+   ========================================================================== */
+.pattes-vivantes::after { display: none; }
+.piste-pattes {
+  position: absolute; pointer-events: none; z-index: 0;
+  right: max(2vw, calc((100vw - var(--max-width)) / 2 - 40px)); bottom: 18px;
+  width: 340px; height: 408px; opacity: 0.34; fill: var(--ocre, #D9A441);
+}
+.page-hero .piste-pattes { width: 170px; height: 204px; bottom: 6px; opacity: 0.26; }
+@media (max-width: 760px) {
+  .hero .piste-pattes { width: 150px; height: 180px; right: -20px; bottom: 6px; opacity: 0.2; }
+  .page-hero .piste-pattes { width: 110px; height: 132px; right: -14px; opacity: 0.12; }
+}
+.piste-pattes .patte {
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  animation: pas-de-chien 6.3s ease-out infinite;
+}
+.piste-pattes .patte-2 { animation-delay: 0.45s; }
+.piste-pattes .patte-3 { animation-delay: 0.9s; }
+.piste-pattes .patte-4 { animation-delay: 1.35s; }
+.piste-pattes .patte-5 { animation-delay: 1.8s; }
+.piste-pattes .patte-6 { animation-delay: 2.25s; }
+.piste-pattes .patte-7 { animation-delay: 2.7s; }
+.piste-pattes .patte-8 { animation-delay: 3.15s; }
+.piste-pattes .patte-9 { animation-delay: 3.6s; }
+@keyframes pas-de-chien {
+  0%   { opacity: 0; transform: scale(0.6); }
+  5%   { opacity: 1; transform: scale(1.08); }
+  9%   { opacity: 1; transform: scale(1); }
+  62%  { opacity: 1; transform: scale(1); }
+  78%  { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piste-pattes .patte { animation: none; opacity: 1; }
+}

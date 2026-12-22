@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-022
+# Projet : Les Cabots de Fernelmont — V10-023
 # Ajoute au sitemap les articles du blog dont la date de parution est passée.
 # Lancé chaque lundi par GitHub Actions (.github/workflows/sitemap-blog.yml).
 # Lecture seule sur tout le reste : ne touche qu'à sitemap.xml.
