@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-024 — 22/12/2026 — Effets 3D, micro-animations, vouvoiement partout
+
+- **Effets 3D** (`assets/effets.js` + bloc V10-024 de `assets/style.css`, 26 pages publiques) : les cartes (accueil, activités, blog, tarifs, partenaires, contact, avis) s'inclinent vers la souris avec un reflet de lumière (6° au plus) ; titres et cartes apparaissent au défilement en montant et en se redressant, les uns après les autres ; dans le bandeau du haut, la piste de pattes et le titre bougent légèrement avec la souris (effet de profondeur).
+- **Micro-animations** : la pastille d'icône des cartes de l'accueil fait un tour sur elle-même au survol ; le logo remue comme une queue de chien au survol.
+- Pas de relief au doigt (téléphone) : seulement l'apparition au défilement. Rien du tout si le visiteur a demandé moins d'animations.
+- **Vouvoiement partout** (règle d'Hélène) : tous les textes de l'admin, de l'espace membre et de l'aide à l'invitation passent du « tu » au « vous » (une trentaine de messages, alertes et consignes). Seule exception voulue : la phrase citée entre guillemets dans le résumé d'un article du blog (« Si tu le rassures… »).
+- Tests : aucune erreur ni blocage sur 30 pages, aucun contenu resté caché après défilement, aucun débordement sur téléphone (320 px).
+
 ## V10-023 — 22/12/2026 — Pattes qui « marchent »
 
 - Dans le bandeau du haut des 26 pages, les 9 empreintes s'allument une par une (toutes les 0,45 s, avec un léger rebond), restent visibles puis s'effacent ; la marche recommence (cycle de 6,3 s). `assets/pattes.js` + bloc V10-023 de `assets/style.css`. Piste fixe si le visiteur a demandé moins d'animations, ou sans JavaScript.

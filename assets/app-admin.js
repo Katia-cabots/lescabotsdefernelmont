@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-023
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,18 +10,18 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-023";
+} from "./firebase-config.js?v=V10-024";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-023";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-023";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-023";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-024";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-024";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-024";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-023";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-024";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-023";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-024";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -622,7 +622,7 @@ onAuthStateChanged(auth, async (user) => {
   // de leur onglet (voir plus bas) — évite de relire ces collections
   // (parfois volumineuses : factures, notes de crédit, réponses au
   // questionnaire...) à chaque connexion si l'onglet n'est jamais consulté.
-  console.log('%cUn petit jardin secret pour toi, Katia...', 'color:#C0392B; font-size:13px;');
+  console.log('%cUn petit jardin secret pour vous, Katia...', 'color:#C0392B; font-size:13px;');
 });
 
 document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth).then(() => window.location.href = 'connexion.html'));
@@ -1158,7 +1158,7 @@ function ouvrirModalMembre(membre, prefill) {
           <div class="field"><label>Identifiant</label><input value="${escapeAttr(membre.identifiant||'')}" disabled style="background:var(--paper-warm);"></div>
           ${!superAdminActif
             ? '' /* V10-002 : aucun champ mot de passe pour l'Admin (ni valeur, ni mention) */
-            : `<div class="field"><label>Mot de passe (pour référence)</label><input id="mm-mdpRef" value="${escapeAttr(motsDePasse[membre.id] || '')}" placeholder="renseigne-le si tu le connais"></div>`}
+            : `<div class="field"><label>Mot de passe (pour référence)</label><input id="mm-mdpRef" value="${escapeAttr(motsDePasse[membre.id] || '')}" placeholder="à renseigner si vous le connaissez"></div>`}
         </div>
         ${!superAdminActif ? '' : `<button class="btn-sm" type="button" id="mm-btnChangerMdp" style="margin-bottom:10px;"><i class="ico ico-key-round" aria-hidden="true"></i> Changer réellement le mot de passe de connexion</button>`}`}
 
@@ -1173,7 +1173,7 @@ function ouvrirModalMembre(membre, prefill) {
         <h3 class="bloc-titre" style="margin-top:18px;">Coordonnées <span class="bloc-fleche">▾</span></h3>
         <div class="bloc-contenu">
         ${prefill?.essaiDemandeId ? `<div class="banner-alert" style="margin-bottom:10px;">Compte créé à partir d'une demande de <strong>cours d'essai gratuit</strong> (statut « essai »). Le membre complétera lui-même sa fiche et celle de son chien à sa première connexion. Chien : ${escapeHtml(prefill.nomChien || '—')}${prefill.message ? `<br>Message : « ${escapeHtml(prefill.message)} »` : ''}</div>` : ''}
-        ${prefill && !prefill.essaiDemandeId ? `<div class="banner-alert" style="margin-bottom:10px;">Fiche pré-remplie depuis une demande d'information reçue via le site. Pense à ajouter le chien une fois le membre enregistré :<br>Race : ${escapeHtml(prefill.raceChien || '—')} · Âge : ${escapeHtml(prefill.ageChien || '—')} · Stérilisé/castré : ${prefill.sterilise === 'oui' ? 'Oui' : prefill.sterilise === 'non' ? 'Non' : '—'}${prefill.demande ? `<br>Message du visiteur : « ${escapeHtml(prefill.demande)} »` : ''}</div>` : ''}
+        ${prefill && !prefill.essaiDemandeId ? `<div class="banner-alert" style="margin-bottom:10px;">Fiche pré-remplie depuis une demande d'information reçue via le site. Pensez à ajouter le chien une fois le membre enregistré :<br>Race : ${escapeHtml(prefill.raceChien || '—')} · Âge : ${escapeHtml(prefill.ageChien || '—')} · Stérilisé/castré : ${prefill.sterilise === 'oui' ? 'Oui' : prefill.sterilise === 'non' ? 'Non' : '—'}${prefill.demande ? `<br>Message du visiteur : « ${escapeHtml(prefill.demande)} »` : ''}</div>` : ''}
         <div class="field"><label>Nom du maître</label><input id="mm-nomMaitre" value="${isEdit ? escapeAttr(membre.nomMaitre) : (prefill ? escapeAttr(`${prefill.prenom||''} ${prefill.nom||''}`.trim()) : '')}"></div>
         <div class="form-grid">
           <div class="field"><label>GSM</label><input id="mm-gsm" value="${isEdit ? escapeAttr(membre.gsm||'') : (prefill ? escapeAttr(prefill.gsm||'') : '')}" placeholder="ex: 0032 4XX XX XX XX"></div>
@@ -1222,7 +1222,7 @@ function ouvrirModalMembre(membre, prefill) {
         <h3 class="bloc-titre" style="margin-top:18px;">Chien(s) <span class="bloc-fleche">▾</span></h3>
         <div class="bloc-contenu">
         <div id="mm-listeChiens">
-          ${isEdit ? renderListeChiensAdmin(membre) : '<p style="color:var(--slate); font-size:0.85rem;">Enregistre d\'abord le membre, tu pourras ajouter son/ses chien(s) juste après.</p>'}
+          ${isEdit ? renderListeChiensAdmin(membre) : '<p style="color:var(--slate); font-size:0.85rem;">Enregistrez d\'abord le membre, vous pourrez ajouter son/ses chien(s) juste après.</p>'}
         </div>
         ${isEdit ? `<button class="btn-sm" type="button" data-on-click="window.ouvrirModalChien('${membre.id}', null)">+ Ajouter un chien</button>` : ''}
         </div>
@@ -1267,7 +1267,7 @@ function ouvrirModalMembre(membre, prefill) {
           ${isEdit && membre.cotisationRenouvellement ? `<p style="font-size:0.85rem; color:var(--slate);">Réponse du membre au renouvellement : <strong>${membre.cotisationRenouvellement === 'oui' ? 'Oui, elle/il souhaite renouveler' : 'Non, elle/il ne souhaite pas renouveler'}</strong></p>` : ''}
           </div>
         </div>
-        <p id="mm-noteRenouvellement" class="hidden" style="font-size:0.85rem; color:var(--slate); font-style:italic;">Date et statut mis à jour ci-dessus — pense à cliquer "Enregistrer" pour valider.</p>
+        <p id="mm-noteRenouvellement" class="hidden" style="font-size:0.85rem; color:var(--slate); font-style:italic;">Date et statut mis à jour ci-dessus — pensez à cliquer "Enregistrer" pour valider.</p>
 
         ${isEdit ? `
         <h3 class="bloc-titre replie" style="margin-top:18px;">Paiements <span class="bloc-fleche">▾</span></h3>
@@ -1935,7 +1935,7 @@ window.ouvrirEditionAbonnement = async (membreId, numero) => {
     <div class="modal-overlay" id="modalOverlayAbo">
       <div class="modal-box" style="max-width:560px;">
         <h3>Abonnement n°${numero}${cycle.actif ? ' — en cours' : ''}</h3>
-        <p style="font-size:0.8rem; color:var(--slate);">Les cases se remplissent normalement toutes seules au fil des cours de l'abonnement en cours. Modifie-les ici à la main si besoin (notamment pour un ancien abonnement non suivi par le site).</p>
+        <p style="font-size:0.8rem; color:var(--slate);">Les cases se remplissent normalement toutes seules au fil des cours de l'abonnement en cours. Modifiez-les ici à la main si besoin (notamment pour un ancien abonnement non suivi par le site).</p>
         ${lignes}
         <div class="modal-actions" style="justify-content:space-between;">
           <button class="btn-sm danger" type="button" data-on-click="window.supprimerAbonnementAdmin('${membreId}','${numero}')">Supprimer cet abonnement</button>
@@ -2260,7 +2260,7 @@ async function chargerCeSoir() {
           ${deplaceAilleurs ? '' : (m ? `<span class="badge badge-neutral">${iconeCode(m.code)} ${m.temperature}°C · pluie ${m.pluie}%</span>` : '<span class="badge badge-neutral">Météo indisponible</span>')}
         </div>
         ${exceptionH ? `<div class="data-sub" style="font-style:italic;">Motif : ${escapeHtml(exceptionH.motif)}</div>` : ''}
-        ${alerte && !annule && !deplaceAilleurs ? `<div class="banner-alert" style="margin-top:8px; padding:8px 12px; ${alerte.niveau==='danger' ? 'background:#FBEAEA;border-color:#E3B4B4;color:#8A2E2E;' : ''}"><i class="ico ico-triangle-alert" aria-hidden="true"></i> ${alerte.texte} — pense à vérifier si le cours doit être maintenu.</div>` : ''}
+        ${alerte && !annule && !deplaceAilleurs ? `<div class="banner-alert" style="margin-top:8px; padding:8px 12px; ${alerte.niveau==='danger' ? 'background:#FBEAEA;border-color:#E3B4B4;color:#8A2E2E;' : ''}"><i class="ico ico-triangle-alert" aria-hidden="true"></i> ${alerte.texte} — pensez à vérifier si le cours doit être maintenu.</div>` : ''}
         ${pasAssez ? `<div class="banner-alert" style="margin-top:8px; padding:8px 12px; background:#FBEAEA;border-color:#E3B4B4;color:#8A2E2E;"><i class="ico ico-triangle-alert" aria-hidden="true"></i> Seulement ${presencesJour.present} confirmation(s) sur les ${MIN_PARTICIPANTS} minimum requises — le cours devra être annulé faute de participants si ça n'évolue pas.</div>` : ''}
       </div>
       <div class="data-actions">
@@ -2374,7 +2374,7 @@ window.voirMembresCours = async (groupeId, dateISO) => {
       <div class="modal-box" style="max-width:640px;">
         <h3>${escapeHtml(groupe?.nom || '')} — ${capitalize(dateLabel)}</h3>
         ${annulation ? `<div class="banner-alert" style="margin-bottom:10px;"><i class="ico ico-ban" aria-hidden="true"></i> Ce cours a été annulé (${escapeHtml(annulation.motif || '')}) — il n'a pas eu lieu et ne compte pour aucun membre, même ceux affichés "Présent" ci-dessous (trace de leur réponse d'origine).</div>` : ''}
-        <p style="color:var(--slate); font-size:0.85rem;">En temps normal, chaque membre valide lui-même sa présence depuis son espace. Utilise ces boutons pour aider un membre qui n'y arrive pas seul (pas d'accès, difficulté avec le site...).</p>
+        <p style="color:var(--slate); font-size:0.85rem;">En temps normal, chaque membre valide lui-même sa présence depuis son espace. Utilisez ces boutons pour aider un membre qui n'y arrive pas seul (pas d'accès, difficulté avec le site...).</p>
         <div class="data-list ce-soir-membres">
           ${lignes || '<div class="empty-state">Aucun membre dans ce groupe.</div>'}
         </div>
@@ -2586,7 +2586,7 @@ window.annulerCours = (groupeId, dateISO) => {
     }));
 
     if (echecsRemboursement.length) {
-      alert(`Attention : ${echecsRemboursement.length} remboursement(s) n'ont pas pu être faits. Utilise "Rembourser les cours annulés mal décomptés" dans Maintenance, ou corrige la présence à la main.`);
+      alert(`Attention : ${echecsRemboursement.length} remboursement(s) n'ont pas pu être faits. Utilisez "Rembourser les cours annulés mal décomptés" dans Maintenance, ou corrige la présence à la main.`);
     }
     chargerMembres();
     invaliderCacheAnnulations();
@@ -2740,7 +2740,7 @@ function libellePrix(s) {
 function renderServicesAdmin() {
   const wrap = document.getElementById('listeServices');
   if (currentServices.length === 0) {
-    wrap.innerHTML = '<div class="empty-state">Aucun service pour l\'instant. Clique sur "Initialiser les services par défaut" ou ajoute-les un par un.</div>';
+    wrap.innerHTML = '<div class="empty-state">Aucun service pour l\'instant. Cliquez sur "Initialiser les services par défaut" ou ajoutez-les un par un.</div>';
     return;
   }
   const categories = [...new Set(currentServices.map(s => s.categorie || 'Autres'))];
@@ -2982,7 +2982,7 @@ function ouvrirModalRdv(rdvExistant) {
           <div class="field"><label>Unité supplémentaire (optionnel, ex: "pain saucisse")</label><input id="rd-uniteNom" placeholder="ex: pain saucisse" value="${isEdit ? escapeAttr(rdvExistant.uniteNom || '') : ''}"></div>
           <div class="field"><label>Prix par unité (€ TTC)</label><input type="number" step="0.01" id="rd-unitePrix" value="${isEdit && rdvExistant.unitePrix != null ? rdvExistant.unitePrix : ''}"></div>
         </div>
-        <p style="font-size:0.78rem; color:var(--slate); margin-top:-6px; margin-bottom:14px;">Le nombre de personnes est toujours demandé (pour l'organisation). Si tu remplis "unité supplémentaire", chaque membre indiquera aussi une quantité de cette unité (ex: nombre de pains saucisses) — utile quand le prix ne dépend pas du nombre de personnes.</p>
+        <p style="font-size:0.78rem; color:var(--slate); margin-top:-6px; margin-bottom:14px;">Le nombre de personnes est toujours demandé (pour l'organisation). Si vous remplissez "unité supplémentaire", chaque membre indiquera aussi une quantité de cette unité (ex: nombre de pains saucisses) — utile quand le prix ne dépend pas du nombre de personnes.</p>
 
         <div class="field"><label>Destinataires</label>
           <select id="rd-destinatairesType" ${isEdit ? 'disabled' : ''}>
@@ -2990,7 +2990,7 @@ function ouvrirModalRdv(rdvExistant) {
             <option value="groupe" ${isEdit && rdvExistant.destinataires?.type === 'groupe' ? 'selected' : ''}>Un groupe</option>
             <option value="individuel" ${isEdit && rdvExistant.destinataires?.type === 'individuel' ? 'selected' : ''}>Membres spécifiques</option>
           </select>
-          ${isEdit ? `<p style="font-size:0.78rem; color:var(--slate); margin-top:4px;">Le type de destinataires (tous / groupe / membres) ne peut pas être changé après création — supprime et recrée le RDV si besoin.${rdvExistant.destinataires?.type === 'individuel' ? ' Tu peux par contre cocher/décocher les membres invités ci-dessous.' : ''}</p>` : ''}
+          ${isEdit ? `<p style="font-size:0.78rem; color:var(--slate); margin-top:4px;">Le type de destinataires (tous / groupe / membres) ne peut pas être changé après création — supprimez et recréez le RDV si besoin.${rdvExistant.destinataires?.type === 'individuel' ? ' Vous pouvez par contre cocher/décocher les membres invités ci-dessous.' : ''}</p>` : ''}
         </div>
         <div class="field ${isEdit && rdvExistant.destinataires?.type !== 'groupe' ? 'hidden' : ''}" id="rd-groupeWrap">
           <label>Groupe</label>
@@ -3251,7 +3251,7 @@ document.getElementById('btnSupprimerMessagePartout').addEventListener('click', 
     <div class="modal-overlay" id="modalOverlay">
       <div class="modal-box">
         <h3><i class="ico ico-trash-2" aria-hidden="true"></i> Supprimer un message envoyé à tout le monde</h3>
-        <p style="font-size:0.85rem; color:var(--slate);">Colle ici exactement le texte du message à retirer (copie-le depuis une conversation). Il sera recherché puis supprimé dans TOUTES les conversations où il apparaît — pratique pour un message groupé envoyé par erreur.</p>
+        <p style="font-size:0.85rem; color:var(--slate);">Collez ici exactement le texte du message à retirer (copiez-le depuis une conversation). Il sera recherché puis supprimé dans TOUTES les conversations où il apparaît — pratique pour un message groupé envoyé par erreur.</p>
         <div class="field"><label>Texte exact du message</label><textarea id="smp-texte" rows="3" style="resize:vertical;"></textarea></div>
         <button class="btn-sm" id="smp-chercher">Chercher les messages correspondants</button>
         <div id="smp-resultat" style="margin-top:12px;"></div>
@@ -3263,7 +3263,7 @@ document.getElementById('btnSupprimerMessagePartout').addEventListener('click', 
   document.getElementById('smp-chercher').addEventListener('click', async () => {
     const texte = document.getElementById('smp-texte').value.trim();
     const resultatEl = document.getElementById('smp-resultat');
-    if (!texte) { resultatEl.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Colle d\'abord le texte du message.</p>'; return; }
+    if (!texte) { resultatEl.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Collez d\'abord le texte du message.</p>'; return; }
     resultatEl.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Recherche en cours...</p>';
 
     const snap = await getDocs(query(collectionGroup(db, 'messages'), where('texte', '==', texte)));
@@ -4431,7 +4431,7 @@ window.annulerCommande = async (commandeId) => {
 setTimeout(() => {
   document.querySelectorAll('.empty-state').forEach(el => {
     if (el.textContent.trim() === '...') {
-      el.textContent = 'Page vide — une erreur a peut-être empêché le chargement. Recharge la page (Ctrl+F5).';
+      el.textContent = 'Page vide — une erreur a peut-être empêché le chargement. Rechargez la page (Ctrl+F5).';
     }
   });
 }, 7000);
@@ -4925,7 +4925,7 @@ let derniereAnneeRecapCA = null;
 
 document.getElementById('btnChargerRecapCA').addEventListener('click', async () => {
   const annee = document.getElementById('cptRecapAnnee').value;
-  if (!annee) { alert('Indique une année.'); return; }
+  if (!annee) { alert('Indiquez une année.'); return; }
   const zone = document.getElementById('cptRecapTableau');
   zone.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Calcul en cours...</p>';
   dernierRecapCA = await calculerRecapCA(annee);
@@ -4934,7 +4934,7 @@ document.getElementById('btnChargerRecapCA').addEventListener('click', async () 
 });
 
 document.getElementById('btnExporterRecapCA').addEventListener('click', async () => {
-  if (!dernierRecapCA) { alert('Clique d\'abord sur "Afficher".'); return; }
+  if (!dernierRecapCA) { alert('Cliquez d\'abord sur "Afficher".'); return; }
   const lignes = dernierRecapCA.map((ligne, i) => {
     const row = { 'Mois': MOIS_COURTS[i] + ' ' + derniereAnneeRecapCA };
     TYPES_RECAP_CA.forEach(t => { row[t] = Number(ligne[t].toFixed(2)); });
@@ -4955,7 +4955,7 @@ document.getElementById('btnExporterRecapCA').addEventListener('click', async ()
 document.getElementById('btnDetailParMembre').addEventListener('click', async () => {
   const type = document.getElementById('cptDetailType').value;
   const mois = document.getElementById('cptDetailMois').value; // format YYYY-MM
-  if (!mois) { alert('Choisis un mois.'); return; }
+  if (!mois) { alert('Choisissez un mois.'); return; }
   const zone = document.getElementById('cptDetailTableau');
   zone.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Chargement...</p>';
 
@@ -5003,7 +5003,7 @@ document.getElementById('btnDetailParMembre').addEventListener('click', async ()
 
 let dernierDetailMembre = null;
 document.getElementById('btnExporterDetailMembre').addEventListener('click', () => {
-  if (!dernierDetailMembre || dernierDetailMembre.lignes.length === 0) { alert('Clique d\'abord sur "Voir le détail".'); return; }
+  if (!dernierDetailMembre || dernierDetailMembre.lignes.length === 0) { alert('Cliquez d\'abord sur "Voir le détail".'); return; }
   const lignesExport = dernierDetailMembre.lignes.map(l => ({ Date: l.date, Membre: l.nom, 'Montant (€)': l.montant, Note: l.note || '' }));
   const feuille = XLSX.utils.json_to_sheet(lignesExport);
   const classeur = XLSX.utils.book_new();
@@ -5036,7 +5036,7 @@ async function calculerPeriodeCA(du, au) {
 document.getElementById('btnCalculerPeriodeCA').addEventListener('click', async () => {
   const du = document.getElementById('cptPeriodeDu').value;
   const au = document.getElementById('cptPeriodeAu').value;
-  if (!du || !au) { alert('Choisis une date de début et de fin.'); return; }
+  if (!du || !au) { alert('Choisissez une date de début et de fin.'); return; }
   const zone = document.getElementById('cptPeriodeTableau');
   zone.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Calcul en cours...</p>';
   const totaux = await calculerPeriodeCA(du, au);
@@ -5051,7 +5051,7 @@ document.getElementById('btnCalculerPeriodeCA').addEventListener('click', async 
 });
 
 document.getElementById('btnExporterPeriodeCA').addEventListener('click', () => {
-  if (!dernierePeriodeCA) { alert('Clique d\'abord sur "Calculer".'); return; }
+  if (!dernierePeriodeCA) { alert('Cliquez d\'abord sur "Calculer".'); return; }
   const lignes = TYPES_RECAP_CA.map(t => ({ Type: t, 'Total (€)': Number(dernierePeriodeCA.totaux[t].toFixed(2)) }));
   lignes.push({ Type: 'TOTAL GÉNÉRAL', 'Total (€)': Number(TYPES_RECAP_CA.reduce((s, t) => s + dernierePeriodeCA.totaux[t], 0).toFixed(2)) });
   const feuille = XLSX.utils.json_to_sheet(lignes);
@@ -5066,7 +5066,7 @@ let dernierCoursParMembre = null;
 document.getElementById('btnCalculerCoursMembre').addEventListener('click', async () => {
   const du = document.getElementById('cptCoursDu').value;
   const au = document.getElementById('cptCoursAu').value;
-  if (!du || !au) { alert('Choisis une date de début et de fin.'); return; }
+  if (!du || !au) { alert('Choisissez une date de début et de fin.'); return; }
   const zone = document.getElementById('cptCoursTableau');
   zone.innerHTML = '<p style="color:var(--slate); font-size:0.85rem;">Calcul en cours...</p>';
 
@@ -5107,7 +5107,7 @@ document.getElementById('btnCalculerCoursMembre').addEventListener('click', asyn
 });
 
 document.getElementById('btnExporterCoursMembre').addEventListener('click', () => {
-  if (!dernierCoursParMembre || dernierCoursParMembre.lignes.length === 0) { alert('Clique d\'abord sur "Calculer".'); return; }
+  if (!dernierCoursParMembre || dernierCoursParMembre.lignes.length === 0) { alert('Cliquez d\'abord sur "Calculer".'); return; }
   const lignesExport = dernierCoursParMembre.lignes.map(l => ({ Membre: l.nom, 'Cours utilisés': l.nb }));
   const feuille = XLSX.utils.json_to_sheet(lignesExport);
   const classeur = XLSX.utils.book_new();
@@ -5151,7 +5151,7 @@ window.facturerCommande = async (commandeId) => {
       chargerNumerotationCompta();
     }
   } catch (err) {
-    alert('Erreur lors de la génération de la facture : ' + (err.message || err) + '\n\nVérifie que ton navigateur n\'a pas bloqué le téléchargement (souvent affiché en haut de la fenêtre).');
+    alert('Erreur lors de la génération de la facture : ' + (err.message || err) + '\n\nVérifiez que votre navigateur n\'a pas bloqué le téléchargement (souvent affiché en haut de la fenêtre).');
   }
 };
 
@@ -5168,7 +5168,7 @@ window.facturerPaiement = async (paiementId) => {
       chargerNumerotationCompta();
     }
   } catch (err) {
-    alert('Erreur lors de la génération de la facture : ' + (err.message || err) + '\n\nVérifie que ton navigateur n\'a pas bloqué le téléchargement (souvent affiché en haut de la fenêtre).');
+    alert('Erreur lors de la génération de la facture : ' + (err.message || err) + '\n\nVérifiez que votre navigateur n\'a pas bloqué le téléchargement (souvent affiché en haut de la fenêtre).');
   }
 };
 
@@ -5323,7 +5323,7 @@ document.getElementById('btnBloquerPeriode').addEventListener('click', () => {
           <div class="field"><label>Du</label><input type="date" id="bl-dateDebut"></div>
           <div class="field"><label>Au</label><input type="date" id="bl-dateFin"></div>
         </div>
-        <div class="field"><label>Motif (visible uniquement par toi)</label><input id="bl-motif" placeholder="ex: Vacances de Katia"></div>
+        <div class="field"><label>Motif (visible uniquement par vous)</label><input id="bl-motif" placeholder="ex: Vacances de Katia"></div>
         <div class="modal-actions">
           <button class="btn-sm" data-on-click="window.fermerModal()">Annuler</button>
           <button class="btn-sm primary" id="bl-save">Bloquer cette période</button>
@@ -5425,7 +5425,7 @@ function renderListeDogSittingAdmin() {
       const tarifOk = r.tarifNuit === tarifMembre || r.tarifNuit === tarifNonMembre;
       const nuitsOk = r.nbNuits === nuitsAttendues;
       if (!tarifOk || !nuitsOk) {
-        alerteTarif = `<div class="banner-alert" style="margin-top:6px;"><i class="ico ico-triangle-alert" aria-hidden="true"></i> Prix à vérifier : ${!tarifOk ? `tarif/nuit reçu ${Number(r.tarifNuit).toFixed(2)} € (tarifs actuels : ${tarifMembre} € / ${tarifNonMembre} €)` : ''}${!tarifOk && !nuitsOk ? ' — ' : ''}${!nuitsOk ? `${r.nbNuits} nuit(s) reçue(s), ${nuitsAttendues} attendue(s)` : ''}. Utilise "Recalculer le tarif".</div>`;
+        alerteTarif = `<div class="banner-alert" style="margin-top:6px;"><i class="ico ico-triangle-alert" aria-hidden="true"></i> Prix à vérifier : ${!tarifOk ? `tarif/nuit reçu ${Number(r.tarifNuit).toFixed(2)} € (tarifs actuels : ${tarifMembre} € / ${tarifNonMembre} €)` : ''}${!tarifOk && !nuitsOk ? ' — ' : ''}${!nuitsOk ? `${r.nbNuits} nuit(s) reçue(s), ${nuitsAttendues} attendue(s)` : ''}. Utilisez "Recalculer le tarif".</div>`;
       }
     }
 
@@ -6003,7 +6003,7 @@ window.ouvrirModalCampagne = (campagneId) => {
               <label class="membre-check-row">
                 <input type="checkbox" class="cp-article-check" value="${a.id}" data-nom="${escapeAttr(a.nom)}" data-prix="${a.prix}" ${articlesChoisisIds.has(a.id) ? 'checked' : ''}>
                 <span>${escapeHtml(a.nom)} — ${Number(a.prix).toFixed(2)} € TTC</span>
-              </label>`).join('') || '<p style="padding:8px; color:var(--slate); font-size:0.85rem;">Crée d\'abord tes articles (ex: les sacs de nourriture) dans "Articles" ci-dessus.</p>'}
+              </label>`).join('') || '<p style="padding:8px; color:var(--slate); font-size:0.85rem;">Créez d\'abord vos articles (ex: les sacs de nourriture) dans "Articles" ci-dessus.</p>'}
           </div>
         </div>
         ${isEdit ? '<p style="font-size:0.8rem; color:var(--slate);">Modifier la liste d\'articles ne touche pas aux précommandes déjà passées par les membres.</p>' : ''}
@@ -6611,7 +6611,7 @@ document.getElementById('btnMigrationAcces')?.addEventListener('click', async ()
 document.getElementById('btnNettoyerPresences')?.addEventListener('click', async () => {
   const dateLimite = document.getElementById('nettoyagePresencesDate').value;
   const zone = document.getElementById('nettoyagePresencesResultat');
-  if (!dateLimite) { zone.textContent = 'Choisis une date.'; return; }
+  if (!dateLimite) { zone.textContent = 'Choisissez une date.'; return; }
   if (!confirm(`Supprimer toutes les présences/absences enregistrées avant le ${new Date(dateLimite + 'T00:00:00').toLocaleDateString('fr-BE')} ? Les cours déjà décomptés seront recrédités automatiquement.`)) return;
 
   const btn = document.getElementById('btnNettoyerPresences');
@@ -7612,8 +7612,8 @@ async function verifierRappelSauvegarde() {
     const jours = dernier ? Math.floor((Date.now() - dernier.getTime()) / 86400000) : null;
     if (jours !== null && jours < 30) return;
     const texte = dernier
-      ? `<i class="ico ico-save" aria-hidden="true"></i> Dernière sauvegarde des données il y a ${jours} jours. Pense à faire la sauvegarde du mois et à la vérifier.`
-      : '<i class="ico ico-save" aria-hidden="true"></i> Aucune sauvegarde complète enregistrée. Pense à en faire une et à la vérifier.';
+      ? `<i class="ico ico-save" aria-hidden="true"></i> Dernière sauvegarde des données il y a ${jours} jours. Pensez à faire la sauvegarde du mois et à la vérifier.`
+      : '<i class="ico ico-save" aria-hidden="true"></i> Aucune sauvegarde complète enregistrée. Pensez à en faire une et à la vérifier.';
     const bandeau = document.createElement('div');
     bandeau.className = 'banner-alert';
     bandeau.style.cssText = 'margin:0 0 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;';
@@ -7807,10 +7807,10 @@ window.ouvrirPlanningEssai = (membreId, mode) => {
     const date = document.getElementById('es-date').value;
     const g = groupes.find(x => x.id === document.getElementById('es-groupe').value);
     const motif = (document.getElementById('es-motif')?.value || '').trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { statut.textContent = 'Choisis une date.'; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { statut.textContent = 'Choisissez une date.'; return; }
     if (date < dateISOLocale(new Date())) { statut.textContent = 'La date est déjà passée.'; return; }
-    if (!g) { statut.textContent = 'Choisis un groupe.'; return; }
-    if (mode === 'deplacer' && !motif) { statut.textContent = 'Indique le motif du changement.'; return; }
+    if (!g) { statut.textContent = 'Choisissez un groupe.'; return; }
+    if (mode === 'deplacer' && !motif) { statut.textContent = 'Indiquez le motif du changement.'; return; }
     const jourDate = JOURS[new Date(date + 'T00:00:00').getDay()];
     if (g.jour && jourDate !== g.jour && !confirm(`Ce groupe a cours le ${JOURS_MAJ[g.jour] || g.jour}, mais la date choisie est un ${jourDate}. Continuer quand même ?`)) return;
     const essai = {
@@ -7847,7 +7847,7 @@ window.ouvrirAnnulationEssai = (membreId) => {
   document.getElementById('modalZone').innerHTML = html;
   document.getElementById('es-confirmerAnnul').addEventListener('click', async () => {
     const motif = document.getElementById('es-motifAnnul').value.trim();
-    if (!motif) { document.getElementById('es-statutAnnul').textContent = 'Indique le motif.'; return; }
+    if (!motif) { document.getElementById('es-statutAnnul').textContent = 'Indiquez le motif.'; return; }
     const essai = { ...(m.essai || {}), statut: 'annule', motif, dateMaj: new Date().toISOString() };
     await updateDoc(doc(db, 'membres', m.id), { essai });
     m.essai = essai;
@@ -8023,8 +8023,8 @@ async function genererFlyer() {
   const titre = texteFlyerPropre(document.getElementById('fl-titre').value, 50);
   const texte = texteFlyerPropre(document.getElementById('fl-texte').value, 260);
   const format = document.getElementById('fl-format').value === 'A6' ? 'A6' : 'A5';
-  if (!titre) { statut.textContent = 'Indique un titre.'; return; }
-  if (!window.jspdf?.jsPDF) { statut.textContent = 'Le module PDF n\'est pas chargé. Recharge la page.'; return; }
+  if (!titre) { statut.textContent = 'Indiquez un titre.'; return; }
+  if (!window.jspdf?.jsPDF) { statut.textContent = 'Le module PDF n\'est pas chargé. Rechargez la page.'; return; }
   btn.disabled = true;
   statut.textContent = 'Création du PDF...';
   try {

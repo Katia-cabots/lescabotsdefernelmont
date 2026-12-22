@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-023
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -9,11 +9,11 @@ import {
   doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, onSnapshot,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, identifiantVersEmail, enregistrerMotDePasse,
   verifyBeforeUpdateEmail, estEmailTechnique
-} from "./firebase-config.js?v=V10-023";
-import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-023";
-import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-023";
+} from "./firebase-config.js?v=V10-024";
+import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-024";
+import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-024";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, prenomInitiale, doitDemanderAvis,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-023";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-024";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -1607,7 +1607,7 @@ async function chargerMesCommandes() {
 setTimeout(() => {
   document.querySelectorAll('.empty-state').forEach(el => {
     if (el.textContent.trim() === '...') {
-      el.textContent = 'Page vide — une erreur a peut-être empêché le chargement. Recharge la page (Ctrl+F5).';
+      el.textContent = 'Page vide — une erreur a peut-être empêché le chargement. Rechargez la page (Ctrl+F5).';
     }
   });
 }, 7000);
@@ -2260,7 +2260,7 @@ function initNotifications() {
   if (!btn) return;
 
   if (!('Notification' in window)) {
-    statutEl.textContent = 'Ton navigateur ne supporte pas les notifications.';
+    statutEl.textContent = 'Votre navigateur ne prend pas en charge les notifications.';
     btn.disabled = true;
     return;
   }
@@ -2270,7 +2270,7 @@ function initNotifications() {
     btn.textContent = 'Notifications activées';
     btn.disabled = true;
   } else if (Notification.permission === 'denied') {
-    statutEl.textContent = 'Les notifications sont bloquées pour ce site — active-les dans les réglages de ton navigateur si tu changes d\'avis.';
+    statutEl.textContent = 'Les notifications sont bloquées pour ce site — activez-les dans les réglages de votre navigateur si vous changez d\'avis.';
   }
 
   btn.addEventListener('click', async () => {
@@ -2281,7 +2281,7 @@ function initNotifications() {
       btn.disabled = true;
       statutEl.textContent = '';
     } else {
-      statutEl.textContent = 'Notifications refusées. Tu peux réessayer en cliquant à nouveau, ou les activer depuis les réglages du navigateur.';
+      statutEl.textContent = 'Notifications refusées. Vous pouvez réessayer en cliquant à nouveau, ou les activer depuis les réglages du navigateur.';
     }
   });
 }
