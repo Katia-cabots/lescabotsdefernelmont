@@ -1,5 +1,17 @@
 # Historique des versions
 
+## V10-027 — 22/12/2026 — 5 articles de février 2027, limites Google en dur
+
+- **5 nouveaux articles du blog public** (textes fournis par Hélène, repris tels quels) :
+  - lundi 01/02/2027 : « Mon chien s'ennuie en hiver : comment l'occuper ? » (`blog-occuper-chien-hiver.html`) ;
+  - lundi 08/02/2027 : « Carnaval : et si on laissait notre chien tranquille ? » (`blog-carnaval-bien-etre-chien.html`, la veille du Mardi gras) ;
+  - dimanche 14/02/2027 : « Saint-Valentin : mon chien, cet amour inconditionnel » (`blog-saint-valentin-amour-chien.html`, le jour même ; remplace la page provisoire de V10-026) ;
+  - lundi 22/02/2027 : « Pourquoi mon chien ne revient-il pas quand je l'appelle ? » (`blog-apprendre-rappel-chien.html`) ;
+  - lundi 01/03/2027 : « Mon chien vieillit, mais notre histoire continue » (`blog-accompagner-chien-senior.html`).
+  Titres pour Google et descriptions repris des métadonnées fournies. Seul changement aux textes : « Dimanche prochain » devient « La semaine prochaine » dans deux annonces (les articles paraissent le lundi). Pas d'image, sauf la Saint-Valentin (illustration du site, « Photo d'illustration ») ; les photos s'ajoutent dans l'éditeur du blog public.
+- **Limites Google en dur** (règle d'Hélène) : titre pour Google 60 caractères maximum, description 155 maximum, dans l'éditeur (nouveau champ « Titre pour Google », compteurs), dans les règles Firestore (`titreSeo`, `resume`) et dans le contrôle automatique des pages `blog-*.html`. Les 8 titres d'articles de plus de 60 caractères sont raccourcis (« | Cabots de Fernelmont » devient « | Andenne »).
+- Tests : chaque article est caché la veille et visible le jour même (horloge simulée), aucun débordement à 360 px ; 47 contrôles du blog public toujours au vert.
+
 ## V10-026 — 22/12/2026 — Article « Saint-Valentin : mon chien, cet amour inconditionnel »
 
 - Nouvel article du blog public, texte fourni par Hélène, programmé le **lundi 8 février 2027** (dernier lundi avant la Saint-Valentin, rythme d'un article par semaine). Page `blog-saint-valentin-chien-amour.html` (données structurées Article et fil d'Ariane, image d'illustration du site 093 avec la mention « Photo d'illustration », « À lire aussi » : signaux de stress, vie de famille, éducation positive, importance de l'éducation). Ajouté à la liste `assets/blog-programme.js` : il s'importera dans l'éditeur du blog public avec les 14 autres (bouton « Importer les articles »).

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-026
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-027
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -17,7 +17,7 @@
 // Si Firebase ne répond pas, le site retombe sur la liste de secours de
 // blog-programme.js et sur le texte écrit dans les pages d'origine.
 // ==========================================================================
-import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-026";
+import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-027";
 
 const BP = window.BlogProgramme;
 const R = window.BlogRendu;
@@ -27,7 +27,7 @@ const params = new URLSearchParams(location.search);
 function versEntree(id, d) {
   return {
     id, fichier: d.page, date: d.datePublication, titre: d.titre || '', resume: d.resume || '',
-    contenu: d.contenu || '', image: d.image || '', imageAlt: d.imageAlt || '', imageCredit: d.imageCredit || '',
+    titreSeo: d.titreSeo || '', contenu: d.contenu || '', image: d.image || '', imageAlt: d.imageAlt || '', imageCredit: d.imageCredit || '',
     liens: Array.isArray(d.liens) ? d.liens : []
   };
 }
@@ -46,8 +46,12 @@ function rendreArticle(a, estNouvellePage) {
   const h1 = document.querySelector('.page-hero h1');
   const titreStatique = h1 ? h1.textContent.trim() : '';
   if (h1) h1.textContent = a.titre;
-  if (estNouvellePage || titreStatique !== a.titre) {
-    document.title = `${a.titre} | Cabots de Fernelmont`;
+  // V10-027 : titre pour Google (60 caractères maximum) s'il est rempli.
+  if (a.titreSeo) {
+    document.title = a.titreSeo;
+    majMeta('og:title', document.title, 'property');
+  } else if (estNouvellePage || titreStatique !== a.titre) {
+    document.title = `${a.titre} | Cabots de Fernelmont`.length <= 60 ? `${a.titre} | Cabots de Fernelmont` : a.titre;
     majMeta('og:title', document.title, 'property');
   }
   majMeta('description', a.resume);

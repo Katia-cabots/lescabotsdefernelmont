@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont — V10-026
+// Projet : Les Cabots de Fernelmont — V10-027
 // Test hors navigateur de la mise en forme des articles du blog public
 // (assets/blog-rendu.js) : rendu correct ET aucun HTML ou script accepté.
 // Lancer : node outils/test_blog_rendu.mjs

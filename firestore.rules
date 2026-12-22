@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-026
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-027
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -715,9 +715,11 @@ service cloud.firestore {
       allow create, update: if estAdmin()
         && slug.matches('^[a-z0-9-]{1,90}$')
         && request.resource.data.keys().hasOnly(['titre', 'resume', 'datePublication', 'statut', 'page',
-             'image', 'imageAlt', 'imageCredit', 'contenu', 'liens', 'dateMaj', 'majPar', 'origine'])
+             'image', 'imageAlt', 'imageCredit', 'contenu', 'liens', 'dateMaj', 'majPar', 'origine', 'titreSeo'])
         && request.resource.data.titre is string && request.resource.data.titre.size() > 0 && request.resource.data.titre.size() <= 160
-        && request.resource.data.resume is string && request.resource.data.resume.size() <= 320
+        // V10-027 : limites Google (règle d'Hélène) : description 155, titre pour Google 60
+        && request.resource.data.resume is string && request.resource.data.resume.size() <= 155
+        && (!('titreSeo' in request.resource.data) || (request.resource.data.titreSeo is string && request.resource.data.titreSeo.size() <= 60))
         && request.resource.data.contenu is string && request.resource.data.contenu.size() <= 60000
         && request.resource.data.statut in ['publie', 'brouillon', 'supprime']
         && request.resource.data.datePublication is string && request.resource.data.datePublication.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')

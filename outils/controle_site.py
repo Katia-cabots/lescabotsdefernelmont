@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-026
+# Projet : Les Cabots de Fernelmont — V10-027
 # Contrôles « en dur » lancés par GitHub Actions à chaque publication
 # (.github/workflows/controle-site.yml). Échec = croix rouge sur GitHub.
 # 1. Images : toute image du site est en WebP. Seules exceptions : favicons,
@@ -35,6 +35,16 @@ for p in glob.glob('*.html'):
 for p in textes:
     for m in re.finditer(r'\son(click|change|input|submit|load|error|keydown|keyup|focus|blur)\s*=\s*\\?["\']', open(p, encoding='utf-8').read()):
         erreurs.append(f'{p} : attribut on{m.group(1)}= interdit (utiliser data-on-{m.group(1)})')
+# 5. Blog : titre pour Google 60 caractères maximum, description 155 maximum (V10-027)
+import html as _html
+for p in glob.glob('blog-*.html'):
+    contenu = open(p, encoding='utf-8').read()
+    t = re.search(r'<title>(.*?)</title>', contenu, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', contenu)
+    if not t or len(_html.unescape(t.group(1)).strip()) > 60:
+        erreurs.append(f'{p} : titre pour Google absent ou de plus de 60 caractères')
+    if not d or len(_html.unescape(d.group(1))) > 155:
+        erreurs.append(f'{p} : description pour Google absente ou de plus de 155 caractères')
 if erreurs:
     print('\n'.join(sorted(set(erreurs))))
     sys.exit(1)

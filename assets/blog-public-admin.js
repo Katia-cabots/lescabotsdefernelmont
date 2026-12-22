@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-026
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-027
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,12 +19,24 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-026";
+} from "./firebase-config.js?v=V10-027";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
 let articles = [];       // { id, ...données }
 let quiSuisJe = 'admin';
+
+// V10-027 : limites Google fixées dans le code (règle d'Hélène) : titre pour
+// Google 60 caractères maximum, description 155 maximum (aussi dans les règles Firestore).
+const MAX_TITRE_SEO = 60;
+const MAX_DESCRIPTION = 155;
+
+function couper(texte, max) {
+  const t = String(texte || '').trim();
+  if (t.length <= max) return t;
+  const c = t.slice(0, max - 1);
+  return c.slice(0, Math.max(c.lastIndexOf(' '), max - 20)).replace(/[\s,;:.]+$/, '') + '…';
+}
 
 const AIDE = `Mise en forme : ligne vide = nouveau paragraphe · ## Titre de partie · ### Sous-titre · - élément de liste · 1. élément numéroté · **gras** · [texte du lien](https://adresse ou contact.html) · [[image adresse | description | légende]] · [[video adresse-de-la-video.mp4 | adresse-de-l-image | légende]]`;
 
@@ -111,7 +123,8 @@ async function importer() {
       const slug = a.fichier.replace(/\.html$/, '');
       await setDoc(doc(db, 'blog_public', slug), {
         titre: (page.querySelector('.page-hero h1')?.textContent || a.titre).trim(),
-        resume: (page.querySelector('meta[name="description"]')?.getAttribute('content') || a.resume || '').slice(0, 320),
+        resume: couper(page.querySelector('meta[name="description"]')?.getAttribute('content') || a.resume || '', MAX_DESCRIPTION),
+        titreSeo: couper((page.querySelector('title')?.textContent || a.titre).trim(), MAX_TITRE_SEO),
         datePublication: a.date, statut: 'publie', page: a.fichier,
         image: conv.image, imageAlt: conv.imageAlt, imageCredit: conv.imageCredit,
         contenu: conv.contenu, liens, origine: 'page-du-site',
@@ -137,8 +150,10 @@ function ouvrirEditeur(a) {
       <div class="modal-box" style="max-width:780px;">
         <h3>${edit ? 'Modifier l\'article du blog public' : 'Nouvel article du blog public'}</h3>
         <div class="field"><label for="bp-titre">Titre</label><input id="bp-titre" maxlength="160" value="${v(a?.titre)}"></div>
-        <div class="field"><label for="bp-resume">Résumé (montré dans la liste du blog et sur Google, 160 caractères conseillés)</label>
-          <textarea id="bp-resume" rows="2" maxlength="320" style="resize:vertical;">${v(a?.resume)}</textarea>
+        <div class="field"><label for="bp-titre-seo">Titre pour Google (${MAX_TITRE_SEO} caractères maximum)</label><input id="bp-titre-seo" maxlength="${MAX_TITRE_SEO}" value="${v(a?.titreSeo || (a?.titre && a.titre.length <= MAX_TITRE_SEO ? a.titre : ''))}">
+          <p style="font-size:0.78rem; color:var(--slate);" id="bp-titre-seo-compte"></p></div>
+        <div class="field"><label for="bp-resume">Description pour Google, aussi montrée dans la liste du blog (${MAX_DESCRIPTION} caractères maximum)</label>
+          <textarea id="bp-resume" rows="2" maxlength="${MAX_DESCRIPTION}" style="resize:vertical;">${v(a?.resume)}</textarea>
           <p style="font-size:0.78rem; color:var(--slate);" id="bp-resume-compte"></p></div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div class="field" style="flex:1 1 180px;"><label for="bp-date">Date de parution</label><input type="date" id="bp-date" value="${v(a?.datePublication || R.aujourdhui())}"></div>
@@ -165,8 +180,13 @@ function ouvrirEditeur(a) {
         </div>
       </div>
     </div>`;
-  const compte = () => { const n = $('bp-resume').value.length; $('bp-resume-compte').textContent = `${n} caractère(s)${n > 160 ? ' : un peu long pour Google' : ''}`; };
-  $('bp-resume').addEventListener('input', compte); compte();
+  const compte = () => {
+    $('bp-resume-compte').textContent = `${$('bp-resume').value.length} / ${MAX_DESCRIPTION} caractères`;
+    $('bp-titre-seo-compte').textContent = `${$('bp-titre-seo').value.length} / ${MAX_TITRE_SEO} caractères`;
+  };
+  $('bp-resume').addEventListener('input', compte); $('bp-titre-seo').addEventListener('input', compte); compte();
+  // Titre pour Google proposé à partir du titre tant qu'il est vide.
+  $('bp-titre').addEventListener('change', () => { if (!$('bp-titre-seo').value.trim()) { $('bp-titre-seo').value = couper($('bp-titre').value, MAX_TITRE_SEO); compte(); } });
   $('bp-voir').addEventListener('click', () => {
     const z = $('bp-apercu');
     z.innerHTML = rendu(lireFormulaire());
@@ -179,6 +199,7 @@ function ouvrirEditeur(a) {
 function lireFormulaire() {
   return {
     titre: $('bp-titre').value.trim(), resume: $('bp-resume').value.trim(),
+    titreSeo: $('bp-titre-seo').value.trim(),
     datePublication: $('bp-date').value, statut: $('bp-statut').value,
     image: $('bp-image').value.trim(), imageAlt: $('bp-image-alt').value.trim(),
     imageCredit: $('bp-image-credit').value.trim(), contenu: $('bp-contenu').value.replace(/\s+$/, '')
@@ -196,6 +217,10 @@ async function enregistrer(ancien) {
   const d = lireFormulaire();
   if (!d.titre) { msg('Indiquez un titre.'); return; }
   if (!d.contenu) { msg('Écrivez le texte de l\'article.'); return; }
+  if (!d.titreSeo) d.titreSeo = couper(d.titre, MAX_TITRE_SEO);
+  if (d.titreSeo.length > MAX_TITRE_SEO) { msg(`Le titre pour Google ne peut pas dépasser ${MAX_TITRE_SEO} caractères.`); return; }
+  if (!d.resume) { msg('Écrivez la description pour Google.'); return; }
+  if (d.resume.length > MAX_DESCRIPTION) { msg(`La description ne peut pas dépasser ${MAX_DESCRIPTION} caractères.`); return; }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.datePublication)) { msg('Choisissez une date de parution.'); return; }
   if (d.image && !R.mediaSur(d.image)) { msg('L\'adresse de l\'image doit commencer par https:// ou être un fichier du dossier « assets » du site.'); return; }
   let id = ancien?.id;
