@@ -1,5 +1,9 @@
 # Historique des versions
 
+## V10-028 — 22/12/2026 — Articles de février réécrits sans tics d'IA
+
+- Les 5 articles de février 2027 sont réécrits avec la skill d'Hélène « réécriture sans motifs d'IA » : mêmes sujets, même humour, mêmes dates. Retirés : « constitue », « il ne s'agit pas de… », énumérations par trois systématiques, paragraphes d'une phrase en rafale, morales de fin de paragraphe, « votre compagnon » répété. Ajoutés : conseils concrets (durées de séance, rappel en 5 étapes, règles d'or, sel de déneigement, xylitol, test de la caresse, aménagements pour chien âgé) et 3 à 5 liens internes par article (cours, cours d'essai offert, contact, articles liés). Descriptions Google réécrites (sans « Découvrez »), 155 caractères maximum.
+
 ## V10-027 — 22/12/2026 — 5 articles de février 2027, limites Google en dur
 
 - **5 nouveaux articles du blog public** (textes fournis par Hélène, repris tels quels) :
