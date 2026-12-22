@@ -76,5 +76,6 @@ Demandé par Hélène le 21/12/2026, à publier seulement avec son accord, en 20
 - **Art. 3.2** : promotion de ses propres sites aussi, notamment dans la page Partenaires (ajout du 21/12/2026).
 - **Art. 3.3** nouveau : compte membre de démonstration possible, avec des données fictives seulement, sans accès à aucune donnée du club ni des membres (anciens 3.3 à 3.5 renumérotés 3.4 à 3.6).
 - **Art. 5.2** nouveau : la Développeuse peut faire évoluer le Site au fur et à mesure de ses connaissances (fonctions, design, techniques), gratuitement, sans supprimer les données du Club ni retirer une fonction utilisée sans prévenir.
+- **Art. 6 bis** nouveau (ajout du 22/12/2026) : respect et courtoisie dans tous les échanges entre les parties ; un manquement permet à la partie qui le subit de mettre fin à la convention avec effet immédiat, sans préavis ni mise en demeure, par e-mail (l'export et la suppression des données de l'art. 11.5 restent dus). **Art. 11.4** adapté en conséquence.
 
 Le texte complet du projet est conservé hors du dépôt (dépôt public). Publication : onglet Contenu du site > Convention, par le Super Admin uniquement ; Katia signera à sa connexion suivante.
