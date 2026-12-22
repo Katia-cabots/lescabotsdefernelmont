@@ -1,3 +1,5 @@
+> **V10-025 : ce document est dépassé pour l'ajout d'articles.** Les articles du blog public s'ajoutent et se modifient maintenant dans l'admin (onglet Blog > Blog public). La liste de `assets/blog-programme.js` ne sert plus que de secours si Firebase ne répond pas.
+
 # Blog programmé (publication automatique)
 
 Version du site : **V10-003** (21/12/2026)

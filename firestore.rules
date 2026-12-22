@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-024
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-025
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -700,6 +700,31 @@ service cloud.firestore {
       allow read, delete: if estAdmin();
       allow update: if estAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu', 'traitee', 'membreUid']);
+    }
+
+    // V10-025 — BLOG PUBLIC (articles visibles sans connexion)
+    // Modifiable par l'Admin (Katia) ET le Super Admin (Hélène) : ajouter,
+    // modifier, retirer, supprimer. Règle voulue par Hélène pour tous ses
+    // sites. Lecture publique des articles "publie" (la date de parution est
+    // gérée par le site) et "supprime" (pour que l'ancienne page d'un
+    // article retiré renvoie vers le blog). Les brouillons ne sont lisibles
+    // que par l'Admin et le Super Admin.
+    match /blog_public/{slug} {
+      allow get: if resource.data.statut in ['publie', 'supprime'] || estAdmin();
+      allow list: if resource.data.statut in ['publie', 'supprime'] || estAdmin();
+      allow create, update: if estAdmin()
+        && slug.matches('^[a-z0-9-]{1,90}$')
+        && request.resource.data.keys().hasOnly(['titre', 'resume', 'datePublication', 'statut', 'page',
+             'image', 'imageAlt', 'imageCredit', 'contenu', 'liens', 'dateMaj', 'majPar', 'origine'])
+        && request.resource.data.titre is string && request.resource.data.titre.size() > 0 && request.resource.data.titre.size() <= 160
+        && request.resource.data.resume is string && request.resource.data.resume.size() <= 320
+        && request.resource.data.contenu is string && request.resource.data.contenu.size() <= 60000
+        && request.resource.data.statut in ['publie', 'brouillon', 'supprime']
+        && request.resource.data.datePublication is string && request.resource.data.datePublication.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (request.resource.data.page == slug + '.html' || request.resource.data.page == 'article.html?a=' + slug)
+        && (!('image' in request.resource.data) || (request.resource.data.image is string && request.resource.data.image.size() <= 500))
+        && (!('liens' in request.resource.data) || (request.resource.data.liens is list && request.resource.data.liens.size() <= 10));
+      allow delete: if estAdmin() && resource.data.page == 'article.html?a=' + slug;
     }
 
     // V10-020 — RESTAURATION D'UNE SAUVEGARDE (assets/sauvegarde.js)

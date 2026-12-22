@@ -1,11 +1,11 @@
-# Projet : Les Cabots de Fernelmont — V10-024
-# Chaque lundi à 6 h (heure de Belgique, hiver), ajoute au sitemap les articles
+# Projet : Les Cabots de Fernelmont — V10-025
+# V10-025 : chaque jour à 6 h (heure de Belgique, hiver), met au sitemap les articles
 # du blog parus. Gratuit (GitHub Actions, dépôt public). Lancement manuel possible
 # depuis l'onglet Actions du dépôt.
-name: Sitemap du blog (chaque lundi)
+name: Sitemap du blog (chaque jour)
 on:
   schedule:
-    - cron: "7 5 * * 1"
+    - cron: "7 5 * * *"
   workflow_dispatch:
 permissions:
   contents: write

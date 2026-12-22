@@ -1,4 +1,4 @@
-<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024 -->
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025 -->
 <!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,9 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration — Les Cabots de Fernelmont</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-024">
-<link rel="stylesheet" href="assets/style.css?v=V10-024">
-<link rel="stylesheet" href="assets/app.css?v=V10-024">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-025">
+<link rel="stylesheet" href="assets/style.css?v=V10-025">
+<link rel="stylesheet" href="assets/app.css?v=V10-025">
 </head>
 <body class="app-body">
 
@@ -288,8 +288,8 @@
        - smartphone (écran ≤ 600 px) : 900x225 (bandeau 4:1, texte plus lisible). -->
   <div id="banniereParDefautAdmin" class="hidden banniere-onglets">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-024">
-      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-024" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
+      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-025">
+      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-025" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
     </picture>
   </div>
 
@@ -458,14 +458,35 @@
 
   <div id="panel-blog" class="tab-panel hidden">
     <div class="app-panel">
+      <!-- V10-025 : deux sous-onglets (règle d'Hélène pour tous ses sites) :
+           « Infos membres » (réservé aux membres connectés) et « Blog public »
+           (visible sans connexion), tous deux modifiables par l'Admin et le
+           Super Admin. -->
+      <div class="sous-onglets" role="tablist" aria-label="Blog">
+        <button class="sous-onglet-btn actif" type="button" role="tab" aria-selected="true" data-sous-onglet="blog-membres">Infos membres</button>
+        <button class="sous-onglet-btn" type="button" role="tab" aria-selected="false" data-sous-onglet="blog-public">Blog public</button>
+      </div>
+      <div class="sous-panel" id="sous-panel-blog-membres">
       <div class="section-heading">
-        <h2>Blog</h2>
+        <h2>Infos membres</h2>
         <button class="btn-sm primary" id="btnAjouterArticle">+ Nouvel article</button>
       </div>
       <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Ces articles sont visibles uniquement par les membres connectés, dans l'onglet "Blog" de leur espace.</p>
       <div class="data-list" id="listeArticles"><div class="empty-state">...</div></div>
       <button class="btn-sm" id="btnVoirArticlesArchives" style="margin-top:14px;">Voir les articles archivés</button>
       <div class="data-list" id="listeArticlesArchives" style="margin-top:10px; display:none;"></div>
+      </div>
+      <div class="sous-panel hidden" id="sous-panel-blog-public">
+        <div class="section-heading">
+          <h2>Blog public</h2>
+          <button class="btn-sm primary" type="button" id="btnNouvelArticlePublic">+ Nouvel article</button>
+        </div>
+        <p style="color:var(--slate); font-size:0.85rem; margin-bottom:10px;">Ces articles sont visibles par tout le monde, sans connexion, sur la page « Blog » du site. Chaque article paraît à sa date (dès minuit). Vous pouvez les ajouter, les modifier, les retirer du site ou les supprimer.</p>
+        <div id="blogPublicImport" class="banner-alert hidden" style="margin-bottom:12px;"></div>
+        <div class="data-list" id="listeBlogPublic"><div class="empty-state">Chargement…</div></div>
+        <button class="btn-sm" type="button" id="btnVoirBlogPublicRetires" style="margin-top:14px;">Voir les articles retirés du site</button>
+        <div class="data-list hidden" id="listeBlogPublicRetires" style="margin-top:10px;"></div>
+      </div>
     </div>
   </div>
 
@@ -808,12 +829,13 @@
 <div id="modalZone"></div>
 
 <script src="assets/vendor/jspdf-4.2.1.umd.min.js"></script>
-<script src="assets/blog-programme.js?v=V10-024"></script>
+<script src="assets/blog-programme.js?v=V10-025"></script>
+<script src="assets/blog-rendu.js?v=V10-025"></script>
 <!-- V10-015 : export Excel maison (remplace SheetJS 0.18.5, failles connues) -->
-<script src="assets/vendor/export-xlsx-hla.js?v=V10-024"></script>
+<script src="assets/vendor/export-xlsx-hla.js?v=V10-025"></script>
 <!-- V10-022 : boutons sans onclick (voir assets/actions-securisees.js) -->
-<script src="assets/actions-securisees.js?v=V10-024"></script>
-<script type="module" src="assets/app-admin.js?v=V10-024"></script>
+<script src="assets/actions-securisees.js?v=V10-025"></script>
+<script type="module" src="assets/app-admin.js?v=V10-025"></script>
 <div id="versionTagCoin" style="position:fixed; bottom:10px; right:14px; font-size:0.72rem; color:var(--slate-light); opacity:0.55; z-index:30; pointer-events:none; background:var(--white); padding:2px 6px; border-radius:4px;"></div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -13,17 +13,26 @@
 // Un bandeau le rappelle tant que le dernier article paru n'est pas publié.
 // Aucune connexion à Google depuis le site : tout reste manuel et gratuit.
 // ==========================================================================
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./firebase-config.js?v=V10-024";
+import { db, doc, getDoc, setDoc, serverTimestamp, collection, getDocs } from "./firebase-config.js?v=V10-025";
 
 const URL_SITE = 'https://katia-cabots.github.io/lescabotsdefernelmont/';
 const LIEN_FICHE = 'https://business.google.com/';
 const $ = id => document.getElementById(id);
 
 // Le dernier article paru (date <= aujourd'hui, heure de Belgique).
-export function articleDeLaSemaine() {
+// V10-025 : lu dans Firebase (blog public modifiable dans l'admin), sinon
+// dans la liste de secours de blog-programme.js.
+export async function articleDeLaSemaine() {
   const bp = window.BlogProgramme;
   if (!bp) return null;
-  const parus = bp.ARTICLES.filter(a => bp.estPublie(a.date)).sort((a, b) => b.date.localeCompare(a.date));
+  let liste = bp.ARTICLES;
+  try {
+    const snap = await getDocs(collection(db, 'blog_public'));
+    const fb = snap.docs.map(d => d.data()).filter(d => d.statut === 'publie')
+      .map(d => ({ fichier: d.page, date: d.datePublication, titre: d.titre, resume: d.resume }));
+    if (fb.length) liste = fb;
+  } catch (e) { /* liste de secours */ }
+  const parus = liste.filter(a => bp.estPublie(a.date)).sort((a, b) => b.date.localeCompare(a.date));
   return parus[0] || null;
 }
 
@@ -37,7 +46,7 @@ export function texteGoogleBusiness(a) {
 export async function initialiserGoogleBusiness() {
   const zone = $('gbpPublication');
   if (!zone) return;
-  const a = articleDeLaSemaine();
+  const a = await articleDeLaSemaine();
   if (!a) { zone.textContent = 'Aucun article paru pour le moment.'; return; }
   const texte = texteGoogleBusiness(a);
   let dejaFait = false;

@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-024
+# Projet : Les Cabots de Fernelmont — V10-025
 # À chaque publication : images en WebP, images présentes, CSP sur chaque page,
 # test de la sauvegarde chiffrée. Gratuit (GitHub Actions, dépôt public).
 name: Contrôle du site
@@ -17,3 +17,4 @@ jobs:
       - run: python3 outils/controle_site.py
       - run: node outils/test_sauvegarde.mjs
       - run: node outils/test_actions.mjs
+      - run: node outils/test_blog_rendu.mjs

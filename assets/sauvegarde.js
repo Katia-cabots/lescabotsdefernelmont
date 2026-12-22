@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -24,16 +24,17 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, collection, getDocs, serverTimestamp, Timestamp
-} from "./firebase-config.js?v=V10-024";
-import { versJson, depuisJson, chiffrer, dechiffrer, LONGUEUR_MIN_PHRASE } from "./sauvegarde-coeur.js?v=V10-024";
-import { VERSION_SITE } from "./version.js?v=V10-024";
+} from "./firebase-config.js?v=V10-025";
+import { versJson, depuisJson, chiffrer, dechiffrer, LONGUEUR_MIN_PHRASE } from "./sauvegarde-coeur.js?v=V10-025";
+import { VERSION_SITE } from "./version.js?v=V10-025";
 
 export const COLLECTIONS_SAUVEGARDE = [
   'membres', 'groupes', 'presences', 'abonnements', 'annulations', 'confirmations', 'exceptions_horaire',
   'paiements', 'factures', 'notes_credit', 'services', 'articles_boutique', 'commandes', 'campagnes',
   'precommandes', 'dogsitting', 'dogsitting_dates', 'rdv', 'rdv_admin', 'rdv_cibles', 'rdv_reponses',
   'conversations', 'articles', 'videos', 'partenaires', 'demandes_info', 'livre_or', 'enquetes_renseignements',
-  'reglement', 'contenu_site', 'parametres', 'contrat_versions', 'contrat_acceptations', 'avis', 'demandes_essai'
+  'reglement', 'contenu_site', 'parametres', 'contrat_versions', 'contrat_acceptations', 'avis', 'demandes_essai',
+  'blog_public' // V10-025
 ];
 // Sous-collections : [collection parente, sous-collection]
 export const SOUS_COLLECTIONS = [['conversations', 'messages'], ['videos', 'commentaires']];

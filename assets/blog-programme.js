@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,11 @@
 // AJOUTER UN ARTICLE : voir docs/BLOG-PROGRAMME.md.
 // ==========================================================================
 (function () {
-  const ARTICLES = [
+  // V10-025 : liste de SECOURS. Les articles sont désormais dans Firebase
+  // (collection blog_public, modifiables dans l'admin) ; blog-public.js
+  // remplace cette liste par celle de Firebase dès qu'elle est chargée
+  // (utiliser()). Sans Firebase, le site retombe sur cette liste.
+  let ARTICLES = [
     {"fichier": "blog-feux-artifice-preparer-chien.html", "date": "2026-12-21", "titre": "Feux d'artifice du Nouvel An : préparer son chien dès maintenant", "resume": "Il reste dix jours avant le réveillon. C'est assez pour aider votre chien à mieux vivre la soirée."},
     {"fichier": "blog-reveillon-chien-pendant-feux.html", "date": "2026-12-28", "titre": "Le soir du réveillon : comment aider son chien pendant les feux d'artifice", "resume": "La sortie avant la nuit, le refuge, le bruit de fond, et le droit de le consoler : le guide du 31 décembre."},
     {"fichier": "blog-apres-fetes-chien-peur-bruits.html", "date": "2027-01-04", "titre": "Après les fêtes : mon chien a encore peur des bruits, que faire ?", "resume": "Il refuse de sortir, sursaute au moindre bruit, ne lâche plus vos pieds ? Voici comment l'aider à retrouver son calme."},
@@ -73,6 +77,12 @@
   // Charge le texte complet d'un article depuis sa page (même site) et ne
   // garde que le corps de l'article (sans la ligne "Publié le...").
   async function chargerCorps(fichier) {
+    // V10-025 : texte venant de Firebase, mis en forme sans aller chercher la page.
+    const a = ARTICLES.find(x => x.fichier === fichier);
+    if (a && a.contenu !== undefined && window.BlogRendu) {
+      return (a.image ? `<figure class="article-illustration"><img src="${echapper(a.image)}" alt="${echapper(a.imageAlt || '')}" loading="lazy" decoding="async">${a.imageCredit ? `<figcaption>${window.BlogRendu.enLigne(a.imageCredit)}</figcaption>` : ''}</figure>` : '')
+        + window.BlogRendu.versHtml(a.contenu);
+    }
     const reponse = await fetch(fichier, { cache: 'no-cache' });
     if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
     const page = new DOMParser().parseFromString(await reponse.text(), 'text/html');
@@ -145,7 +155,9 @@
     const bloc = document.querySelector('.a-lire-aussi');
     if (!bloc) return;
     const fichiers = (bloc.dataset.articles || '').split(',').filter(Boolean);
-    const page = (location.pathname.split('/').pop() || '');
+    // V10-025 : les nouveaux articles ont une adresse article.html?a=xxx
+    const nomPage = (location.pathname.split('/').pop() || '');
+    const page = nomPage === 'article.html' ? nomPage + '?a=' + (new URLSearchParams(location.search).get('a') || '') : nomPage;
     const choisis = fichiers
       .map(f => ARTICLES.find(a => a.fichier === f))
       .filter(a => a && estPublie(a.date))
@@ -161,5 +173,12 @@
     bloc.hidden = false;
   }
 
-  window.BlogProgramme = { afficherListe, protegerArticle, afficherALireAussi, estPublie, ARTICLES };
+  // V10-025 : remplace la liste de secours par celle de Firebase.
+  function utiliser(liste) {
+    ARTICLES = liste;
+    window.BlogProgramme.ARTICLES = liste;
+  }
+
+  const ARTICLES_ORIGINE = ARTICLES.slice(); // pages blog-xxx.html d'origine (import dans l'admin)
+  window.BlogProgramme = { afficherListe, protegerArticle, afficherALireAussi, estPublie, articlesPublies, utiliser, ARTICLES, ARTICLES_ORIGINE };
 })();

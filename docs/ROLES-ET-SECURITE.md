@@ -119,3 +119,8 @@ Super Admin uniquement, onglet Maintenance. Une fois par mois : télécharger la
 ## Boutons sans script dans le HTML — V10-022
 
 Ne jamais écrire `onclick="…"` (ni `onchange`, `oninput`…) : la règle de sécurité le bloque et le contrôle automatique refuse la publication. Écrire `data-on-click="window.maFonction('id', 2)"` : `assets/actions-securisees.js` l'exécute sans `eval`, seulement pour une fonction définie par le site sur `window`. Arguments permis : texte entre guillemets, nombre, true, false, null, this, this.checked, this.value, event.
+
+
+## Blog public — V10-025
+
+Admin et Super Admin : onglet Blog > « Blog public ». Ajouter, modifier, retirer, remettre en ligne, supprimer (nouveaux articles seulement). Collection `blog_public` : lecture publique des articles `publie` et `supprime`, brouillons lisibles seulement par l'Admin et le Super Admin. Texte en mise en forme simple, jamais de HTML (`assets/blog-rendu.js`). Les membres et le compte démo n'y ont aucun accès en écriture.

@@ -1,5 +1,17 @@
 # Historique des versions
 
+## V10-025 — 22/12/2026 — Blog public modifiable dans l'admin (deux sous-onglets)
+
+- **Onglet Blog de l'admin (Admin ET Super Admin) : deux sous-onglets** (règle d'Hélène pour tous ses sites) :
+  - « Infos membres » : l'ancien blog réservé aux membres connectés (inchangé) ;
+  - « Blog public » : les articles visibles sans connexion, que l'Admin et le Super Admin peuvent ajouter, modifier (titre, résumé, date de parution, image, texte), voir en aperçu, retirer du site, remettre en ligne et supprimer.
+- Articles rangés dans Firebase (collection `blog_public`, une fiche par article). Les 14 articles d'origine s'importent une fois avec le bouton « Importer les articles » (texte, titres, listes, gras, liens, image et vidéo repris fidèlement, contrôlé article par article) ; leur page `blog-xxx.html` garde son adresse et affiche ensuite le texte de Firebase. Un article d'origine ne peut pas être effacé, seulement retiré du site (sa page renvoie alors vers le blog). Les nouveaux articles ont une page `article.html?a=adresse`.
+- Mise en forme simple, sans HTML (`assets/blog-rendu.js`) : `##` titre, `-` liste, `**gras**`, `[lien](adresse)`, `[[image …]]`, `[[video …]]`. Tout est échappé : aucun HTML ni script tapé n'est exécuté (test `outils/test_blog_rendu.mjs`, 10 contrôles).
+- Règles Firestore `blog_public` : lecture publique des articles publiés ou retirés, brouillons réservés à l'Admin et au Super Admin, écriture Admin et Super Admin avec contrôle des champs, effacement seulement pour les nouveaux articles.
+- Page Blog, « À lire aussi », publication Google Business de la semaine et sauvegarde complète tiennent compte des articles de Firebase. Liste de secours (`assets/blog-programme.js`) si Firebase ne répond pas.
+- Sitemap : l'automate passe à **chaque jour** (au lieu du lundi) et lit Firebase : il ajoute les articles parus et enlève les articles retirés.
+- Tests : 47 contrôles (liste, pages d'origine et nouvelles, article programmé, brouillon, retiré, inexistant, import, création, modification, retrait, suppression, en Admin et en Super Admin), aucun débordement à 320 px, aucune erreur.
+
 ## V10-024 — 22/12/2026 — Effets 3D, micro-animations, vouvoiement partout
 
 - **Effets 3D** (`assets/effets.js` + bloc V10-024 de `assets/style.css`, 26 pages publiques) : les cartes (accueil, activités, blog, tarifs, partenaires, contact, avis) s'inclinent vers la souris avec un reflet de lumière (6° au plus) ; titres et cartes apparaissent au défilement en montant et en se redressant, les uns après les autres ; dans le bandeau du haut, la piste de pattes et le titre bougent légèrement avec la souris (effet de profondeur).

@@ -1,0 +1,258 @@
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025
+// © 2026 Hélène Laruelle. Tous droits réservés.
+// Ce code ne peut être utilisé, copié ou modifié sans autorisation
+// écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
+
+// ==========================================================================
+// V10-025 — ADMIN : sous-onglet « Blog public » (onglet Blog)
+// --------------------------------------------------------------------------
+// Règle d'Hélène pour tous ses sites : le blog visible sans connexion est
+// toujours modifiable par l'Admin ET le Super Admin (ajouter, modifier,
+// retirer du site, remettre en ligne, supprimer).
+// - Les articles d'origine (pages blog-xxx.html) sont importés une fois
+//   dans Firebase (bouton d'import) ; ensuite, c'est le texte de Firebase
+//   qui s'affiche sur leur page. Un article d'origine n'est jamais effacé,
+//   seulement « retiré du site » (sa page renvoie alors vers le blog).
+// - Les nouveaux articles ont une page article.html?a=adresse.
+// - Mise en forme simple, sans HTML : voir assets/blog-rendu.js.
+// Collection Firestore : blog_public (règles V10-025).
+// ==========================================================================
+import {
+  db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
+} from "./firebase-config.js?v=V10-025";
+
+const R = window.BlogRendu;
+const $ = id => document.getElementById(id);
+let articles = [];       // { id, ...données }
+let quiSuisJe = 'admin';
+
+const AIDE = `Mise en forme : ligne vide = nouveau paragraphe · ## Titre de partie · ### Sous-titre · - élément de liste · 1. élément numéroté · **gras** · [texte du lien](https://adresse ou contact.html) · [[image adresse | description | légende]] · [[video adresse-de-la-video.mp4 | adresse-de-l-image | légende]]`;
+
+function etat(a) {
+  if (a.statut === 'supprime') return { cle: 'retire', texte: 'Retiré du site', classe: 'badge-neutral' };
+  if (a.statut === 'brouillon') return { cle: 'brouillon', texte: 'Brouillon', classe: 'badge-neutral' };
+  if (a.datePublication > R.aujourdhui()) return { cle: 'programme', texte: `Programmé le ${R.dateLisible(a.datePublication)}`, classe: 'badge-warn' };
+  return { cle: 'publie', texte: 'En ligne', classe: 'badge-ok' };
+}
+
+function ligne(a) {
+  const e = etat(a);
+  const retire = e.cle === 'retire';
+  const origine = a.page !== `article.html?a=${a.id}`;
+  return `
+    <div class="data-row">
+      <div class="data-main">
+        <div class="data-title">${R.esc(a.titre)}</div>
+        <div class="data-sub">${R.dateLisible(a.datePublication)} · <span class="badge ${e.classe}">${e.texte}</span></div>
+        <div class="data-sub">${R.esc((a.resume || '').slice(0, 120))}${(a.resume || '').length > 120 ? '…' : ''}</div>
+      </div>
+      <div class="data-actions">
+        ${e.cle === 'publie' ? `<a class="btn-sm" href="${R.esc(a.page)}" target="_blank" rel="noopener"><i class="ico ico-external-link" aria-hidden="true"></i> Voir</a>` : ''}
+        <button class="btn-sm" type="button" data-on-click="window.apercuBlogPublic('${a.id}')"><i class="ico ico-eye" aria-hidden="true"></i> Aperçu</button>
+        ${retire ? '' : `<button class="btn-sm" type="button" data-on-click="window.editerBlogPublic('${a.id}')">Modifier</button>`}
+        ${retire
+          ? `<button class="btn-sm" type="button" data-on-click="window.remettreBlogPublic('${a.id}')">Remettre en ligne</button>` +
+            (origine ? '' : `<button class="btn-sm danger" type="button" data-on-click="window.effacerBlogPublic('${a.id}')">Supprimer définitivement</button>`)
+          : `<button class="btn-sm danger" type="button" data-on-click="window.retirerBlogPublic('${a.id}')">Retirer du site</button>`}
+      </div>
+    </div>`;
+}
+
+async function charger() {
+  const zone = $('listeBlogPublic');
+  if (!zone) return;
+  try {
+    const snap = await getDocs(collection(db, 'blog_public'));
+    articles = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.datePublication || '').localeCompare(a.datePublication || ''));
+  } catch (e) {
+    zone.innerHTML = `<div class="empty-state">Lecture impossible (${R.esc(e.code || e.message)}).</div>`;
+    return;
+  }
+  const actifs = articles.filter(a => a.statut !== 'supprime');
+  const retires = articles.filter(a => a.statut === 'supprime');
+  zone.innerHTML = actifs.length ? actifs.map(ligne).join('') : '<div class="empty-state">Aucun article pour le moment.</div>';
+  $('listeBlogPublicRetires').innerHTML = retires.length ? retires.map(ligne).join('') : '<div class="empty-state">Aucun article retiré.</div>';
+  $('btnVoirBlogPublicRetires').textContent = `Voir les articles retirés du site (${retires.length})`;
+  afficherImport();
+}
+
+// --- Import des articles d'origine (pages blog-xxx.html) -------------------
+function aImporter() {
+  const source = (window.BlogProgramme && window.BlogProgramme.ARTICLES_ORIGINE) || [];
+  return source.filter(a => !articles.some(x => x.id === a.fichier.replace(/\.html$/, '')));
+}
+
+function afficherImport() {
+  const z = $('blogPublicImport');
+  const reste = aImporter();
+  if (!reste.length) { z.classList.add('hidden'); return; }
+  z.classList.remove('hidden');
+  z.innerHTML = `<span>${reste.length} article(s) du site ne sont pas encore modifiables ici. Importez-les une fois : leur texte actuel est copié dans l'éditeur, sans rien changer sur le site.</span>
+    <button class="btn-sm primary" type="button" id="btnImporterBlogPublic" style="margin-left:8px;">Importer les articles</button>`;
+  $('btnImporterBlogPublic').addEventListener('click', importer);
+}
+
+async function importer() {
+  const bouton = $('btnImporterBlogPublic');
+  bouton.disabled = true;
+  const reste = aImporter();
+  let ok = 0; const echecs = [];
+  for (const a of reste) {
+    bouton.textContent = `Import ${ok + echecs.length + 1}/${reste.length}…`;
+    try {
+      const rep = await fetch(a.fichier + '?import=' + Date.now(), { cache: 'no-store' });
+      if (!rep.ok) throw new Error('HTTP ' + rep.status);
+      const page = new DOMParser().parseFromString(await rep.text(), 'text/html');
+      const corps = page.querySelector('.article-body');
+      if (!corps) throw new Error('texte introuvable');
+      const liens = (page.querySelector('.a-lire-aussi')?.dataset.articles || '').split(',').filter(Boolean).slice(0, 10);
+      const conv = R.depuisHtml(corps);
+      const slug = a.fichier.replace(/\.html$/, '');
+      await setDoc(doc(db, 'blog_public', slug), {
+        titre: (page.querySelector('.page-hero h1')?.textContent || a.titre).trim(),
+        resume: (page.querySelector('meta[name="description"]')?.getAttribute('content') || a.resume || '').slice(0, 320),
+        datePublication: a.date, statut: 'publie', page: a.fichier,
+        image: conv.image, imageAlt: conv.imageAlt, imageCredit: conv.imageCredit,
+        contenu: conv.contenu, liens, origine: 'page-du-site',
+        dateMaj: serverTimestamp(), majPar: quiSuisJe
+      });
+      ok++;
+    } catch (e) { echecs.push(`${a.fichier} (${e.code || e.message})`); }
+  }
+  await charger();
+  const z = $('blogPublicImport');
+  if (echecs.length) {
+    z.classList.remove('hidden');
+    z.textContent = `${ok} article(s) importé(s). Échec pour : ${echecs.join(', ')}.`;
+  }
+}
+
+// --- Éditeur ----------------------------------------------------------------
+function ouvrirEditeur(a) {
+  const edit = !!a;
+  const v = (x) => R.esc(x || '');
+  document.getElementById('modalZone').innerHTML = `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-box" style="max-width:780px;">
+        <h3>${edit ? 'Modifier l\'article du blog public' : 'Nouvel article du blog public'}</h3>
+        <div class="field"><label for="bp-titre">Titre</label><input id="bp-titre" maxlength="160" value="${v(a?.titre)}"></div>
+        <div class="field"><label for="bp-resume">Résumé (montré dans la liste du blog et sur Google, 160 caractères conseillés)</label>
+          <textarea id="bp-resume" rows="2" maxlength="320" style="resize:vertical;">${v(a?.resume)}</textarea>
+          <p style="font-size:0.78rem; color:var(--slate);" id="bp-resume-compte"></p></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="field" style="flex:1 1 180px;"><label for="bp-date">Date de parution</label><input type="date" id="bp-date" value="${v(a?.datePublication || R.aujourdhui())}"></div>
+          <div class="field" style="flex:1 1 180px;"><label for="bp-statut">État</label>
+            <select id="bp-statut">
+              <option value="publie"${a?.statut !== 'brouillon' ? ' selected' : ''}>À publier à la date choisie</option>
+              <option value="brouillon"${a?.statut === 'brouillon' ? ' selected' : ''}>Brouillon (invisible sur le site)</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="bp-image">Image principale (adresse https://… ou fichier du dossier « assets » du site, facultatif)</label><input id="bp-image" maxlength="500" value="${v(a?.image)}"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="field" style="flex:1 1 220px;"><label for="bp-image-alt">Description de l'image</label><input id="bp-image-alt" maxlength="200" value="${v(a?.imageAlt)}"></div>
+          <div class="field" style="flex:1 1 220px;"><label for="bp-image-credit">Crédit de l'image</label><input id="bp-image-credit" maxlength="300" value="${v(a?.imageCredit)}" placeholder="Photo d'illustration"></div>
+        </div>
+        <div class="field"><label for="bp-contenu">Texte de l'article</label>
+          <textarea id="bp-contenu" rows="16" style="resize:vertical; font-family:inherit;">${v(a?.contenu)}</textarea>
+          <p style="font-size:0.78rem; color:var(--slate); margin-top:4px;">${R.esc(AIDE)}</p></div>
+        <p id="bp-statut-msg" style="font-size:0.85rem; color:var(--slate); white-space:pre-line;"></p>
+        <div id="bp-apercu" class="article-body hidden" style="border:1px solid #EAE2D3; border-radius:var(--radius); padding:16px; margin-bottom:12px; background:var(--white);"></div>
+        <div class="modal-actions">
+          <button class="btn-sm" type="button" data-on-click="window.fermerModal()">Annuler</button>
+          <button class="btn-sm" type="button" id="bp-voir"><i class="ico ico-eye" aria-hidden="true"></i> Aperçu</button>
+          <button class="btn-sm primary" type="button" id="bp-enregistrer">Enregistrer</button>
+        </div>
+      </div>
+    </div>`;
+  const compte = () => { const n = $('bp-resume').value.length; $('bp-resume-compte').textContent = `${n} caractère(s)${n > 160 ? ' : un peu long pour Google' : ''}`; };
+  $('bp-resume').addEventListener('input', compte); compte();
+  $('bp-voir').addEventListener('click', () => {
+    const z = $('bp-apercu');
+    z.innerHTML = rendu(lireFormulaire());
+    z.classList.remove('hidden');
+    z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  $('bp-enregistrer').addEventListener('click', () => enregistrer(a));
+}
+
+function lireFormulaire() {
+  return {
+    titre: $('bp-titre').value.trim(), resume: $('bp-resume').value.trim(),
+    datePublication: $('bp-date').value, statut: $('bp-statut').value,
+    image: $('bp-image').value.trim(), imageAlt: $('bp-image-alt').value.trim(),
+    imageCredit: $('bp-image-credit').value.trim(), contenu: $('bp-contenu').value.replace(/\s+$/, '')
+  };
+}
+
+function rendu(a) {
+  const img = R.mediaSur(a.image)
+    ? `<figure class="article-illustration"><img src="${R.esc(a.image)}" alt="${R.esc(a.imageAlt)}">${a.imageCredit ? `<figcaption>${R.enLigne(a.imageCredit)}</figcaption>` : ''}</figure>` : '';
+  return `<h2 style="margin-top:0;">${R.esc(a.titre)}</h2><p class="article-date">Publié le ${R.dateLisible(a.datePublication)} · par Katia</p>${img}${R.versHtml(a.contenu)}`;
+}
+
+async function enregistrer(ancien) {
+  const msg = t => { $('bp-statut-msg').textContent = t; };
+  const d = lireFormulaire();
+  if (!d.titre) { msg('Indiquez un titre.'); return; }
+  if (!d.contenu) { msg('Écrivez le texte de l\'article.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.datePublication)) { msg('Choisissez une date de parution.'); return; }
+  if (d.image && !R.mediaSur(d.image)) { msg('L\'adresse de l\'image doit commencer par https:// ou être un fichier du dossier « assets » du site.'); return; }
+  let id = ancien?.id;
+  let page = ancien?.page;
+  if (!id) {
+    const base = R.slugifier(d.titre);
+    id = base; let n = 2;
+    while (articles.some(x => x.id === id) || (await getDoc(doc(db, 'blog_public', id))).exists()) id = `${base}-${n++}`;
+    page = `article.html?a=${id}`;
+  }
+  const donnees = {
+    ...d, page, liens: ancien?.liens || [], dateMaj: serverTimestamp(), majPar: quiSuisJe
+  };
+  if (ancien?.origine) donnees.origine = ancien.origine;
+  $('bp-enregistrer').disabled = true;
+  try {
+    await setDoc(doc(db, 'blog_public', id), donnees);
+    window.fermerModal();
+    await charger();
+  } catch (e) {
+    msg('Enregistrement impossible : ' + (e.code || e.message));
+    $('bp-enregistrer').disabled = false;
+  }
+}
+
+async function changerStatut(id, statut) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  const { id: _, ...donnees } = a;
+  await setDoc(doc(db, 'blog_public', id), { ...donnees, statut, dateMaj: serverTimestamp(), majPar: quiSuisJe });
+  await charger();
+}
+
+window.chargerBlogPublic = charger;
+window.editerBlogPublic = (id) => ouvrirEditeur(articles.find(x => x.id === id));
+window.apercuBlogPublic = (id) => {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('modalZone').innerHTML = `
+    <div class="modal-overlay" id="modalOverlay"><div class="modal-box" style="max-width:780px;">
+      <div class="article-body">${rendu(a)}</div>
+      <div class="modal-actions"><button class="btn-sm" type="button" data-on-click="window.fermerModal()">Fermer</button></div>
+    </div></div>`;
+};
+window.retirerBlogPublic = async (id) => {
+  if (!confirm('Retirer cet article du site ? Il ne sera plus visible, mais vous pourrez le remettre en ligne.')) return;
+  await changerStatut(id, 'supprime');
+};
+window.remettreBlogPublic = async (id) => changerStatut(id, 'publie');
+window.effacerBlogPublic = async (id) => {
+  if (!confirm('Supprimer définitivement cet article ? Cette action ne peut pas être annulée.')) return;
+  await deleteDoc(doc(db, 'blog_public', id));
+  await charger();
+};
+
+export function initialiserBlogPublic(identifiant) {
+  quiSuisJe = identifiant || 'admin';
+  $('btnNouvelArticlePublic')?.addEventListener('click', () => ouvrirEditeur(null));
+  $('btnVoirBlogPublicRetires')?.addEventListener('click', () => $('listeBlogPublicRetires').classList.toggle('hidden'));
+}

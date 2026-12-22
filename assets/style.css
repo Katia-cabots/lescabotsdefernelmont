@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-024 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-025 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -1417,3 +1417,9 @@ body { background: var(--paper); color: var(--ink); }
 @media (hover: hover) and (prefers-reduced-motion: reduce) {
   .link-card:hover, .blog-card:hover { transform: translateY(-3px) !important; }
 }
+
+/* V10-025 — Blog public modifiable dans l'admin */
+.article-body .article-date { color: var(--slate); font-size: 0.9rem; }
+.article-body .article-video { margin: 26px 0; }
+.article-body .article-video video { width: 100%; display: block; border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.article-body .article-video-legende { font-size: 0.85rem; color: var(--slate); margin-top: 8px; text-align: center; }
