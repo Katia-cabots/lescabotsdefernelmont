@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-034
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-035
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -9,11 +9,11 @@ import {
   doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, onSnapshot,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, identifiantVersEmail, enregistrerMotDePasse,
   verifyBeforeUpdateEmail, estEmailTechnique
-} from "./firebase-config.js?v=V10-034";
-import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-034";
-import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-034";
+} from "./firebase-config.js?v=V10-035";
+import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-035";
+import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-035";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, prenomInitiale, doitDemanderAvis,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-034";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-035";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -1645,7 +1645,58 @@ async function chargerBlogMembre() {
     return (dateEffective || '') > plusRecente ? (dateEffective || '') : plusRecente;
   }, '');
   const dernierVu = membreData.dernierBlogVu || '';
-  document.getElementById('tabBlogBtn')?.classList.toggle('has-unread', dernierArticle > dernierVu);
+  // V10-035 : le point rouge tient aussi compte du blog public (articles
+  // parus depuis la dernière visite de l'onglet Blog), avec un encart
+  // « Nouveau sur le blog » qui donne envie d'aller lire.
+  const nouveauxPublics = await nouveautesBlogPublic(dernierVu);
+  const dernierPublic = nouveauxPublics.length ? nouveauxPublics[0].date : '';
+  afficherEncartNouveautes(nouveauxPublics);
+  document.getElementById('tabBlogBtn')?.classList.toggle('has-unread', dernierArticle > dernierVu || dernierPublic > dernierVu);
+}
+
+// V10-035 — Articles du blog public parus après la dernière visite du membre.
+// Sources : les articles publiés dans l'éditeur (Firebase) + les pages
+// programmées dans le code pas encore importées. Un article retiré du site
+// (statut « supprime ») n'est jamais signalé.
+async function nouveautesBlogPublic(dernierVu) {
+  const BP = window.BlogProgramme;
+  if (!BP) return [];
+  const parPage = new Map();
+  BP.articlesPublies().forEach(a => parPage.set(a.fichier, { titre: a.titre, resume: a.resume, date: a.date, page: a.fichier }));
+  try {
+    const snap = await getDocs(query(collection(db, 'blog_public'), where('statut', 'in', ['publie', 'supprime'])));
+    snap.forEach(d => {
+      const a = d.data();
+      const page = a.page || ('article.html?a=' + d.id);
+      if (a.statut === 'supprime') { parPage.delete(page); return; }
+      if (a.datePublication && BP.estPublie(a.datePublication)) {
+        parPage.set(page, { titre: a.titre, resume: a.resume, date: a.datePublication, page });
+      }
+    });
+  } catch (e) { /* hors ligne : on garde la liste du code */ }
+  return [...parPage.values()]
+    .filter(a => !dernierVu || a.date > dernierVu)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    // Premier passage d'un membre : seulement ce qui est paru depuis 14 jours
+    .filter(a => dernierVu || a.date >= dateISOLocale(new Date(Date.now() - 14 * 864e5)));
+}
+
+function afficherEncartNouveautes(liste) {
+  document.getElementById('encartNouveautesBlog')?.remove();
+  if (!liste.length) return;
+  const wrap = document.getElementById('zoneBlog');
+  if (!wrap) return;
+  const [premier, ...autres] = liste;
+  const encart = document.createElement('div');
+  encart.id = 'encartNouveautesBlog';
+  encart.className = 'encart-nouveau-blog';
+  encart.innerHTML = `
+    <span class="etiquette-nouveau">Nouveau</span>
+    <h3>${escapeHtml(premier.titre)}</h3>
+    <p>${escapeHtml(premier.resume || '')}</p>
+    <a class="btn-sm primary" href="${escapeHtml(premier.page)}">Lire l'article</a>
+    ${autres.length ? `<p class="encart-autres">Aussi paru depuis votre dernière visite : ${autres.slice(0, 3).map(a => `<a href="${escapeHtml(a.page)}">${escapeHtml(a.titre)}</a>`).join(', ')}</p>` : ''}`;
+  wrap.before(encart);
 }
 
 window.marquerBlogLu = async () => {

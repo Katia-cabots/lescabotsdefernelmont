@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-034 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-035 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -1010,3 +1010,26 @@
 .btn-sm.primary:hover { background: var(--terracotta-fonce); border-color: var(--terracotta-fonce); }
 .chat-bubble.moi { color: var(--white); }
 .chat-bubble.moi a { color: var(--white); }
+
+/* V10-035 — Point rouge « nouveau » qui pulse doucement + encart du blog */
+@media (prefers-reduced-motion: no-preference) {
+  .tab-btn.has-unread::after { animation: pastille-pulse 1.8s ease-out infinite; }
+}
+@keyframes pastille-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, .55), 0 0 0 2px #FFFFFF; }
+  70% { box-shadow: 0 0 0 7px rgba(192, 57, 43, 0), 0 0 0 2px #FFFFFF; }
+  100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0), 0 0 0 2px #FFFFFF; }
+}
+.encart-nouveau-blog {
+  position: relative; margin: 0 0 16px; padding: 16px 18px 16px 22px;
+  background: #FFF7EC; border: 1px solid #E9CFA6; border-left: 5px solid #C0392B; border-radius: 12px;
+}
+.encart-nouveau-blog h3 { font-size: 1.1rem; margin: 6px 0; }
+.encart-nouveau-blog p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.encart-nouveau-blog .btn-sm { display: inline-block; text-decoration: none; }
+.encart-nouveau-blog .encart-autres { margin: 10px 0 0; font-size: .9rem; }
+.etiquette-nouveau {
+  display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; color: #C0392B;
+}
+.etiquette-nouveau::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #C0392B; }

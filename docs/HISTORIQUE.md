@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-035 — 23/12/2026 — Point rouge « nouvel article » pour les membres
+
+- Espace membre : le point rouge de l'onglet Blog s'allume aussi quand un article du blog public est paru depuis la dernière visite de l'onglet (avant : seulement les infos membres). Sources : articles publiés dans l'éditeur (Firebase) et pages programmées pas encore importées ; un article retiré n'est jamais signalé. Premier passage d'un membre : seulement les 14 derniers jours.
+- Le point rouge pulse doucement (désactivé si l'appareil demande moins d'animations).
+- Encart « Nouveau » en haut de l'onglet Blog : titre, résumé, bouton « Lire l'article », et la liste des autres articles parus depuis la dernière visite.
+- Aucune nouvelle donnée personnelle : on réutilise la date `dernierBlogVu` déjà enregistrée sur la fiche du membre.
+- Tests : 360 px et 1280 px, point allumé si article plus récent, éteint sinon.
+
 ## V10-034 — 23/12/2026 — Articles de juin-juillet 2027
 
 - 5 articles, décalés d'une semaine (le 14/06 était déjà pris par les jeux de flair) :
