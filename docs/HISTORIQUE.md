@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-037 — 23/12/2026 — Articles de la rentrée à la Toussaint 2027
+
+- 10 articles : 23/08 rentrée ; 06/09 écoute à l'extérieur (distractions) ; 13/09 attention permanente ; 20/09 refus d'avancer ; 27/09 jeux de balle ; 04/10 accepter les soins ; 11/10 mange tout en promenade ; 18/10 promenades d'automne ; 25/10 Halloween ; 01/11 jalousie.
+- Rentrée au 23/08 (avant la reprise scolaire) : l'article vélos passe du 23/08 au 30/08. Halloween avancé au 25/10 (avant le 31/10), jalousie après. Annonces de fin réalignées (visiteurs → rentrée → vélos → distractions ; automne → Halloween → jalousie → obscurité).
+- Adresse sans accent : blog-chien-obeissance-distractions.
+- Passe anti-tics : également, particulièrement, davantage, véritable, constitue, compagnon, « découvrez » retirés ; chute de l'article balle revue.
+- Tests : 11 articles cachés la veille, visibles le jour même, 360 px sans débordement (22/22).
+
 ## V10-036 — 23/12/2026 — Articles de juillet-août 2027
 
 - 5 articles :

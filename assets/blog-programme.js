@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-036
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-037
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -67,7 +67,17 @@
     {"fichier": "blog-chien-peur-orages-ete.html", "date": "2027-08-02", "titre": "Pourquoi votre chien a-t-il si peur des orages ?", "resume": "Votre chien anticipe les orages et cherche à se cacher ? Comprenez ses réactions et aménagez son environnement pour l'aider à retrouver son calme."},
     {"fichier": "blog-chien-protection-ressources.html", "date": "2027-08-09", "titre": "Mon chien protège ses jouets : comment réagir ?", "resume": "Votre chien protège sa gamelle, ses jouets ou ses objets ? Comprenez la protection des ressources et adoptez des réactions sécurisées."},
     {"fichier": "blog-chien-saute-sur-visiteurs.html", "date": "2027-08-16", "titre": "Mon chien saute sur les visiteurs : que faire ?", "resume": "Votre chien saute sur vos invités ? Apprenez-lui une autre manière de les accueillir avec des exercices progressifs et des règles simples."},
-    {"fichier": "blog-chien-poursuit-velos-joggeurs.html", "date": "2027-08-23", "titre": "Pourquoi votre chien poursuit les vélos et les joggeurs", "resume": "Votre chien réagit aux vélos ou aux joggeurs ? Comprenez ses motivations et travaillez progressivement pour sécuriser vos promenades."},
+    {"fichier": "blog-chien-poursuit-velos-joggeurs.html", "date": "2027-08-30", "titre": "Pourquoi votre chien poursuit les vélos et les joggeurs", "resume": "Votre chien réagit aux vélos ou aux joggeurs ? Comprenez ses motivations et travaillez progressivement pour sécuriser vos promenades."},
+    {"fichier": "blog-rentree-chien-changement-rythme.html", "date": "2027-08-23", "titre": "La rentrée approche : préparez aussi votre chien", "resume": "La rentrée modifie les habitudes de votre chien. Préparez progressivement les nouvelles journées, les absences et les horaires de promenade."},
+    {"fichier": "blog-chien-obeissance-distractions.html", "date": "2027-09-06", "titre": "Pourquoi votre chien vous écoute moins à l'extérieur", "resume": "Votre chien réussit ses exercices à la maison mais vous ignore dehors ? Apprenez à travailler les distractions et à adapter vos demandes."},
+    {"fichier": "blog-chien-reclame-attention-permanence.html", "date": "2027-09-13", "titre": "Mon chien réclame constamment mon attention", "resume": "Votre chien vous sollicite sans arrêt ? Identifiez ses besoins et apprenez-lui progressivement à profiter des moments où vous êtes occupé."},
+    {"fichier": "blog-chien-refuse-avancer-promenade.html", "date": "2027-09-20", "titre": "Pourquoi votre chien refuse-t-il parfois d'avancer ?", "resume": "Votre chien s'arrête pendant ses promenades ? Identifiez les causes possibles et adaptez vos sorties sans tirer sur sa laisse."},
+    {"fichier": "blog-jeu-balle-chien-excitation.html", "date": "2027-09-27", "titre": "Jeux de balle : pourquoi votre chien ne s'arrête jamais", "resume": "Votre chien réclame sa balle sans arrêt ? Comprenez les effets des jeux de poursuite et apprenez à organiser des séances plus équilibrées."},
+    {"fichier": "blog-chien-accepter-brossage-soins.html", "date": "2027-10-04", "titre": "Apprendre à votre chien à accepter les soins", "resume": "Votre chien évite la brosse ou les manipulations ? Initiez-le aux soins coopératifs avec des exercices courts qui respectent ses réactions."},
+    {"fichier": "blog-chien-mange-tout-promenade.html", "date": "2027-10-11", "titre": "Mon chien mange tout ce qu'il trouve en promenade", "resume": "Votre chien ramasse des déchets ou des restes alimentaires dehors ? Sécurisez ses sorties et apprenez-lui à renoncer progressivement."},
+    {"fichier": "blog-promenades-automne-chien.html", "date": "2027-10-18", "titre": "Promenades d'automne : profitez-en avec votre chien", "resume": "Préparez vos promenades d'automne avec votre chien, variez les activités olfactives et adaptez vos sorties aux journées plus courtes."},
+    {"fichier": "blog-halloween-chien-conseils-securite.html", "date": "2027-10-25", "titre": "Halloween avec votre chien : évitez les frayeurs", "resume": "Préparez Halloween avec votre chien : visiteurs déguisés, chocolats et bruits inhabituels demandent quelques précautions faciles à organiser."},
+    {"fichier": "blog-jalousie-chien-autres-animaux.html", "date": "2027-11-01", "titre": "Votre chien peut-il réellement être jaloux ?", "resume": "Votre chien s'interpose lorsque vous caressez un autre animal ? Comprenez ces réactions et organisez des interactions plus sereines."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

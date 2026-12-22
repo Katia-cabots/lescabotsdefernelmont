@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont — V10-036
+// Projet : Les Cabots de Fernelmont — V10-037
 // Test hors navigateur de assets/actions-securisees.js : les formes permises
 // marchent, tout le reste est refusé (aucun eval possible).
 // Lancer : node outils/test_actions.mjs
