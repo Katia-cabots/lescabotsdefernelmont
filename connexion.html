@@ -1,0 +1,75 @@
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-022 -->
+<!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- V10-018 / V10-021 : règles de sécurité du navigateur (CSP) ; aucun script écrit dans la page n'est accepté. Voir docs/ROLES-ET-SECURITE.md -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.googleapis.com https://www.google.com https://www.gstatic.com https://api.open-meteo.com; frame-src https://www.google.com https://recaptcha.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://cabots-de-fernelmont-901ee.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/073-favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/071-favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/068-apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Les Cabots de Fernelmont</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-022">
+<link rel="stylesheet" href="assets/style.css?v=V10-022">
+<link rel="stylesheet" href="assets/app.css?v=V10-022">
+</head>
+<body class="app-body">
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo"><img src="assets/083-logo.png" alt="Logo Les Cabots de Fernelmont"></div>
+    <h1>Espace club</h1>
+    <p class="login-sub">Connexion membres &amp; administration</p>
+
+    <div class="login-error" id="loginError">Identifiant ou mot de passe incorrect.</div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="identifiant">Identifiant ou adresse e-mail</label>
+        <input type="text" id="identifiant" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="motdepasse">Mot de passe</label>
+        <div class="field-input-row">
+          <input type="password" id="motdepasse" name="password" autocomplete="current-password" required>
+          <button type="button" class="toggle-pw" id="togglePw">Afficher</button>
+        </div>
+        <p style="font-size:0.82rem; margin-top:6px;">
+          <a href="#" id="lienMdpOublie">Mot de passe oublié ?</a>
+        </p>
+        <!-- V10-006 : réinitialisation en autonomie, pour les membres ayant lié
+             une adresse e-mail à leur compte (depuis leur espace membre). -->
+        <div id="zoneMdpOublie" class="hidden" style="margin-top:8px; padding:12px; border:1px solid #E3E7EB; border-radius:6px; font-size:0.85rem;">
+          <p style="margin:0 0 8px;">Indiquez l'adresse e-mail liée à votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+          <input type="email" id="emailMdpOublie" autocomplete="email" placeholder="votre@adresse.be" style="width:100%; box-sizing:border-box;">
+          <button type="button" class="btn btn-block" id="btnMdpOublie" style="margin-top:8px;">Recevoir le lien</button>
+          <p id="statutMdpOublie" style="margin:8px 0 0;"></p>
+          <p style="margin:8px 0 0; color:var(--slate);">Pas encore d'adresse liée à votre compte ? <a href="https://wa.me/32494051796" target="_blank" rel="noopener">Demandez de l'aide à Katia sur WhatsApp</a></p>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Se connecter</button>
+    </form>
+
+    <p style="text-align:center; margin-top:18px;">
+      <a href="index.html" style="color: var(--slate); font-size: 0.85rem; text-decoration: underline;">← Retour au site</a>
+    </p>
+  </div>
+
+  <div class="boutique-promo">
+    <div class="bp-eyebrow"><i class="ico ico-shopping-bag" aria-hidden="true"></i> La boutique du club</div>
+    <h3>Envie de gâter votre chien ?</h3>
+    <p>Croquettes Arion et accessoires Trixie : les marques que Katia utilise elle-même au quotidien avec ses propres chiens.<br>Toute la sélection vous attend dans votre espace membre.</p>
+    <p class="bp-note">Pas besoin de venir aux cours pour profiter de la boutique : devenez membre et gâtez votre chien dès aujourd'hui !</p>
+    <a class="btn" href="contact.html">Pas encore membre ? Contactez-nous</a>
+  </div>
+</div>
+
+<script type="module" src="assets/page-connexion.js?v=V10-022"></script>
+<!-- version-diagnostic: 2026-08-24-restcheck -->
+</body>
+</html>

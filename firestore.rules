@@ -1,0 +1,718 @@
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-022
+// Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
+// travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
+// dans cette journée de travail, repart à 001 à chaque nouveau jour de
+// travail). Voir CONVENTION-VERSIONS.md à la racine du dépôt.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estConnecte() {
+      return request.auth != null;
+    }
+    function estAdmin() {
+      return estConnecte() &&
+        get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
+    // V10-004 : champs lus avec .get(champ, '') — une fiche sans champ
+    // "identifiant" ou "role" (ex. compte admin créé à la main) faisait
+    // échouer toute la règle au lieu de répondre simplement "non".
+    function estSuperAdmin() {
+      return estAdmin() &&
+        get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.get('identifiant', '') == 'HeleneL';
+    }
+
+    function champsAutorisesMembre() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['nomMaitre','gsm','email','adressePostale','dateAnniversaire',
+                  'chiens','assuranceRC',
+                  'cotisationRenouvellement','abonnementRenouvellement','dernierBlogVu',
+                  'trouveVia','trouveViaDetail','conducteurNom','conducteurGsm','conducteurEmail',
+                  'reglementApprouve','reglementApprouveLe','reglementVersionApprouvee',
+                  'enqueteRenseignementsSoumise','derniereConnexion','derniereActivite',
+                  'dateDernierChangementMdp','dernierRdvVu','emailConnexion',
+                  'demandeSuppression','motifSuppression','dateDemandeSuppression',
+                  'avisGoogle']);
+    }
+    // V10-013 — Suivi de la demande d'avis (fenêtre "Donnez-nous votre
+    // avis"), seul champ ajouté pour le membre : statut "fait" ou
+    // "plus_tard", date, nombre de reports (3 au maximum).
+    function avisGoogleValide() {
+      return !('avisGoogle' in request.resource.data.diff(resource.data).affectedKeys())
+        || (request.resource.data.avisGoogle is map
+            && request.resource.data.avisGoogle.keys().hasOnly(['statut', 'date', 'nbReports'])
+            && request.resource.data.avisGoogle.statut in ['fait', 'plus_tard']
+            && request.resource.data.avisGoogle.date is string
+            && request.resource.data.avisGoogle.date.size() <= 40
+            && request.resource.data.avisGoogle.nbReports is int
+            && request.resource.data.avisGoogle.nbReports >= 0
+            && request.resource.data.avisGoogle.nbReports <= 3);
+    }
+    // V10-013 — Format belge d'un numéro de téléphone enregistré par le
+    // site : "+32 470 12 34 56", "+32 2 123 45 67" ou "+32 81 12 34 56".
+    function telephoneBelgeValide(t) {
+      return t is string && t.size() <= 20
+        && (t == '' || t.matches('^[+]32 [0-9]{1,3} [0-9]{2,3} [0-9]{2} [0-9]{2}$'));
+    }
+
+    // ======================================================================
+    // V10-001 — HEURE DE DÉBUT D'UN COURS, calculée côté Firebase
+    // ----------------------------------------------------------------------
+    // Même logique que l'espace membre : heure exceptionnelle si un
+    // changement d'horaire existe pour ce groupe à cette date
+    // (exceptions_horaire/{groupeId}_{dateISO}), sinon heure habituelle du
+    // groupe. L'heure est une heure de Belgique : on la convertit en UTC
+    // avec +2h d'avril à octobre (heure d'été) et +1h le reste de l'année.
+    // Approximation assumée : à la fin mars et à la fin octobre (semaine du
+    // changement d'heure), le délai peut être décalé d'une heure.
+    // ======================================================================
+    function heureDebutCours(groupeId, dateISO) {
+      let cheminEx = /databases/$(database)/documents/exceptions_horaire/$(groupeId + '_' + dateISO);
+      let heureGroupe = get(/databases/$(database)/documents/groupes/$(groupeId)).data.get('heureDebut', '00:00');
+      return exists(cheminEx) ? get(cheminEx).data.get('nouvelleHeureDebut', heureGroupe) : heureGroupe;
+    }
+    function debutCours(groupeId, dateISO) {
+      let heure = heureDebutCours(groupeId, dateISO).split(':');
+      let jour = dateISO.split('-');
+      let mois = int(jour[1]);
+      let decalageUTC = (mois >= 4 && mois <= 10) ? 2 : 1;
+      return timestamp.date(int(jour[0]), mois, int(jour[2]))
+        - duration.value(decalageUTC, 'h')
+        + duration.value(int(heure[0]), 'h')
+        + duration.value(int(heure[1]), 'm');
+    }
+    // Vrai tant qu'on est à PLUS de 24h du début du cours (réponse libre).
+    function avantDelai24h(groupeId, dateISO) {
+      return request.time < debutCours(groupeId, dateISO) - duration.value(24, 'h');
+    }
+    // Vrai tant qu'on est à plus d'1h du début du cours (demande
+    // d'annulation tardive avec justificatif encore possible).
+    function avantDelai1h(groupeId, dateISO) {
+      return request.time < debutCours(groupeId, dateISO) - duration.value(1, 'h');
+    }
+    function carteNonEpuisee() {
+      return get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.get('coursRestants', 0) > 0;
+    }
+    function dateISOValide(d) {
+      return d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    match /membres/{uid} {
+      // Le compte de démonstration "Hexelya" (identifiant "Hexelya") ne
+      // peut être modifié (archivage compris) ou supprimé que par le
+      // Super Admin — un Admin simple (Katia) ne peut ni l'archiver ni en
+      // changer le mot de passe.
+      // La fiche du Super Admin (identifiant "HeleneL") n'est lisible par
+      // un Admin simple que si c'est sa propre fiche (uid == uid) — jamais
+      // via une lecture CIBLÉE (get) sur la fiche d'un autre membre.
+      // (Depuis la V10-001, aucune fiche ne contient plus de mot de passe :
+      // voir la collection "mots_de_passe" plus bas.)
+      // IMPORTANT : cette restriction est volontairement limitée au "get"
+      // (lecture d'une fiche précise par son uid) et ne s'applique PAS au
+      // "list" (requête sur toute la collection, ex: chargement de la
+      // liste des membres côté admin). Firestore ne peut pas prouver une
+      // condition basée sur resource.data pour une requête qui ne filtre
+      // pas sur ce champ : si elle était appliquée au "list", la requête
+      // entière échouait pour Katia (bug corrigé : plus aucun membre ne
+      // s'affichait côté Admin, alors que ça fonctionnait côté Super
+      // Admin). Ce n'est pas un problème de sécurité : la fiche du Super
+      // Admin a role == 'admin', donc elle ne ressort jamais d'une requête
+      // filtrée sur role == 'membre' (chargerMembres()) ni des autres
+      // requêtes en liste de l'admin.
+      //
+      // V10-001 — MOTS DE PASSE : la fiche membre ne contient PLUS aucun mot
+      // de passe. Ils sont rangés dans "mots_de_passe/{uid}" (voir plus
+      // bas), lisible par le Super Admin SEUL. Plus personne (ni Katia, ni
+      // le membre) ne peut écrire le champ "motDePasseInitial" dans une
+      // fiche ; seul le Super Admin peut l'effacer (migration automatique à
+      // sa connexion).
+      //
+      // V10-001 — PROTECTION DU RÔLE SUPER ADMIN : un Admin simple (Katia)
+      // ne peut créer, modifier ou supprimer QUE des fiches de rôle
+      // "membre", ne peut jamais donner le rôle "admin" ni l'identifiant
+      // "HeleneL" (sinon il suffisait de renommer sa propre fiche en
+      // "HeleneL" pour devenir Super Admin et lire tous les mots de passe).
+      allow get: if estConnecte() && (request.auth.uid == uid || estSuperAdmin() ||
+        (estAdmin() && resource.data.get('identifiant', '') != 'HeleneL'));
+      allow list: if estConnecte() && (estSuperAdmin() || estAdmin());
+      allow create: if !('motDePasseInitial' in request.resource.data) && (estSuperAdmin() ||
+        (estAdmin() && request.resource.data.get('role', '') == 'membre' && request.resource.data.get('identifiant', '') != 'HeleneL'));
+      allow update: if estSuperAdmin()
+        || (estAdmin()
+            && resource.data.get('role', '') == 'membre' && resource.data.get('identifiant', '') != 'Hexelya'
+            && request.resource.data.get('role', '') == 'membre' && request.resource.data.get('identifiant', '') != 'HeleneL'
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['motDePasseInitial']))
+        || (estConnecte() && request.auth.uid == uid && champsAutorisesMembre() && avisGoogleValide());
+      allow delete: if estSuperAdmin()
+        || (estAdmin() && resource.data.get('role', '') == 'membre' && resource.data.get('identifiant', '') != 'Hexelya');
+    }
+
+    match /mots_de_passe/{uid} {
+      // V10-001 — Mots de passe de référence, séparés de la fiche membre.
+      // LECTURE : Super Admin (HeleneL) UNIQUEMENT. Katia (Admin) ne peut
+      // jamais en lire un, même le sien ; un membre non plus.
+      // ÉCRITURE (sans relecture possible) :
+      //   - le membre pour son propre compte (connexion, changement de mot
+      //     de passe dans son espace) ;
+      //   - l'Admin pour un compte de rôle "membre" (création d'un membre,
+      //     import groupé) — jamais pour un compte admin ni pour le compte
+      //     démo "Hexelya" ;
+      //   - le Super Admin pour tous les comptes.
+      allow read: if estSuperAdmin();
+      allow create, update: if estConnecte()
+        && request.resource.data.keys().hasOnly(['motDePasse', 'dateMaj'])
+        && request.resource.data.motDePasse is string
+        && request.resource.data.motDePasse.size() <= 128
+        && (estSuperAdmin()
+            || request.auth.uid == uid
+            || (estAdmin()
+                && get(/databases/$(database)/documents/membres/$(uid)).data.get('role', '') == 'membre'
+                && get(/databases/$(database)/documents/membres/$(uid)).data.get('identifiant', '') != 'Hexelya'));
+      allow delete: if estSuperAdmin();
+    }
+
+    match /groupes/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /presences/{id} {
+      // Un membre ne peut lire/écrire QUE ses propres présences (jamais
+      // celles des autres membres) — l'admin garde un accès complet.
+      //
+      // V10-001 — LA RÈGLE DES 24H EST APPLIQUÉE PAR FIREBASE, plus
+      // seulement par l'écran (avant, un membre pouvait, depuis la console
+      // de son navigateur, se mettre "absent justifié" après le délai et
+      // échapper au décompte) :
+      //   - le membre ne peut choisir que "present" ou "absent", et
+      //     seulement à plus de 24h du début du cours, avec une carte non
+      //     épuisée (pas de dette : carte à 0 = plus de réponse possible) ;
+      //   - après le délai, il ne peut plus que créer l'absence
+      //     automatique "absent-auto" (écran "pas de réponse") ou demander
+      //     une annulation tardive d'une présence confirmée (jusqu'à 1h
+      //     avant le cours, statut "attente" uniquement) ;
+      //   - il ne peut jamais toucher une présence déjà décomptée, ni les
+      //     champs compteAbonnement / horsAbonnement / statuts réservés à
+      //     l'admin ("absent-justifie").
+      //   - l'identifiant du document doit être {groupeId}_{dateISO}_{uid}.
+      allow read: if estConnecte() && (resource.data.uid == request.auth.uid || estAdmin());
+
+      allow create: if estAdmin() || (estConnecte()
+        && request.resource.data.uid == request.auth.uid
+        && dateISOValide(request.resource.data.dateISO)
+        && id == request.resource.data.groupeId + '_' + request.resource.data.dateISO + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['groupeId', 'uid', 'dateISO', 'statut', 'repondu'])
+        && (
+          (request.resource.data.statut in ['present', 'absent']
+            && avantDelai24h(request.resource.data.groupeId, request.resource.data.dateISO)
+            && carteNonEpuisee())
+          || (request.resource.data.statut == 'absent-auto'
+            && !avantDelai24h(request.resource.data.groupeId, request.resource.data.dateISO))
+        ));
+
+      allow update: if estAdmin() || (estConnecte()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && (
+          // Changement d'avis libre (présent <-> absent) à plus de 24h, sur
+          // une présence pas encore décomptée.
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'repondu'])
+            && resource.data.get('compteAbonnement', false) == false
+            && resource.data.statut in ['present', 'absent']
+            && request.resource.data.statut in ['present', 'absent']
+            && avantDelai24h(resource.data.groupeId, resource.data.dateISO)
+            && carteNonEpuisee())
+          // Demande d'annulation tardive d'une présence confirmée (même déjà
+          // décomptée : Katia rembourse si elle valide).
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                ['demandeAnnulationMotif', 'demandeAnnulationStatut', 'demandeAnnulationDate'])
+            && resource.data.statut == 'present'
+            && resource.data.get('demandeAnnulationStatut', '') == ''
+            && request.resource.data.demandeAnnulationStatut == 'attente'
+            && request.resource.data.demandeAnnulationMotif is string
+            && request.resource.data.demandeAnnulationMotif.size() <= 1000
+            && avantDelai1h(resource.data.groupeId, resource.data.dateISO))
+        ));
+      allow delete: if estAdmin();
+    }
+
+    match /annulations/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /confirmations/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /exceptions_horaire/{id} {
+      // Changement d'horaire ponctuel d'un cours (pluie, chaleur...) — ne
+      // modifie jamais la récurrence du groupe, juste cette date précise.
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /services/{id} {
+      // V10-013 : lecture publique (page "Tarifs" du site). Ne contient que
+      // des prix et conditions publics.
+      allow read: if true;
+      allow write: if estAdmin();
+    }
+
+    match /rdv/{id} {
+      // Ne contient jamais la liste nominative des membres ciblés (voir
+      // rdv_admin et rdv_cibles ci-dessous) — uniquement le type de
+      // ciblage et, pour un ciblage par groupe, le groupeId (non personnel).
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /rdv_admin/{id} {
+      // Liste nominative des membres ciblés par un RDV "individuel" —
+      // réservée à l'admin, jamais lisible par un membre (même le sien).
+      allow read, write: if estAdmin();
+    }
+
+    match /rdv_cibles/{id} {
+      // Un marqueur par membre ciblé (id = rdvId_uid). Chaque membre ne
+      // peut lire QUE ses propres marqueurs, jamais ceux des autres — donc
+      // jamais la liste des autres personnes invitées à un même RDV.
+      // "resource == null" autorise la lecture d'un marqueur qui n'existe
+      // pas (cas normal : le membre n'est simplement pas invité) sans que
+      // Firestore renvoie une erreur de permission au lieu d'un résultat
+      // vide.
+      allow read: if estConnecte() && (resource == null || resource.data.uid == request.auth.uid || estAdmin());
+      allow write: if estAdmin();
+    }
+
+    match /rdv_reponses/{id} {
+      // Un membre ne peut lire/écrire QUE ses propres réponses de RDV
+      // (jamais qui d'autre vient, combien de personnes, ni le statut de
+      // paiement des autres) — l'admin garde un accès complet.
+      // "paiementValide" ne peut jamais être mis à true par le membre
+      // lui-même (seul Katia valide un paiement reçu) — il peut seulement
+      // signaler "paye:true" (voir signalerPaiementRdv côté membre).
+      //
+      // V10-001 : un membre ne peut plus écraser la réponse d'un AUTRE
+      // membre (l'identifiant doit être {rdvId}_{uid} et, en modification,
+      // l'ancienne réponse doit déjà être la sienne), ni annuler un paiement
+      // déjà validé par Katia, ni choisir lui-même son montant : le montant
+      // doit être exactement prix/personne × personnes + prix/unité × unités
+      // du RDV.
+      allow read: if estConnecte() && (resource.data.uid == request.auth.uid || estAdmin());
+      allow create: if estAdmin() || (estConnecte() && reponseRdvValide(id));
+      allow update: if estAdmin() || (estConnecte()
+        && resource.data.uid == request.auth.uid
+        && resource.data.get('paiementValide', false) == false
+        && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paye'])
+          || reponseRdvValide(id)
+        ));
+      allow delete: if estAdmin();
+    }
+
+    function reponseRdvValide(id) {
+      let r = request.resource.data;
+      let rdv = get(/databases/$(database)/documents/rdv/$(r.rdvId)).data;
+      let prixPers = rdv.get('prixParPersonne', 0) is number ? rdv.get('prixParPersonne', 0) : 0;
+      let prixUnite = rdv.get('unitePrix', 0) is number ? rdv.get('unitePrix', 0) : 0;
+      return r.uid == request.auth.uid
+        && id == r.rdvId + '_' + request.auth.uid
+        && r.keys().hasOnly(['rdvId', 'uid', 'statut', 'nombrePersonnes', 'quantiteUnite', 'montant', 'paye', 'paiementValide', 'dateReponse'])
+        && r.paiementValide == false
+        && r.paye == false
+        && r.nombrePersonnes is int && r.nombrePersonnes >= 1 && r.nombrePersonnes <= 50
+        && r.quantiteUnite is int && r.quantiteUnite >= 0 && r.quantiteUnite <= 500
+        && r.montant == prixPers * r.nombrePersonnes + prixUnite * r.quantiteUnite;
+    }
+
+    match /conversations/{uid} {
+      allow read, write: if estConnecte() && (request.auth.uid == uid || estAdmin());
+      match /messages/{msgId} {
+        allow read, create, update, delete: if estConnecte() && (request.auth.uid == uid || estAdmin());
+      }
+    }
+
+    match /articles/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /videos/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+      match /commentaires/{cid} {
+        allow read: if estConnecte();
+        // V10-001 : commentaire signé de son propre compte, taille limitée.
+        allow create: if estConnecte()
+          && request.resource.data.keys().hasOnly(['texte', 'auteur', 'uid', 'date'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.texte is string
+          && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 1000
+          && request.resource.data.auteur is string && request.resource.data.auteur.size() <= 120;
+        allow delete: if estAdmin();
+      }
+    }
+
+    match /paiements/{id} {
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create, update, delete: if estAdmin();
+    }
+
+    // Carte d'abonnement : un cycle par document (11 cours — 10 payants +
+    // 1 gratuit — ou 12 pour l'abonnement n°1 de chaque membre, qui ajoute
+    // un cours d'essai gratuit). Rempli automatiquement par l'admin au fil
+    // des cours, ou à la main (anciens abonnements non suivis par le
+    // site) — jamais modifiable par un membre, qui peut seulement
+    // consulter les siens.
+    match /abonnements/{id} {
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create, update, delete: if estAdmin();
+    }
+
+    match /parametres/{id} {
+      // V10-013 : "parametres/avis" (lien Google d'avis) est lisible par
+      // tous (pages publiques Livre d'or et Contact). Le lien doit commencer
+      // par https://. Écriture : Katia et le Super Admin.
+      allow read: if estConnecte() || id == 'avis';
+      allow create, update: if estAdmin() && (id != 'avis'
+        || (request.resource.data.keys().hasOnly(['lienGoogle', 'dateMaj'])
+            && request.resource.data.lienGoogle is string
+            && request.resource.data.lienGoogle.size() <= 300
+            && request.resource.data.lienGoogle.matches('^https://[^ ]+$')));
+      allow delete: if estAdmin();
+    }
+
+    match /articles_boutique/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /commandes/{id} {
+      // Une commande est toujours créée au statut "en_attente" — seul
+      // l'admin peut ensuite la faire passer à "validee"/"annulee" (update
+      // déjà réservé à l'admin ci-dessous), pour qu'un membre ne puisse pas
+      // créer directement une commande déjà marquée validée.
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create: if estConnecte() && request.resource.data.membreId == request.auth.uid &&
+        request.resource.data.statut == 'en_attente';
+      allow update, delete: if estAdmin();
+    }
+
+    match /factures/{id} {
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create, update, delete: if estAdmin();
+    }
+
+    match /notes_credit/{id} {
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create, update, delete: if estAdmin();
+    }
+
+    match /dogsitting/{id} {
+      // Un membre ne peut lire QUE ses propres demandes de Dog Sitting —
+      // jamais le nom du chien, les habitudes de vie ou le motif d'une
+      // période bloquée par Katia pour un AUTRE membre. La vérification de
+      // chevauchement de dates (nécessaire pour tous, voir plus bas) passe
+      // par le miroir "dogsitting_dates", qui ne contient aucune donnée
+      // personnelle.
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      //
+      // V10-001 : à la création par un membre, plus aucun champ réservé à
+      // Katia (acompte validé, réduction, blocage, notes admin...), et un
+      // prix cohérent : total = tarif/nuit × nuits, acompte = 30 % du total
+      // (arrondi au centime). Le tarif/nuit lui-même est contrôlé côté
+      // admin (alerte "Prix à vérifier" si différent du tarif configuré).
+      allow create: if estAdmin() || (estConnecte()
+        && request.resource.data.membreId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['membreId', 'chienNom', 'dateDebut', 'dateFin', 'heureArrivee', 'heureDepart',
+             'apporte', 'servicesDemandes', 'habitudesDeVie', 'statut', 'tarifNuit', 'nbNuits', 'reductionDemiNuits',
+             'total', 'acompte', 'acomptePaye', 'acompteValide', 'vuParMembre', 'vuParAdmin', 'dateCreation'])
+        && request.resource.data.statut in ['attente', 'validee']
+        && dateISOValide(request.resource.data.dateDebut)
+        && dateISOValide(request.resource.data.dateFin)
+        && request.resource.data.dateDebut <= request.resource.data.dateFin
+        && request.resource.data.acomptePaye == false
+        && request.resource.data.acompteValide == false
+        && request.resource.data.vuParAdmin == false
+        && request.resource.data.reductionDemiNuits == 0
+        && request.resource.data.nbNuits is int && request.resource.data.nbNuits >= 1
+        && request.resource.data.tarifNuit is number && request.resource.data.tarifNuit > 0
+        && request.resource.data.total == request.resource.data.tarifNuit * request.resource.data.nbNuits
+        && request.resource.data.acompte is number
+        && math.abs(request.resource.data.acompte - request.resource.data.total * 0.3) <= 0.01
+        && request.resource.data.habitudesDeVie is string && request.resource.data.habitudesDeVie.size() <= 3000);
+      // Le membre peut mettre à jour SA PROPRE demande, mais seulement pour
+      // signaler un paiement d'acompte, marquer une notification comme vue,
+      // ou envoyer une demande de modification de dates (uniquement au
+      // statut "attente" — seul l'admin peut la faire passer à
+      // "validee"/"refusee", et c'est elle qui recalcule le prix) — tout le
+      // reste (dates réelles, statut, validation, acompte validé...) reste
+      // réservé à l'admin. Le contrôle "attente uniquement" ne porte que sur
+      // une écriture qui modifie demandeModifStatut, pour ne jamais bloquer
+      // un signalerAcomptePaye/vuParMembre ultérieur une fois la demande
+      // déjà traitée par l'admin.
+      allow update: if estAdmin() || (estConnecte() && resource.data.membreId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['acomptePaye', 'vuParMembre', 'vuParAdmin', 'demandeModifStatut', 'demandeModifDateDebut', 'demandeModifDateFin',
+           'demandeModifHeureArrivee', 'demandeModifHeureDepart', 'demandeModifMotif', 'demandeModifDate']) &&
+        (!('demandeModifStatut' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.demandeModifStatut == 'attente'));
+      allow delete: if estAdmin();
+    }
+
+    match /dogsitting_dates/{id} {
+      // Miroir minimal (dateDebut/dateFin/statut UNIQUEMENT, jamais de nom
+      // ni de notes) de la collection "dogsitting" ci-dessus. Lecture
+      // ouverte à tout membre connecté — c'est précisément pour que cette
+      // vérification n'ait jamais besoin de lire les vraies données
+      // personnelles des autres. Mise à jour/suppression réservées à
+      // l'admin, pour qu'un membre ne puisse pas modifier après coup une
+      // date déjà enregistrée (la sienne ou celle d'un autre).
+      allow read: if estConnecte();
+      // V10-001 : un membre ne peut créer que le miroir de SA PROPRE demande
+      // (même identifiant, mêmes dates, même statut) — plus de blocage de
+      // dates fantôme dans le calendrier.
+      allow create: if estAdmin() || (estConnecte()
+        && request.resource.data.keys().hasOnly(['dateDebut', 'dateFin', 'statut'])
+        && get(/databases/$(database)/documents/dogsitting/$(id)).data.membreId == request.auth.uid
+        && request.resource.data.dateDebut == get(/databases/$(database)/documents/dogsitting/$(id)).data.dateDebut
+        && request.resource.data.dateFin == get(/databases/$(database)/documents/dogsitting/$(id)).data.dateFin
+        && request.resource.data.statut == get(/databases/$(database)/documents/dogsitting/$(id)).data.statut);
+      allow update, delete: if estAdmin();
+    }
+
+    match /campagnes/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /precommandes/{id} {
+      // "vu" doit toujours rester à false quand c'est le membre qui
+      // écrit sa précommande (création ou modification avant clôture) —
+      // sinon il pourrait la marquer "vue" lui-même et faire disparaître
+      // le point rouge d'alerte chez Katia avant qu'elle ne l'ait vue.
+      //
+      // V10-001 : identifiant obligatoire {campagneId}_{uid}, et en
+      // modification la précommande doit déjà être la sienne — un membre ne
+      // peut plus écraser la précommande d'un autre.
+      allow read: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+      allow create: if estConnecte() && request.resource.data.membreId == request.auth.uid &&
+        id == request.resource.data.campagneId + '_' + request.auth.uid &&
+        request.resource.data.vu == false;
+      allow update: if estConnecte() && resource.data.membreId == request.auth.uid &&
+        request.resource.data.membreId == request.auth.uid &&
+        id == request.resource.data.campagneId + '_' + request.auth.uid &&
+        request.resource.data.vu == false;
+      // L'admin peut aussi marquer une précommande "vue" (point rouge sur
+      // l'onglet Boutique), sans pouvoir changer les lignes/quantités.
+      allow update: if estAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vu']);
+      allow delete: if estConnecte() && (resource.data.membreId == request.auth.uid || estAdmin());
+    }
+
+    match /contenu_site/{id} {
+      allow read: if true;
+      allow write: if estAdmin();
+    }
+
+    match /reglement/{id} {
+      allow read: if estConnecte();
+      allow write: if estAdmin();
+    }
+
+    match /enquetes_renseignements/{id} {
+      // Identifié par défaut (identifiant + nom du chien), mais le membre
+      // peut cocher "anonymiser" pour retirer ces deux informations avant
+      // l'envoi. Lecture réservée à l'admin uniquement (jamais visible par
+      // les autres membres). Aucune modification/suppression une fois
+      // envoyé, pour garder l'intégrité des réponses.
+      allow read: if estAdmin();
+      allow create: if estConnecte();
+      allow update, delete: if false;
+    }
+
+    match /partenaires/{id} {
+      // Page publique "Partenaires de confiance" — contenu géré uniquement
+      // par l'admin, visible par tous (membres ou non). Le partenaire
+      // "Hexelya" (pub du site de la développeuse) ne peut être modifié
+      // ou supprimé que par le Super Admin, jamais par un simple Admin —
+      // que ce soit par ce champ actuel OU l'ancien (en cas de modif du
+      // nom lui-même par un Admin pour contourner la protection).
+      // V10-013 : téléphone facultatif, au format belge "+32 …".
+      allow read: if true;
+      allow create: if estAdmin() && telephoneBelgeValide(request.resource.data.get('telephone', ''));
+      allow update: if estAdmin() && (resource.data.nom != 'Hexelya' || estSuperAdmin())
+        && telephoneBelgeValide(request.resource.data.get('telephone', ''));
+      allow delete: if estAdmin() && (resource.data.nom != 'Hexelya' || estSuperAdmin());
+    }
+
+    match /demandes_info/{id} {
+      // Formulaire public "Nous contacter" (page contact.html) — n'importe
+      // quel visiteur, non connecté, peut envoyer une demande. Personne
+      // côté public ne peut la relire, la modifier ni la supprimer : seul
+      // l'admin y a accès, depuis l'onglet Membres.
+      allow create: if request.resource.data.keys().hasOnly(
+          ['nom','prenom','email','gsm','ville','raceChien','ageChien','sterilise','demande','lu','dateEnvoi']) &&
+        request.resource.data.nom is string && request.resource.data.nom.size() > 0 &&
+        request.resource.data.prenom is string && request.resource.data.prenom.size() > 0 &&
+        request.resource.data.email is string && request.resource.data.email.size() > 0 &&
+        request.resource.data.demande is string && request.resource.data.demande.size() > 0 &&
+        request.resource.data.lu == false &&
+        // V10-001 : tailles maximales (anti-remplissage de la base gratuite).
+        request.resource.data.nom.size() <= 80 && request.resource.data.prenom.size() <= 80 &&
+        request.resource.data.email.size() <= 120 && request.resource.data.demande.size() <= 3000 &&
+        request.resource.data.get('gsm', '').size() <= 30 && request.resource.data.get('ville', '').size() <= 80 &&
+        request.resource.data.get('raceChien', '').size() <= 80 && request.resource.data.get('ageChien', '').size() <= 30 &&
+        request.resource.data.get('sterilise', '').size() <= 20 &&
+        request.resource.data.dateEnvoi == request.time;
+      allow read, update, delete: if estAdmin();
+    }
+    match /contrat_versions/{id} {
+      // V10-004 — Convention d'utilisation du site (contrat entre la
+      // Développeuse et le Club). Texte stocké ici, jamais dans le dépôt.
+      // Lecture : Admin et Super Admin. Création : Super Admin seul, sous la
+      // forme v{numero}. Une version publiée est DÉFINITIVE : ni
+      // modification ni suppression, pour personne.
+      allow read: if estAdmin();
+      allow create: if estSuperAdmin()
+        && request.resource.data.keys().hasOnly(['numero', 'texte', 'empreinte', 'datePublication'])
+        && request.resource.data.numero is int && request.resource.data.numero >= 1
+        && id == 'v' + string(request.resource.data.numero)
+        && request.resource.data.texte is string
+        && request.resource.data.texte.size() >= 50 && request.resource.data.texte.size() <= 100000
+        && request.resource.data.empreinte is string && request.resource.data.empreinte.size() == 64
+        && request.resource.data.datePublication == request.time;
+      allow update, delete: if false;
+    }
+
+    match /contrat_acceptations/{id} {
+      // V10-004 — Signature électronique de la convention par l'Admin
+      // (administratrice du Club), une par version (même identifiant que la
+      // version). Le Super Admin ne signe pas pour le Club. Date imposée par
+      // le serveur, empreinte obligatoirement identique à celle de la
+      // version signée. DÉFINITIVE : ni modification ni suppression.
+      allow read: if estAdmin();
+      allow create: if estAdmin() && !estSuperAdmin()
+        && request.resource.data.keys().hasOnly(['versionId', 'numero', 'empreinte', 'nomRepresentant', 'qualite', 'uid', 'navigateur', 'dateAcceptation'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.versionId == id
+        && exists(/databases/$(database)/documents/contrat_versions/$(id))
+        && request.resource.data.empreinte == get(/databases/$(database)/documents/contrat_versions/$(id)).data.empreinte
+        && request.resource.data.numero == get(/databases/$(database)/documents/contrat_versions/$(id)).data.numero
+        && request.resource.data.nomRepresentant is string
+        && request.resource.data.nomRepresentant.size() >= 2 && request.resource.data.nomRepresentant.size() <= 120
+        && request.resource.data.qualite is string && request.resource.data.qualite.size() <= 120
+        && request.resource.data.navigateur is string && request.resource.data.navigateur.size() <= 400
+        && request.resource.data.dateAcceptation == request.time;
+      allow update, delete: if false;
+    }
+
+    match /livre_or/{id} {
+      // Formulaire public "Livre d'or" — n'importe quel visiteur peut
+      // laisser un message (nom/prénom obligatoires), mais il ne devient
+      // visible publiquement qu'une fois approuvé par l'admin. L'admin
+      // seul voit aussi les messages en attente.
+      allow read: if resource.data.approuve == true || estAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nom', 'prenom', 'message', 'approuve', 'dateEnvoi']) &&
+        request.resource.data.nom is string && request.resource.data.nom.size() > 0 &&
+        request.resource.data.prenom is string && request.resource.data.prenom.size() > 0 &&
+        request.resource.data.approuve == false &&
+        // V10-001 : tailles maximales (anti-remplissage de la base gratuite).
+        request.resource.data.nom.size() <= 80 && request.resource.data.prenom.size() <= 80 &&
+        request.resource.data.message is string && request.resource.data.message.size() <= 2000 &&
+        request.resource.data.dateEnvoi == request.time;
+      allow update, delete: if estAdmin();
+    }
+
+    // ======================================================================
+    // V10-013 — AVIS DES MEMBRES (publiés sur le site, puis collés par le
+    // membre lui-même sur Google)
+    // ----------------------------------------------------------------------
+    // Un avis par membre : l'identifiant du document est l'uid de l'auteur.
+    // Champs publics uniquement : prénom + initiale du nom, note, texte,
+    // date (+ visible, consentement). Création par le membre lui-même,
+    // jamais par le compte démo "Hexelya", jamais par un membre en essai
+    // (sauf essai terminé et devenu membre). Le membre supprime le sien.
+    // Seuls Katia et le Super Admin masquent / réaffichent (modération).
+    // ======================================================================
+    function membreAutoriseAvis(uid) {
+      let m = get(/databases/$(database)/documents/membres/$(uid)).data;
+      return m.get('role', '') == 'membre'
+        && m.get('identifiant', '') != 'Hexelya'
+        && m.get('groupeId', '') != 'demo'
+        && m.get('archive', false) == false
+        && (m.get('essai', null) == null || m.essai.get('statut', '') == 'converti');
+    }
+    match /avis/{uid} {
+      allow read: if (estConnecte() && request.auth.uid == uid)
+        || estAdmin()
+        || resource.data.visible == true;
+      allow create: if estConnecte() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['prenomInitiale', 'note', 'texte', 'date', 'visible', 'consentement'])
+        && request.resource.data.keys().hasAll(['prenomInitiale', 'note', 'texte', 'date', 'visible', 'consentement'])
+        && request.resource.data.prenomInitiale is string
+        && request.resource.data.prenomInitiale.size() >= 2 && request.resource.data.prenomInitiale.size() <= 40
+        && request.resource.data.note is int
+        && request.resource.data.note >= 1 && request.resource.data.note <= 5
+        && request.resource.data.texte is string
+        && request.resource.data.texte.size() >= 20 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.date == request.time
+        && request.resource.data.visible == true
+        && request.resource.data.consentement == true
+        && membreAutoriseAvis(uid);
+      allow update: if estAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visible'])
+        && request.resource.data.visible is bool;
+      allow delete: if (estConnecte() && request.auth.uid == uid) || estAdmin();
+    }
+
+    // ======================================================================
+    // V10-013 — DEMANDES DE COURS D'ESSAI GRATUIT (page "Nous contacter")
+    // ----------------------------------------------------------------------
+    // Même protection que le formulaire de contact : création seule en
+    // public, tailles limitées, date imposée par le serveur, consentement
+    // obligatoire. Lecture, suivi (lu / traitée) et suppression : Katia et
+    // le Super Admin. Les champs "essai" de la fiche membre (statut, date,
+    // groupe, motif) ne sont pas dans champsAutorisesMembre() : seuls Katia
+    // et le Super Admin peuvent les écrire.
+    // ======================================================================
+    match /demandes_essai/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+          ['prenomNom', 'telephone', 'email', 'nomChien', 'message', 'consentement', 'lu', 'traitee', 'dateEnvoi'])
+        && request.resource.data.keys().hasAll(
+          ['prenomNom', 'telephone', 'email', 'nomChien', 'consentement', 'lu', 'traitee', 'dateEnvoi'])
+        && request.resource.data.prenomNom is string
+        && request.resource.data.prenomNom.size() >= 3 && request.resource.data.prenomNom.size() <= 120
+        && request.resource.data.telephone is string
+        && request.resource.data.telephone.size() >= 6 && request.resource.data.telephone.size() <= 30
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5 && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.nomChien is string
+        && request.resource.data.nomChien.size() >= 1 && request.resource.data.nomChien.size() <= 80
+        && request.resource.data.get('message', '') is string
+        && request.resource.data.get('message', '').size() <= 1500
+        && request.resource.data.consentement == true
+        && request.resource.data.lu == false
+        && request.resource.data.traitee == false
+        && request.resource.data.dateEnvoi == request.time;
+      allow read, delete: if estAdmin();
+      allow update: if estAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu', 'traitee', 'membreUid']);
+    }
+
+    // V10-020 — RESTAURATION D'UNE SAUVEGARDE (assets/sauvegarde.js)
+    // Le Super Admin (HeleneL) peut RECRÉER un élément disparu dans
+    // n'importe quelle collection, à partir de sa sauvegarde chiffrée.
+    // Uniquement "create" : un élément qui existe ne peut pas être écrasé
+    // par ce bloc (les règles de modification de chaque collection restent
+    // celles écrites plus haut). Jamais pour "mots_de_passe".
+    match /{collectionRestauree}/{idRestaure} {
+      allow create: if estSuperAdmin() && collectionRestauree != 'mots_de_passe';
+      match /{sousCollection}/{idSous} {
+        allow create: if estSuperAdmin();
+      }
+    }
+  }
+}

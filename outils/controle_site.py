@@ -1,0 +1,41 @@
+# Projet : Les Cabots de Fernelmont — V10-022
+# Contrôles « en dur » lancés par GitHub Actions à chaque publication
+# (.github/workflows/controle-site.yml). Échec = croix rouge sur GitHub.
+# 1. Images : toute image du site est en WebP. Seules exceptions : favicons,
+#    icône Apple et logo PNG (réseaux sociaux, PDF, notifications).
+# 2. Tout fichier d'image cité dans le code existe.
+# 3. Chaque page publique contient la règle de sécurité (CSP), sans 'unsafe-inline'
+#    pour les scripts (V10-022).
+# 4. Aucun onclick/onchange/oninput dans les pages ni dans le code (V10-022) :
+#    utiliser data-on-click (assets/actions-securisees.js).
+import glob, re, sys, os
+EXCEPTIONS = {'073-favicon-32x32.png', '071-favicon-16x16.png', '068-apple-touch-icon.png', '083-logo.png'}
+# Images déjà absentes avant la V10-020 (à fournir un jour), tolérées :
+ABSENTES_CONNUES = {'anniv-25mars-gaufres-admin.jpg', 'anniv-31juillet-weshflemme-admin.jpg', 'anniv-compte-JN.jpg'}
+erreurs = []
+textes = [p for p in glob.glob('*.html') + glob.glob('assets/*.js') + glob.glob('assets/*.css') if '/vendor/' not in p]
+for p in textes:
+    s = open(p, encoding='utf-8').read()
+    for m in re.finditer(r'assets/([0-9A-Za-z_-]+\.(jpe?g|png|webp|gif))', s):
+        nom = m.group(1)
+        if nom.endswith(('.jpg', '.jpeg', '.png', '.gif')) and nom not in EXCEPTIONS and nom not in ABSENTES_CONNUES:
+            erreurs.append(f'{p} : {nom} doit être en WebP')
+        if not os.path.exists('assets/' + nom) and nom not in ABSENTES_CONNUES:
+            erreurs.append(f'{p} : fichier introuvable assets/{nom}')
+for p in glob.glob('*.html'):
+    if p.startswith('google') or p == 'corps-mail-invitation.html':
+        continue
+    contenu = open(p, encoding='utf-8').read()
+    if 'Content-Security-Policy' not in contenu:
+        erreurs.append(f'{p} : règle de sécurité (CSP) absente')
+    elif "script-src 'self' 'unsafe-inline'" in contenu:
+        erreurs.append(f'{p} : la CSP accepte encore les scripts écrits dans la page')
+    if re.search(r'<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>\s*\S', contenu):
+        erreurs.append(f'{p} : script écrit dans la page (à mettre dans un fichier .js)')
+for p in textes:
+    for m in re.finditer(r'\son(click|change|input|submit|load|error|keydown|keyup|focus|blur)\s*=\s*\\?["\']', open(p, encoding='utf-8').read()):
+        erreurs.append(f'{p} : attribut on{m.group(1)}= interdit (utiliser data-on-{m.group(1)})')
+if erreurs:
+    print('\n'.join(sorted(set(erreurs))))
+    sys.exit(1)
+print('Contrôle du site : OK')

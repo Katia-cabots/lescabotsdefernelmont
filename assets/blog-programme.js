@@ -1,0 +1,165 @@
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-022
+// © 2026 Hélène Laruelle. Tous droits réservés.
+// Ce code ne peut être utilisé, copié ou modifié sans autorisation
+// écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
+
+// ==========================================================================
+// BLOG — liste des articles et publication programmée
+// --------------------------------------------------------------------------
+// V10-001 : publication programmée. Chaque article n'apparaît qu'à partir
+// de sa date (heure de Belgique, dès minuit). Avant, sa page renvoie vers
+// "Blog".
+// V10-003 : TOUS les articles du blog sont dans la liste ci-dessous (les
+// anciens aussi). La page "Blog" les affiche l'un sous l'autre,
+// du plus récent au plus ancien, avec leur date. Un clic sur un article
+// déplie son texte complet sur place (chargé depuis sa page), un second
+// clic le replie.
+// Aucun serveur, aucun coût : tout se fait dans le navigateur du visiteur.
+//
+// AJOUTER UN ARTICLE : voir docs/BLOG-PROGRAMME.md.
+// ==========================================================================
+(function () {
+  const ARTICLES = [
+    {"fichier": "blog-feux-artifice-preparer-chien.html", "date": "2026-12-21", "titre": "Feux d'artifice du Nouvel An : préparer son chien dès maintenant", "resume": "Il reste dix jours avant le réveillon. C'est assez pour aider votre chien à mieux vivre la soirée."},
+    {"fichier": "blog-reveillon-chien-pendant-feux.html", "date": "2026-12-28", "titre": "Le soir du réveillon : comment aider son chien pendant les feux d'artifice", "resume": "La sortie avant la nuit, le refuge, le bruit de fond, et le droit de le consoler : le guide du 31 décembre."},
+    {"fichier": "blog-apres-fetes-chien-peur-bruits.html", "date": "2027-01-04", "titre": "Après les fêtes : mon chien a encore peur des bruits, que faire ?", "resume": "Il refuse de sortir, sursaute au moindre bruit, ne lâche plus vos pieds ? Voici comment l'aider à retrouver son calme."},
+    {"fichier": "blog-desensibiliser-chien-bruits.html", "date": "2027-01-11", "titre": "Habituer son chien aux bruits forts, pas à pas", "resume": "La méthode de désensibilisation, expliquée simplement, pour préparer dès maintenant les orages et le prochain Nouvel An."},
+    {"fichier": "blog-consoler-chien-qui-a-peur.html", "date": "2027-01-18", "titre": "Faut-il consoler un chien qui a peur ?", "resume": "« Si tu le rassures, tu renforces sa peur. » Cette phrase revient souvent. Elle est fausse, et voici pourquoi."},
+    {"fichier": "blog-signaux-stress-chien.html", "date": "2027-01-25", "titre": "Les signaux de stress du chien : apprendre à les lire", "resume": "Bâillement, léchage de truffe, regard détourné : votre chien vous parle bien avant de trembler ou de fuir."},
+    {"fichier": "blog-chien-tire-laisse.html", "date": "2026-11-15", "titre": "Pourquoi mon chien tire-t-il en laisse ?", "resume": "Comprendre pourquoi un chien tire et comment y remédier pas à pas, sans bras de fer."},
+    {"fichier": "blog-chien-aboie.html", "date": "2026-11-15", "titre": "Mon chien aboie sans arrêt : pourquoi, et que faire ?", "resume": "Les 4 grandes causes d'aboiement et des pistes concrètes selon la cause."},
+    {"fichier": "blog-socialiser-chiot.html", "date": "2026-11-15", "titre": "Comment bien socialiser son chiot : le guide étape par étape", "resume": "La période sensible, ce qu'il faut lui faire rencontrer, et les erreurs à éviter."},
+    {"fichier": "blog-chien-a-peur.html", "date": "2026-11-15", "titre": "Mon chien a peur des autres chiens ou des gens", "resume": "Reconnaître les signaux de peur et la méthode de désensibilisation progressive."},
+    {"fichier": "blog-education-positive.html", "date": "2026-11-15", "titre": "Éducation positive : pourquoi ça marche mieux ?", "resume": "Ce que dit la science du comportement, et ce que ça change concrètement pour votre chien."},
+    {"fichier": "blog-importance-education.html", "date": "2026-11-15", "titre": "Pourquoi bien éduquer son chien est aussi important qu'on le pense", "resume": "Sécurité, sérénité, relation de confiance : ce que l'éducation canine change vraiment."},
+    {"fichier": "blog-cours-individuel-comportement.html", "date": "2026-11-15", "titre": "Cours individuel de comportement : pourquoi ça peut tout changer", "resume": "Comment un accompagnement individuel réduit le risque d'accident et prévient l'abandon."},
+    {"fichier": "blog-vie-famille-heureuse.html", "date": "2026-11-15", "titre": "Une vie de famille heureuse avec un chien bien éduqué", "resume": "Moins de stress, plus de complicité : ce que ça change vraiment au quotidien."}
+  ];
+
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+  // Date du jour en Belgique (AAAA-MM-JJ), quel que soit le fuseau du visiteur.
+  function aujourdhuiBelgique() {
+    try {
+      return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+  }
+
+  function estPublie(dateISO) {
+    return dateISO <= aujourdhuiBelgique();
+  }
+
+  function dateLisible(dateISO) {
+    const [a, m, j] = dateISO.split('-').map(Number);
+    return `${j} ${MOIS[m - 1]} ${a}`;
+  }
+
+  function echapper(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Articles publiés, du plus récent au plus ancien. À date égale, l'ordre
+  // de la liste ci-dessus est gardé.
+  function articlesPublies() {
+    return ARTICLES
+      .map((a, i) => ({ ...a, ordre: i }))
+      .filter(a => estPublie(a.date))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.ordre - b.ordre);
+  }
+
+  // Charge le texte complet d'un article depuis sa page (même site) et ne
+  // garde que le corps de l'article (sans la ligne "Publié le...").
+  async function chargerCorps(fichier) {
+    const reponse = await fetch(fichier, { cache: 'no-cache' });
+    if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
+    const page = new DOMParser().parseFromString(await reponse.text(), 'text/html');
+    const corps = page.querySelector('.article-body');
+    if (!corps) throw new Error('corps introuvable');
+    corps.querySelectorAll('.article-date, .a-lire-aussi, script').forEach(n => n.remove());
+    return corps.innerHTML;
+  }
+
+  // Page "Blog" : liste dépliable des articles publiés.
+  function afficherListe(conteneur) {
+    if (!conteneur) return;
+    const publies = articlesPublies();
+    conteneur.innerHTML = publies.map((a, i) => `
+      <article class="blog-item" id="article-${i}">
+        <button type="button" class="blog-item-tete" aria-expanded="false" aria-controls="article-corps-${i}" data-fichier="${echapper(a.fichier)}">
+          <span class="blog-item-date">${dateLisible(a.date)}</span>
+          <span class="blog-item-titre">${echapper(a.titre)}</span>
+          <span class="blog-item-resume">${echapper(a.resume)}</span>
+          <span class="blog-item-action"><span class="blog-item-libelle">Lire l'article</span> <span class="blog-item-fleche" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="blog-item-corps article-body" id="article-corps-${i}" hidden></div>
+      </article>`).join('');
+
+    conteneur.querySelectorAll('.blog-item-tete').forEach(bouton => {
+      bouton.addEventListener('click', async () => {
+        const article = bouton.closest('.blog-item');
+        const corps = article.querySelector('.blog-item-corps');
+        const libelle = bouton.querySelector('.blog-item-libelle');
+        const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+        if (ouvert) {
+          corps.hidden = true;
+          bouton.setAttribute('aria-expanded', 'false');
+          article.classList.remove('ouvert');
+          libelle.textContent = "Lire l'article";
+          return;
+        }
+        if (!corps.dataset.charge) {
+          corps.innerHTML = '<p class="blog-item-chargement">Chargement…</p>';
+          corps.hidden = false;
+          try {
+            corps.innerHTML = await chargerCorps(bouton.dataset.fichier)
+              + `<p class="blog-item-lien"><a href="${echapper(bouton.dataset.fichier)}">Ouvrir l'article sur sa propre page</a></p>`;
+            corps.dataset.charge = '1';
+          } catch (e) {
+            corps.innerHTML = `<p>L'article n'a pas pu être chargé. <a href="${echapper(bouton.dataset.fichier)}">Ouvrir l'article</a></p>`;
+          }
+        }
+        corps.hidden = false;
+        bouton.setAttribute('aria-expanded', 'true');
+        article.classList.add('ouvert');
+        libelle.textContent = 'Replier';
+      });
+    });
+  }
+
+  // Page d'un article programmé : si sa date n'est pas encore arrivée, on
+  // renvoie vers la liste des articles.
+  function protegerArticle() {
+    const date = document.body.getAttribute('data-publication');
+    if (date && !estPublie(date)) {
+      window.location.replace('infos-canines.html');
+    }
+  }
+
+  // V10-006 : bloc "À lire aussi" en bas de chaque article. La page liste
+  // les articles du même thème (data-articles) ; seuls les 3 premiers déjà
+  // publiés s'affichent, pour ne jamais pointer vers un article programmé.
+  function afficherALireAussi() {
+    const bloc = document.querySelector('.a-lire-aussi');
+    if (!bloc) return;
+    const fichiers = (bloc.dataset.articles || '').split(',').filter(Boolean);
+    const page = (location.pathname.split('/').pop() || '');
+    const choisis = fichiers
+      .map(f => ARTICLES.find(a => a.fichier === f))
+      .filter(a => a && estPublie(a.date))
+      .slice(0, 3);
+    // Moins de 3 articles publiés dans le même thème : on complète avec les
+    // articles publiés les plus récents (jamais la page en cours).
+    articlesPublies().forEach(a => {
+      if (choisis.length < 3 && a.fichier !== page && !choisis.some(c => c.fichier === a.fichier)) choisis.push(a);
+    });
+    if (!choisis.length) return;
+    bloc.querySelector('ul').innerHTML = choisis.map(a =>
+      `<li><a href="${echapper(a.fichier)}">${echapper(a.titre)}</a><br><span>${echapper(a.resume)}</span></li>`).join('');
+    bloc.hidden = false;
+  }
+
+  window.BlogProgramme = { afficherListe, protegerArticle, afficherALireAussi, estPublie, ARTICLES };
+})();

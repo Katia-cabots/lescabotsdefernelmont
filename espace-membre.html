@@ -1,0 +1,459 @@
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-022 -->
+<!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- V10-018 : règles de sécurité du navigateur (CSP), voir docs/ROLES-ET-SECURITE.md -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.googleapis.com https://www.google.com https://www.gstatic.com https://api.open-meteo.com; frame-src https://www.google.com https://recaptcha.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://cabots-de-fernelmont-901ee.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/073-favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/071-favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/068-apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace membre — Les Cabots de Fernelmont</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-022">
+<link rel="stylesheet" href="assets/style.css?v=V10-022">
+<link rel="stylesheet" href="assets/app.css?v=V10-022">
+</head>
+<body class="app-body">
+
+<div class="app-topbar">
+  <div class="app-title">Bonjour <span id="membreNom">...</span> <small>Espace membre — <span id="chienNom"></span></small></div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button class="btn-sm" id="logoutBtn" style="background:transparent; border-color:rgba(255,255,255,0.4); color:#fff;">Déconnexion</button>
+    <a class="app-home-link" href="index.html" title="Retour au site" aria-label="Retour au site">⌂</a>
+  </div>
+</div>
+
+<main class="app-main">
+
+  <!-- Bannières Noël / Nouvel An, visibles de tous les membres :
+       24→25 décembre inclus, puis 28 décembre→2 janvier inclus.
+       Voir onAuthStateChanged / l'init dans app-membre.js. -->
+  <div id="banniereNoelMembre" class="hidden" style="max-width:1120px; margin:0 auto 14px; padding:0 24px;">
+    <img src="assets/056-anniv-noel-membre.webp" alt="Joyeux Noël" loading="lazy" style="width:100%; height:auto; border-radius:20px; display:block;">
+  </div>
+  <div id="banniereNouvelAnMembre" class="hidden" style="max-width:1120px; margin:0 auto 14px; padding:0 24px;">
+    <img src="assets/058-anniv-nouvelan-membre.webp" alt="Bonne et heureuse année" loading="lazy" style="width:100%; height:auto; border-radius:20px; display:block;">
+  </div>
+  <div id="banniereAbandonAnimauxMembre" class="hidden" style="max-width:1120px; margin:0 auto 14px; padding:0 24px;">
+    <img src="assets/076-journee-abandon-animaux-membre.webp" alt="Journée mondiale contre l'abandon des animaux de compagnie" loading="lazy" style="width:100%; height:auto; border-radius:20px; display:block;">
+  </div>
+  <div id="banniere21JuilletFeteNatMembre" class="hidden" style="max-width:1120px; margin:0 auto 14px; padding:0 24px;">
+    <img src="assets/075-fete-nationale-21juillet.webp" alt="Fête nationale belge" loading="lazy" style="width:100%; height:auto; border-radius:20px; display:block;">
+  </div>
+  <div id="banniereAnniversaireKatiaMembre" class="hidden" style="max-width:1120px; margin:0 auto 14px; padding:0 24px;">
+    <img src="assets/053-anniv-katia-rappel-membre.webp" alt="N'oubliez pas l'anniversaire de Katia ce 18 novembre !" loading="lazy" style="width:100%; height:auto; border-radius:20px; display:block;">
+  </div>
+
+  <div id="zoneAlerteMessage"></div>
+
+  <!-- V10-014 : onglets en tuiles, même style que l'admin (icônes Lucide ISC,
+       assets/icons/LICENSE-lucide.txt). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="tuileOr" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22">
+        <stop offset="0" stop-color="#FFF6E2"/>
+        <stop offset="1" stop-color="#E0B25C"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="tab-bar tuiles">
+    <button class="tab-btn active" data-tab="accueil"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="tuile-texte">Accueil</span></button>
+    <button class="tab-btn" data-tab="profil"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.305 19.53.923-.382" /> <path d="m15.228 16.852-.923-.383" /> <path d="m16.852 15.228-.383-.923" /> <path d="m16.852 20.772-.383.924" /> <path d="m19.148 15.228.383-.923" /> <path d="m19.53 21.696-.382-.924" /> <path d="M2 21a8 8 0 0 1 10.434-7.62" /> <path d="m20.772 16.852.924-.383" /> <path d="m20.772 19.148.924.383" /> <circle cx="10" cy="8" r="5" /> <circle cx="18" cy="18" r="3" /></svg><span class="tuile-texte">Mon profil</span></button>
+    <button class="tab-btn" data-tab="chien"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.25 16.25h1.5L12 17z" /> <path d="M16 14v.5" /> <path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309" /> <path d="M8 14v.5" /> <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" /></svg><span class="tuile-texte">Mon chien</span></button>
+    <button class="tab-btn" data-tab="services"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="tuile-texte">Services</span></button>
+    <button class="tab-btn" data-tab="reglement" id="tabReglementBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><span class="tuile-texte">Règlement</span></button>
+    <button class="tab-btn hidden" data-tab="abonnement" id="tabAbonnementBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="m9 12 2 2 4-4" /></svg><span class="tuile-texte">Abonnement</span></button>
+    <button class="tab-btn" data-tab="blog" id="tabBlogBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /></svg><span class="tuile-texte">Blog</span></button>
+    <button class="tab-btn" data-tab="messages" id="tabMessagesBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span class="tuile-texte">Messages</span></button>
+    <button class="tab-btn" data-tab="rdv" id="tabRdvBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><span class="tuile-texte">RDV</span></button>
+    <button class="tab-btn" data-tab="boutique" id="tabBoutiqueBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></svg><span class="tuile-texte">Boutique</span></button>
+    <button class="tab-btn hidden" data-tab="dogsitting" id="tabDogSittingBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z" /></svg><span class="tuile-texte">Dog Sitting</span></button>
+    <button class="tab-btn" data-tab="videos"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /></svg><span class="tuile-texte">Vidéos</span></button>
+    <button class="tab-btn" data-tab="historique"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></svg><span class="tuile-texte">Historique</span></button>
+  </div>
+
+  <!-- ==================== ACCUEIL ==================== -->
+  <div id="panel-accueil" class="tab-panel">
+    <div class="app-panel hidden" id="blocPremiereConnexion" style="background:#FFF7E6; border:1px solid #F0D9A0;">
+      <h2><i class="ico ico-lock" aria-hidden="true"></i> Bienvenue !</h2>
+      <p style="color:var(--ink); margin-bottom:10px;">C'est votre première connexion. Pour votre sécurité, nous vous recommandons de <strong>changer votre mot de passe</strong> — rendez-vous dans l'onglet "Mon profil", tout en haut (« Changer mon mot de passe »).</p>
+      <button class="btn-sm" id="btnFermerPremiereConnexion">J'ai compris</button>
+    </div>
+
+    <!-- V10-014 : cours d'essai gratuit (fiche à compléter, horaire validé, annulation) -->
+    <div class="app-panel hidden" id="blocEssai" style="background:#FFF7E6; border:1px solid #F0D9A0;">
+      <h2><i class="ico ico-calendar-clock" aria-hidden="true"></i> Votre cours d'essai gratuit</h2>
+      <div id="zoneEssai"></div>
+    </div>
+
+    <div class="app-panel hidden" id="blocRoiNonSigne" style="background:#FBEAEA; border:2px solid #E3B4B4;">
+      <h2 style="color:#8A2E2E;"><i class="ico ico-triangle-alert" aria-hidden="true"></i> Règlement d'ordre intérieur non signé</h2>
+      <p style="color:#8A2E2E; margin-bottom:10px;">Merci de lire et d'approuver le règlement du club — c'est nécessaire pour la validité de votre inscription.</p>
+      <button class="btn-sm primary" id="btnAllerAuReglement">Voir le règlement</button>
+    </div>
+
+    <div class="app-panel hidden" id="blocAvertissementMdp" style="background:#FFF7E6; border:1px solid #F0D9A0;">
+      <h2><i class="ico ico-lock" aria-hidden="true"></i> Changement de mot de passe bientôt requis</h2>
+      <p style="color:var(--ink); margin-bottom:10px;">Le <strong id="dateLimiteMdpAffichee"></strong>, un changement de mot de passe vous sera demandé (sécurité du club, chaque trimestre). <strong>Assurez-vous de bien vous souvenir de votre mot de passe actuel</strong> avant cette date — sans lui, le changement sera impossible. Vous pouvez aussi le changer dès maintenant, tranquillement, depuis "Mon profil".</p>
+    </div>
+
+    <div class="app-panel" id="blocNotifications">
+      <h2><i class="ico ico-bell" aria-hidden="true"></i> Notifications</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:10px;">Recevez une notification de votre navigateur pour les nouveaux messages de Katia et les nouveaux articles du blog — tant que cette page reste ouverte dans un onglet (même en arrière-plan).</p>
+      <button class="btn-sm primary" id="btnActiverNotifs">Activer les notifications</button>
+      <p id="notifsStatut" style="font-size:0.85rem; color:var(--slate); margin-top:8px;"></p>
+    </div>
+
+    <div class="app-panel" id="panelAbonnementWrap">
+      <h2>Mon abonnement</h2>
+      <div id="badgesAbo"></div>
+      <div id="zoneAbonnementRappel" style="margin-top:12px;"></div>
+      <div id="zoneCotisation" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="app-panel" id="panelGroupeWrap">
+      <h2>Mon groupe</h2>
+      <div class="data-list" id="zoneGroupe"><div class="empty-state">...</div></div>
+    </div>
+
+    <div class="app-panel" id="panelCoursWrap">
+      <h2>Mes deux prochains cours</h2>
+      <div class="banner-alert" style="margin-bottom:14px;">
+        <i class="ico ico-timer" aria-hidden="true"></i> Merci de répondre au plus tard <strong>24h avant le début du cours</strong>. Passé ce délai, vous serez automatiquement considéré(e) comme absent(e) et le cours sera comptabilisé dans votre abonnement.
+      </div>
+      <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Une fois votre réponse envoyée, seule Katia peut la modifier.</p>
+      <div class="data-list" id="zoneCours"><div class="empty-state">...</div></div>
+    </div>
+
+    <div class="app-panel hidden" id="blocAvisGoogle" style="background:var(--paper-warm); border:1px solid #E3DFD3;">
+      <h2><i class="ico ico-star" aria-hidden="true"></i> Vous êtes content·e des cours ?</h2>
+      <div id="zoneMonAvis">
+        <p style="color:var(--slate); font-size:0.9rem; margin-bottom:12px;">Votre avis aide le club à se faire connaître auprès d'autres maîtres de la région. Il est publié sur le site et vous pouvez le coller ensuite sur Google.</p>
+        <button class="btn-sm primary" type="button" id="btnDonnerAvis">Donner mon avis</button>
+      </div>
+    </div>
+
+    <div class="app-panel hidden" id="blocBoutiqueEnAvant">
+      <h2><i class="ico ico-shopping-bag" aria-hidden="true"></i> Notre boutique</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Vous n'êtes pas rattaché(e) à un groupe de cours — voici un aperçu de nos articles disponibles. Retrouvez la boutique complète dans l'onglet dédié.</p>
+      <div class="data-list" id="zoneApercuBoutique"><div class="empty-state">...</div></div>
+      <button class="btn-sm primary" id="btnVoirBoutiqueComplete" style="margin-top:12px;">Voir toute la boutique</button>
+    </div>
+  </div>
+
+  <!-- ==================== MON PROFIL ==================== -->
+  <div id="panel-profil" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Mon profil</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">
+        Vos coordonnées. Katia peut les voir, mais seule elle peut modifier votre abonnement et vos paiements.
+      </p>
+      <h3 class="bloc-titre" id="titreChangerMdp"><i class="ico ico-lock" aria-hidden="true"></i> Changer mon mot de passe <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu">
+      <div class="field"><label>Mot de passe actuel</label><input type="password" id="mp-mdpActuel" autocomplete="current-password"></div>
+      <div class="form-grid">
+        <div class="field"><label>Nouveau mot de passe</label><input type="password" id="mp-mdpNouveau" autocomplete="new-password"></div>
+        <div class="field"><label>Confirmer le nouveau mot de passe</label><input type="password" id="mp-mdpConfirmer" autocomplete="new-password"></div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--slate); margin:-6px 0 10px;">Au moins 6 caractères. Une fois changé, utilisez ce nouveau mot de passe à votre prochaine connexion.</p>
+      <button class="btn-sm primary" id="btnChangerMdpMembre">Changer mon mot de passe</button>
+      <p id="mp-mdpStatut" style="font-size:0.85rem; margin-top:8px;"></p>
+      </div>
+
+      <!-- V10-006 : adresse e-mail de connexion (facultative), pour se
+           connecter avec son e-mail et réinitialiser seul son mot de passe. -->
+      <h3 class="bloc-titre" style="margin-top:18px;"><i class="ico ico-mail" aria-hidden="true"></i> Adresse e-mail de connexion <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu">
+      <p id="me-etat" style="font-size:0.9rem; margin-bottom:10px;"></p>
+      <p style="font-size:0.8rem; color:var(--slate); margin:0 0 10px;">Facultatif. Une fois l'adresse confirmée, vous vous connectez avec cette adresse (plus avec votre identifiant) et vous pouvez réinitialiser vous-même votre mot de passe en cas d'oubli (« Mot de passe oublié ? » sur la page de connexion).</p>
+      <div class="form-grid">
+        <div class="field"><label>Adresse e-mail</label><input type="email" id="me-email" autocomplete="email" maxlength="120"></div>
+        <div class="field"><label>Mot de passe actuel</label><input type="password" id="me-mdp" autocomplete="current-password"></div>
+      </div>
+      <button class="btn-sm primary" id="btnLierEmail">Envoyer l'e-mail de confirmation</button>
+      <p id="me-statut" style="font-size:0.85rem; margin-top:8px;"></p>
+      </div>
+
+      <h3 class="bloc-titre" style="margin-top:18px;">Coordonnées <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu">
+      <div class="form-grid">
+        <div class="field"><label>GSM</label><input id="mp-gsm" placeholder="ex: 0032 4XX XX XX XX"></div>
+        <div class="field"><label>E-mail</label><input type="email" id="mp-email" placeholder="ex: nom@exemple.be"></div>
+      </div>
+      <div class="field"><label>Adresse postale</label><input id="mp-adresse" placeholder="rue, numéro, code postal, ville"></div>
+      <div class="field"><label>Date d'anniversaire</label><input type="date" id="mp-anniversaire"></div>
+
+      <div class="form-grid">
+        <div class="field"><label>Vous nous avez trouvé via</label>
+          <select id="mp-trouveVia">
+            <option value="">—</option>
+            <option value="Vétérinaire">Vétérinaire</option>
+            <option value="Internet">Internet</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Amis">Amis</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="field"><label>Précision (optionnel)</label><input id="mp-trouveViaDetail"></div>
+      </div>
+      </div>
+
+      <div class="mp-groupeCours">
+      <h3 class="bloc-titre replie" style="margin-top:18px;">Conducteur du chien <span style="font-weight:400; color:var(--slate);">(si différent de vous)</span> <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu replie">
+      <div class="form-grid">
+        <div class="field"><label>Nom Prénom</label><input id="mp-conducteurNom"></div>
+        <div class="field"><label>GSM</label><input id="mp-conducteurGsm"></div>
+      </div>
+      <div class="field"><label>E-mail</label><input type="email" id="mp-conducteurEmail"></div>
+      </div>
+      </div>
+
+      <div class="mp-groupeCours">
+      <h3 class="bloc-titre replie" style="margin-top:18px;">Assurance RC familiale <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu replie">
+      <div class="form-grid">
+        <div class="field"><label>Compagnie</label><input id="mp-rcCompagnie"></div>
+        <div class="field"><label>N° de police</label><input id="mp-rcNumero"></div>
+        <div class="field"><label>Échéance (mois/année)</label><input type="month" id="mp-rcEcheance"></div>
+      </div>
+      </div>
+      </div>
+
+      <p id="mp-statut" style="font-size:0.85rem; color:var(--slate); margin-top:10px;"></p>
+      <button class="btn-sm primary" id="mp-enregistrer" style="margin-top:8px;">Enregistrer mon profil</button>
+    </div>
+
+    <div class="app-panel" id="mp-blocSuppression">
+      <h3 class="bloc-titre replie"><i class="ico ico-trash-2" aria-hidden="true"></i> Supprimer mon compte <span class="bloc-fleche">▾</span></h3>
+      <div class="bloc-contenu replie">
+        <div id="mp-suppressionActive" class="hidden">
+          <p style="color:var(--slate);">Votre demande de suppression de compte a été envoyée à Katia le <span id="mp-dateDemandeSuppression"></span>. Elle sera traitée prochainement.</p>
+        </div>
+        <div id="mp-suppressionFormulaire">
+          <p style="color:var(--slate); font-size:0.85rem; margin-bottom:10px;">Cette demande sera transmise à Katia, qui devra la valider. Une fois validé, vous ne pourrez plus vous connecter à votre espace membre.</p>
+          <div class="field"><label>Motif (obligatoire)</label><textarea id="mp-motifSuppression" rows="3" style="resize:vertical;" placeholder="ex: déménagement, changement de club..."></textarea></div>
+          <button class="btn-sm danger" id="mp-demanderSuppression">Demander la suppression de mon compte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MON CHIEN ==================== -->
+  <div id="panel-chien" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Mon chien</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">
+        Vous pouvez ajouter plusieurs chiens. En cas de décès, archivez le chien concerné plutôt que de le supprimer — ses informations resteront conservées.
+      </p>
+      <div id="mc-liste"></div>
+      <button class="btn-sm primary" id="mc-ajouter" style="margin-top:6px;">+ Ajouter un chien</button>
+    </div>
+  </div>
+
+  <!-- ==================== SERVICES ==================== -->
+  <div id="panel-services" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Services</h2>
+      <div id="zoneServices"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== RÈGLEMENT ==================== -->
+  <div id="panel-reglement" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Règlement d'Ordre Intérieur</h2>
+      <div id="roi-zoneTexte" style="white-space:pre-wrap; font-size:0.92rem; line-height:1.6; max-height:420px; overflow-y:auto; border:1px solid #E3E7EB; border-radius:8px; padding:16px; background:var(--paper);"></div>
+
+      <div id="roi-zoneApprobation" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="app-panel" id="enqueteWrap">
+      <h2>Fiche de renseignements <span style="font-weight:400; color:var(--slate); font-size:0.85rem;">(anonyme)</span></h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Ce petit questionnaire nous aide à mieux connaître nos membres. Il est totalement anonyme — vos réponses ne sont liées ni à votre nom, ni à votre compte.</p>
+      <div id="enquete-form"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BLOG ==================== -->
+  <div id="panel-blog" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Le blog du club</h2>
+      <div class="data-list" id="zoneBlog"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== MESSAGES ==================== -->
+  <div id="panel-messages" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Message à Katia</h2>
+      <div class="chat-thread" id="chatThreadMembre"><div class="empty-state">...</div></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInputMembre" placeholder="Écrire un message...">
+        <button class="btn-sm primary" id="chatSendMembre">Envoyer</button>
+      </div>
+    </div>
+
+    <div class="app-panel">
+      <h3 style="margin-top:0;">Un souci technique avec le site ?</h3>
+      <p style="color:var(--slate); font-size:0.9rem;">Pour un bug ou un problème lié au fonctionnement du site lui-même (pas une question sur les cours ou le club, à envoyer plutôt ci-dessus à Katia), écrivez au club : <a href="mailto:cabotsdefernelmont@gmail.com">cabotsdefernelmont@gmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- ==================== RDV ==================== -->
+  <div id="panel-rdv" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>RDV du club</h2>
+      <div class="data-list" id="zoneRdv"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOUTIQUE ==================== -->
+  <div id="panel-boutique" class="tab-panel hidden">
+    <div class="app-panel">
+      <h3>Articles disponibles</h3>
+      <div class="data-list" id="zoneArticlesBoutique"><div class="empty-state">...</div></div>
+
+      <h3 style="margin-top:18px;">Mon panier</h3>
+      <div class="data-list" id="zonePanier"><div class="empty-state">Panier vide.</div></div>
+      <p id="panierTotal" style="font-weight:600; margin-top:8px;"></p>
+      <button class="btn-sm primary" id="btnValiderPanier" style="margin-top:6px;">Valider ma commande</button>
+
+      <h3 style="margin-top:18px;">Historique de mes commandes</h3>
+      <div class="data-list" id="zoneMesCommandes"><div class="empty-state">...</div></div>
+    </div>
+    <div class="app-panel">
+      <h2>Commandes groupées en cours</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Ex : commande groupée de croquettes — précommandez avant la date limite indiquée.</p>
+      <div id="zoneCampagnes"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== DOG SITTING ==================== -->
+  <div id="panel-dogsitting" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Dog Sitting</h2>
+      <div class="banner-alert" style="margin-bottom:16px;">
+        <i class="ico ico-backpack" aria-hidden="true"></i> <strong>À prévoir pour le séjour :</strong> carnet de santé, sa couche habituelle (panier, enclos, cage ou couverture/doudou), sa gamelle et sa nourriture habituelle (pour ne pas en changer), ainsi que son traitement éventuel. Merci de nous prévenir de toute allergie ou particularité de comportement.
+      </div>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Un seul chien est accueilli en Dog Sitting à la fois. Si la période demandée est déjà réservée, votre demande sera soumise à la validation de Katia.</p>
+
+      <h3>Faire une demande</h3>
+      <div class="field"><label>Chien concerné</label><select id="ds-chien"></select></div>
+      <div class="form-grid">
+        <div class="field"><label>Date d'arrivée</label><input type="date" id="ds-dateDebut"></div>
+        <div class="field"><label>Heure d'arrivée</label><input type="time" id="ds-heureArrivee" value="14:00"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Date de départ</label><input type="date" id="ds-dateFin"></div>
+        <div class="field"><label>Heure de départ</label><input type="time" id="ds-heureDepart" value="12:00"></div>
+      </div>
+
+      <h3 style="margin-top:18px;">Je confirme apporter</h3>
+      <div class="membre-check-list">
+        <label class="membre-check-row"><input type="checkbox" id="ds-apporte-carnet" checked><span>Le carnet de santé</span></label>
+        <label class="membre-check-row"><input type="checkbox" id="ds-apporte-couche" checked><span>Sa couche (panier, enclos, cage, couverture, doudou...)</span></label>
+        <label class="membre-check-row"><input type="checkbox" id="ds-apporte-gamelle" checked><span>Sa gamelle</span></label>
+        <label class="membre-check-row"><input type="checkbox" id="ds-apporte-nourriture" checked><span>Sa nourriture habituelle</span></label>
+      </div>
+
+      <h3 style="margin-top:18px;">Services en plus souhaités (optionnel)</h3>
+      <div class="membre-check-list">
+        <label class="membre-check-row"><input type="checkbox" id="ds-service-domicile"><span>Prise et remise à domicile (1,80 €/km)</span></label>
+        <label class="membre-check-row"><input type="checkbox" id="ds-service-balades"><span>Balades supplémentaires (3,00 €/jour)</span></label>
+        <label class="membre-check-row"><input type="checkbox" id="ds-service-reeducation"><span>Rééducation / réapprentissage (5,00 €/jour, forfait min. 50 €/semaine)</span></label>
+      </div>
+      <div class="field"><label>Toilettage souhaité</label>
+        <select id="ds-service-toilettage">
+          <option value="">Aucun</option>
+          <option value="Bain + séchage">Bain + séchage</option>
+          <option value="Bain + démêlage, débourrage et séchage">Bain + démêlage, débourrage et séchage</option>
+        </select>
+      </div>
+
+      <h3 style="margin-top:18px;">Habitudes de vie de votre chien</h3>
+      <p style="color:var(--slate); font-size:0.82rem; margin-bottom:6px;">Comment se passe une journée et une nuit à la maison ? (ex : pleure la nuit, dort en cage, ne mange pas facilement, a tendance à déchiqueter si seul...)</p>
+      <textarea id="ds-habitudes" rows="4" style="width:100%; box-sizing:border-box; resize:vertical;"></textarea>
+
+      <div class="app-panel" style="margin-top:18px; padding:0; overflow:hidden;">
+        <div id="ds-conditions-toggle" style="padding:14px 16px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; background:var(--paper);">
+          <strong><i class="ico ico-clipboard-list" aria-hidden="true"></i> Conditions du Dog Sitting — à lire avant de réserver</strong>
+          <span id="ds-conditions-chevron" style="color:var(--brass);">▾</span>
+        </div>
+        <div id="ds-conditions-texte" class="hidden" style="padding:16px; font-size:0.88rem; color:var(--ink); line-height:1.6;">
+          <p><strong>Pour que votre chien soit accepté :</strong></p>
+          <ul style="margin:0 0 12px 18px; padding:0;">
+            <li>Être en ordre de tous ses vaccins obligatoires (L4, DHPPi), ainsi que contre la toux du chenil (Pneumodog en 2 injections, ou spray nasal BBpi efficace après 72h).</li>
+            <li>Être régulièrement vermifugé (preuve sur le carnet de santé).</li>
+            <li>Être pucé (preuve via le carnet de santé).</li>
+            <li>Femelles stérilisées / mâles castrés : une femelle non stérilisée ne peut venir pendant les 4 semaines de ses chaleurs. Un mâle non castré est accepté s'il fait partie du club et si la cohabitation se passe bien.</li>
+          </ul>
+          <p><strong>Horaires et suppléments :</strong></p>
+          <ul style="margin:0 0 12px 18px; padding:0;">
+            <li>Arrivée entre 14h et 17h. Si le chien est déposé le matin avant midi, la journée complète est comptée ; à partir de 14h, seule la demi-journée est comptée.</li>
+            <li>Reprise avant midi : demi-journée comptée. Reprise l'après-midi avant 17h : journée complète. Reprise après 19h : supplément demandé.</li>
+          </ul>
+          <p><strong>Acompte et annulation :</strong></p>
+          <p style="margin:0 0 12px 0;">Un acompte de 30% est demandé pour confirmer la réservation, à verser sur le compte communiqué (voir votre demande une fois approuvée). En cas d'annulation, cet acompte reste acquis au club.</p>
+          <p><strong>Séjour :</strong></p>
+          <p style="margin:0;">Pendant son séjour, votre chien sera traité comme nos propres chiens de famille, dans le plus grand respect de son rythme : soigné, nourri, chouchouté, baladé. Si votre chien présente des troubles de comportement (tire en laisse, n'écoute pas les ordres de base, grogne, mordille...) et que vous souhaitez un travail spécifique pendant le séjour, un supplément peut être demandé — à convenir avec Katia.</p>
+        </div>
+      </div>
+
+      <label class="membre-check-row" style="margin-top:14px;">
+        <input type="checkbox" id="ds-consentement">
+        <span>Je déclare avoir pris connaissance des conditions du Dog Sitting ci-dessus et j'accepte de verser un acompte de 30% pour confirmer ma réservation (non remboursable en cas d'annulation).</span>
+      </label>
+
+      <button class="btn-sm primary" id="ds-envoyer" style="margin-top:14px;">Envoyer la demande</button>
+      <p id="ds-statut" style="font-size:0.85rem; color:var(--slate); margin-top:8px;"></p>
+
+      <h3 style="margin-top:20px;">Mes demandes</h3>
+      <div class="data-list" id="zoneDogSitting"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== VIDÉOS ==================== -->
+  <div id="panel-videos" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Vidéos d'apprentissage</h2>
+      <div class="data-list" id="zoneVideos"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== HISTORIQUE ==================== -->
+  <!-- ==================== MON ABONNEMENT (carte 10+1) ==================== -->
+  <div id="panel-abonnement" class="tab-panel hidden">
+    <div class="app-panel" id="panelCarteAbonnementWrap">
+      <h2><i class="ico ico-ticket" aria-hidden="true"></i> Ma carte d'abonnement</h2>
+      <div class="field" style="max-width:280px;"><label>Abonnement</label><select id="ca-selecteur"></select></div>
+      <div id="ca-carte" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div id="panel-historique" class="tab-panel hidden">
+    <div class="app-panel" id="panelHistoriquePresencesWrap">
+      <h2>Historique de mes présences</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Les cours marqués "non répondu" ont été comptabilisés dans votre abonnement.</p>
+      <div class="data-list" id="zonePresences"><div class="empty-state">...</div></div>
+    </div>
+    <div class="app-panel">
+      <h2>Historique de mes paiements</h2>
+      <div class="data-list" id="zonePaiements"><div class="empty-state">...</div></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="assets/page-espace-membre.js?v=V10-022"></script>
+<script src="assets/vendor/jspdf-4.2.1.umd.min.js"></script>
+<!-- V10-022 : boutons sans onclick (voir assets/actions-securisees.js) -->
+<script src="assets/actions-securisees.js?v=V10-022"></script>
+<script type="module" src="assets/app-membre.js?v=V10-022"></script>
+</body>
+</html>
