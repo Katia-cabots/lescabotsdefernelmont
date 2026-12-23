@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-051
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-052
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -7,7 +7,7 @@
 // V10-014 — Règles communes (admin, espace membre, pages publiques)
 // Fonctions sans accès à Firebase : faciles à relire et à tester.
 // ==========================================================================
-import { icone } from "./icones.js?v=V10-051";
+import { icone } from "./icones.js?v=V10-052";
 
 // Lien Google d'avis par défaut (modifiable dans l'admin : parametres/avis).
 export const LIEN_AVIS_GOOGLE_DEFAUT = 'https://g.page/r/CQ6BB7NLu9M0ECE/review';

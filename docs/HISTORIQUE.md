@@ -1,5 +1,9 @@
 # Historique des versions
 
+## V10-052 — 23/12/2026 — Retour au site de base
+
+- Retour au site de base : habillage de Noël retiré (couleurs, guirlande, neige, boules, carte de vœux, chapeaux). Les fichiers noel.js, noel.css et chapeau-noel.svg sont supprimés.
+
 ## V10-051 — 23/12/2026 — Vœux de Noël et chapeau de Père Noël
 
 - Carte de vœux sous le menu de l'accueil (visible jusqu'au 03/01/2027 23 h) avec guirlande lumineuse, boules et cadeaux dessinés ; chapeau de Père Noël sur le logo ; sapin flottant retiré.
