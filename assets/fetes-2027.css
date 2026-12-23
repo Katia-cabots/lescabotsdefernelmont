@@ -1,0 +1,8 @@
+/* Bannière de fin d'année (accueil et page de connexion des membres) */
+.banniere-fetes{max-width:1120px;margin:18px auto;padding:0 16px;box-sizing:border-box}
+.banniere-fetes img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(40,10,10,.22)}
+.banniere-fetes--carte{max-width:none;margin:0 0 18px;padding:0}
+.banniere-fetes--carte img{border-radius:10px;box-shadow:none}
+@media (max-width:699px){.banniere-fetes{margin:12px auto;padding:0 12px}.banniere-fetes--carte{margin:0 0 14px;padding:0}}
+html.fin-fetes .banniere-fetes{display:none}
+@media print{.banniere-fetes{display:none}}
