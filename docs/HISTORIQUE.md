@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-041 — 23/12/2026 — Menu allégé
+
+- Menu principal de toutes les pages publiques : 10 boutons → 8. « Le Club » + « Katia » deviennent « Le club et Katia » (club.html) ; « Activités » + « Tarifs » deviennent « Activités et tarifs » (activites.html). Le bouton reste allumé sur les deux pages du groupe.
+- Les 4 pages restent séparées (référencement Google et liens existants conservés) ; une petite barre d'onglets en haut de ces pages permet de passer de l'une à l'autre (Le club / Katia, Activités / Tarifs).
+- Accueil : les cartes « Le Club » et « Katia » fusionnées ; carte « Activités et tarifs ». 3 cartes au lieu de 4.
+- Pied de page inchangé (plan complet du site).
+- Tests : ordinateur et smartphone, menu ouvert, aucun débordement.
+
 ## V10-040 — 23/12/2026 — Programme 2027 complet (une parution chaque semaine)
 
 - 4 articles écrits pour combler novembre (demande d'Hélène, même style que les autres) :

@@ -1,4 +1,4 @@
-# Projet : Les Cabots de Fernelmont — V10-040
+# Projet : Les Cabots de Fernelmont — V10-041
 # Contrôles « en dur » lancés par GitHub Actions à chaque publication
 # (.github/workflows/controle-site.yml). Échec = croix rouge sur GitHub.
 # 1. Images : toute image du site est en WebP. Seules exceptions : favicons,

@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-040 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-041 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -1423,3 +1423,15 @@ body { background: var(--paper); color: var(--ink); }
 .article-body .article-video { margin: 26px 0; }
 .article-body .article-video video { width: 100%; display: block; border-radius: var(--radius); box-shadow: var(--shadow-card); }
 .article-body .article-video-legende { font-size: 0.85rem; color: var(--slate); margin-top: 8px; text-align: center; }
+
+/* V10-041 — Menu allégé : « Le club et Katia », « Activités et tarifs ».
+   Petite barre d'onglets sur ces 4 pages pour passer de l'une à l'autre. */
+.sous-nav { background: var(--paper, #FAF6EE); border-bottom: 1px solid rgba(42, 36, 32, .08); }
+.sous-nav-in { display: flex; gap: 8px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.sous-nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px;
+  text-decoration: none; font-weight: 600; color: var(--ink, #2A2420); border: 1px solid rgba(42, 36, 32, .15); background: #FFFFFF;
+  transition: background .2s, color .2s, transform .2s;
+}
+.sous-nav a:hover { transform: translateY(-1px); }
+.sous-nav a.active { background: var(--terracotta, #B9552E); border-color: var(--terracotta, #B9552E); color: #FFFFFF; }
