@@ -1,4 +1,4 @@
-<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-046 -->
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-047 -->
 <!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,9 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration — Les Cabots de Fernelmont</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-046">
-<link rel="stylesheet" href="assets/style.css?v=V10-046">
-<link rel="stylesheet" href="assets/app.css?v=V10-046">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-047">
+<link rel="stylesheet" href="assets/style.css?v=V10-047">
+<link rel="stylesheet" href="assets/app.css?v=V10-047">
 </head>
 <body class="app-body">
 
@@ -288,8 +288,8 @@
        - smartphone (écran ≤ 600 px) : 900x225 (bandeau 4:1, texte plus lisible). -->
   <div id="banniereParDefautAdmin" class="hidden banniere-onglets">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-046">
-      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-046" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
+      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-047">
+      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-047" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
     </picture>
   </div>
 
@@ -319,8 +319,6 @@
     <button class="tab-btn" data-tab="compta" id="tabComptaBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg><span class="tuile-texte">Compta</span></button>
     <button class="tab-btn" data-tab="contenu" id="tabContenuBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></svg><span class="tuile-texte">Contenu du site</span></button>
     <button class="tab-btn hidden" data-tab="maintenance" id="tabMaintenanceBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><span class="tuile-texte">Maintenance</span></button>
-    <button class="tab-btn hidden" data-tab="motsdepasse" id="tabMotsDePasseBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg><span class="tuile-texte">Mots de passe</span></button>
-    <button class="tab-btn hidden" data-tab="statistiques" id="tabStatsBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" /></svg><span class="tuile-texte">Statistiques</span></button>
   </div>
 
   <div id="panel-cesoir" class="tab-panel">
@@ -653,6 +651,16 @@
       <button class="sous-onglet-btn" type="button" role="tab" data-sous-onglet="fiche">Fiche de renseignements — réponses</button>
       <button class="sous-onglet-btn" type="button" role="tab" data-sous-onglet="convention" id="sousOngletConventionBtn">Convention d'utilisation</button>
       <button class="sous-onglet-btn" type="button" role="tab" data-sous-onglet="flyer">Flyer</button>
+      <button class="sous-onglet-btn hidden" type="button" role="tab" data-sous-onglet="statistiques" id="sousOngletStatsBtn">Statistiques</button>
+    </div>
+    <div class="sous-panel hidden" id="sous-panel-statistiques">
+    <div class="app-panel">
+      <h2>Statistiques du site</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Pages vues comptées sans cookie et sans donnée personnelle. Visible uniquement par vous (Katia ne voit pas ce sous-onglet).</p>
+      <label for="statsPeriode">Période</label>
+      <select id="statsPeriode" class="stats-select"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
+      <div id="statsZone"><div class="empty-state">Chargement…</div></div>
+    </div>
     </div>
 
     <div class="sous-panel" id="sous-panel-textes">
@@ -745,42 +753,26 @@
   </div>
 
   <div id="panel-maintenance" class="tab-panel hidden">
+    <!-- V10-047 : Maintenance (Super Admin seul) en 4 sous-onglets ; MDP ouvert par défaut. -->
+    <div class="sous-onglets" role="tablist" aria-label="Maintenance">
+      <button class="sous-onglet-btn actif" type="button" role="tab" aria-selected="true" data-sous-onglet="maint-mdp">MDP</button>
+      <button class="sous-onglet-btn" type="button" role="tab" aria-selected="false" data-sous-onglet="maint-outils">Maintenance</button>
+      <button class="sous-onglet-btn" type="button" role="tab" aria-selected="false" data-sous-onglet="maint-sauvegarde" id="sousOngletSauvegardeBtn">Sauvegarde</button>
+      <button class="sous-onglet-btn" type="button" role="tab" aria-selected="false" data-sous-onglet="maint-publication" id="sousOngletPublicationBtn">Publication</button>
+    </div>
+    <div class="sous-panel" id="sous-panel-maint-mdp">
+    <div class="app-panel">
+      <h2><i class="ico ico-key-round" aria-hidden="true"></i> Mots de passe — tous les membres</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Visible uniquement par vous. Toujours à jour : ce mot de passe est le vrai mot de passe de connexion, synchronisé automatiquement dès qu'il est créé ou changé.</p>
+      <input type="text" id="rechercheMdp" placeholder="Rechercher un membre..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D4DAE0; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
+      <button class="btn-sm" id="btnExporterMdpExcel" style="margin-bottom:14px;"><i class="ico ico-file-spreadsheet" aria-hidden="true"></i> Exporter en Excel (.xlsx)</button>
+      <div class="data-list" id="listeMotsDePasse"><div class="empty-state">...</div></div>
+    </div>
+    </div>
+    <div class="sous-panel hidden" id="sous-panel-maint-outils">
     <div class="app-panel">
       <h2><i class="ico ico-wrench" aria-hidden="true"></i> Maintenance</h2>
-      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Onglet visible uniquement par vous.</p>
-      <!-- V10-021 : publication Google Business de la semaine (assets/google-business.js) -->
-      <div id="gbpPublication" style="border:1px solid #E9E4DA; border-radius:var(--radius); padding:16px; margin-bottom:18px; background:var(--cream, #FFFBF4);">
-        <h3 style="margin-bottom:6px;"><i class="ico ico-file-text" aria-hidden="true"></i> Publication Google Business de la semaine</h3>
-        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:8px;">Article : <strong id="gbpTitre"></strong></p>
-        <textarea id="gbpTexte" rows="7" style="width:100%; box-sizing:border-box; resize:vertical; font-family:inherit;"></textarea>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <button class="btn-sm primary" type="button" id="btnGbpCopier"><i class="ico ico-copy" aria-hidden="true"></i> Copier le texte</button>
-          <a class="btn-sm" id="gbpLien" target="_blank" rel="noopener"><i class="ico ico-external-link" aria-hidden="true"></i> Ouvrir Google Business</a>
-          <button class="btn-sm" type="button" id="btnGbpFait"><i class="ico ico-check" aria-hidden="true"></i> C'est publié</button>
-        </div>
-        <p id="gbpEtat" style="font-size:0.85rem; color:var(--slate); margin-top:8px;"></p>
-      </div>
-      <!-- V10-020 : sauvegarde complète chiffrée et restauration (assets/sauvegarde.js) -->
-      <div class="bloc-sauvegarde" style="border:1px solid #E9E4DA; border-radius:var(--radius); padding:16px; margin-bottom:18px; background:var(--cream, #FBF9F4);">
-        <h3 style="margin-bottom:6px;"><i class="ico ico-save" aria-hidden="true"></i> Sauvegarde complète des données</h3>
-        <p id="sauvegardeDates" style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;"></p>
-        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;">Une fois par mois : télécharger la sauvegarde, puis la vérifier juste après (test de restauration). Le fichier est chiffré : sans la phrase de passe, personne ne peut le lire. Notez la phrase de passe à part, hors de l'ordinateur. Les mots de passe des membres ne sont jamais sauvegardés.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
-          <input type="password" id="phraseSauvegarde" autocomplete="new-password" minlength="12" placeholder="Phrase de passe (12 caractères min.)" style="flex:1 1 220px; min-width:0;">
-          <input type="password" id="phraseSauvegarde2" autocomplete="new-password" minlength="12" placeholder="Retaper la phrase de passe" style="flex:1 1 220px; min-width:0;">
-          <button class="btn-sm primary" type="button" id="btnSauvegarderTout"><i class="ico ico-save" aria-hidden="true"></i> Télécharger la sauvegarde</button>
-        </div>
-        <p id="sauvegardeStatut" style="font-size:0.85rem; color:var(--slate); margin-top:8px; white-space:pre-line;"></p>
-        <h3 style="margin:16px 0 6px;"><i class="ico ico-refresh-cw" aria-hidden="true"></i> Vérifier ou restaurer une sauvegarde</h3>
-        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;">« Vérifier » ne modifie rien : il ouvre le fichier et le compare à la base actuelle. Si des éléments ont disparu, un bouton permet de les recréer. Ce qui existe encore n'est jamais écrasé.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
-          <input type="file" id="fichierSauvegarde" accept=".cabots" style="flex:1 1 220px; min-width:0;">
-          <input type="password" id="phraseRestauration" autocomplete="off" placeholder="Phrase de passe du fichier" style="flex:1 1 200px; min-width:0;">
-          <button class="btn-sm" type="button" id="btnVerifierSauvegarde">Vérifier</button>
-          <button class="btn-sm danger hidden" type="button" id="btnRestaurerManquants">Recréer les éléments disparus</button>
-        </div>
-        <p id="restaurationStatut" style="font-size:0.85rem; color:var(--slate); margin-top:8px; white-space:pre-line; overflow-wrap:anywhere;"></p>
-      </div>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Outils techniques, visibles uniquement par vous.</p>
       <button class="btn-sm primary" id="btnMigrationAcces">Activer les 3 accès (Cours/Dog Sitting/Boutique) pour tous les membres existants</button>
       <p id="migrationAccesResultat" style="font-size:0.85rem; color:var(--slate); margin-top:10px;"></p>
       <hr style="margin:18px 0; border:none; border-top:1px solid #E3E7EB;">
@@ -813,41 +805,69 @@
       <button class="btn-sm danger" id="btnRecalculerDogSitting">Recalculer</button>
       <p id="recalculerDogSittingResultat" style="font-size:0.85rem; color:var(--slate); margin-top:10px;"></p>
     </div>
-  </div>
-
-  <div id="panel-statistiques" class="tab-panel hidden">
+    </div>
+    <div class="sous-panel hidden" id="sous-panel-maint-sauvegarde">
     <div class="app-panel">
-      <h2>Statistiques du site</h2>
-      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Pages vues comptées sans cookie et sans donnée personnelle. Onglet visible uniquement par vous.</p>
-      <label for="statsPeriode">Période</label>
-      <select id="statsPeriode" class="stats-select"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
-      <div id="statsZone"><div class="empty-state">Chargement…</div></div>
+      <h2><i class="ico ico-save" aria-hidden="true"></i> Sauvegarde</h2>
+      <!-- V10-020 : sauvegarde complète chiffrée et restauration (assets/sauvegarde.js) -->
+      <div class="bloc-sauvegarde" style="border:1px solid #E9E4DA; border-radius:var(--radius); padding:16px; margin-bottom:18px; background:var(--cream, #FBF9F4);">
+        <h3 style="margin-bottom:6px;"><i class="ico ico-save" aria-hidden="true"></i> Sauvegarde complète des données</h3>
+        <p id="sauvegardeDates" style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;"></p>
+        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;">Une fois par mois : télécharger la sauvegarde, puis la vérifier juste après (test de restauration). Le fichier est chiffré : sans la phrase de passe, personne ne peut le lire. Notez la phrase de passe à part, hors de l'ordinateur. Les mots de passe des membres ne sont jamais sauvegardés.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+          <input type="password" id="phraseSauvegarde" autocomplete="new-password" minlength="12" placeholder="Phrase de passe (12 caractères min.)" style="flex:1 1 220px; min-width:0;">
+          <input type="password" id="phraseSauvegarde2" autocomplete="new-password" minlength="12" placeholder="Retaper la phrase de passe" style="flex:1 1 220px; min-width:0;">
+          <button class="btn-sm primary" type="button" id="btnSauvegarderTout"><i class="ico ico-save" aria-hidden="true"></i> Télécharger la sauvegarde</button>
+        </div>
+        <p id="sauvegardeStatut" style="font-size:0.85rem; color:var(--slate); margin-top:8px; white-space:pre-line;"></p>
+        <h3 style="margin:16px 0 6px;"><i class="ico ico-refresh-cw" aria-hidden="true"></i> Vérifier ou restaurer une sauvegarde</h3>
+        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:10px;">« Vérifier » ne modifie rien : il ouvre le fichier et le compare à la base actuelle. Si des éléments ont disparu, un bouton permet de les recréer. Ce qui existe encore n'est jamais écrasé.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+          <input type="file" id="fichierSauvegarde" accept=".cabots" style="flex:1 1 220px; min-width:0;">
+          <input type="password" id="phraseRestauration" autocomplete="off" placeholder="Phrase de passe du fichier" style="flex:1 1 200px; min-width:0;">
+          <button class="btn-sm" type="button" id="btnVerifierSauvegarde">Vérifier</button>
+          <button class="btn-sm danger hidden" type="button" id="btnRestaurerManquants">Recréer les éléments disparus</button>
+        </div>
+        <p id="restaurationStatut" style="font-size:0.85rem; color:var(--slate); margin-top:8px; white-space:pre-line; overflow-wrap:anywhere;"></p>
+      </div>
+    </div>
+    </div>
+    <div class="sous-panel hidden" id="sous-panel-maint-publication">
+    <div class="app-panel">
+      <h2><i class="ico ico-file-text" aria-hidden="true"></i> Publication</h2>
+      <!-- V10-021 : publication Google Business de la semaine (assets/google-business.js) -->
+      <div id="gbpPublication" style="border:1px solid #E9E4DA; border-radius:var(--radius); padding:16px; margin-bottom:18px; background:var(--cream, #FFFBF4);">
+        <h3 style="margin-bottom:6px;"><i class="ico ico-file-text" aria-hidden="true"></i> Publication Google Business de la semaine</h3>
+        <p style="font-size:0.85rem; color:var(--slate); margin-bottom:8px;">Article : <strong id="gbpTitre"></strong></p>
+        <textarea id="gbpTexte" rows="7" style="width:100%; box-sizing:border-box; resize:vertical; font-family:inherit;"></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn-sm primary" type="button" id="btnGbpCopier"><i class="ico ico-copy" aria-hidden="true"></i> Copier le texte</button>
+          <a class="btn-sm" id="gbpLien" target="_blank" rel="noopener"><i class="ico ico-external-link" aria-hidden="true"></i> Ouvrir Google Business</a>
+          <button class="btn-sm" type="button" id="btnGbpFait"><i class="ico ico-check" aria-hidden="true"></i> C'est publié</button>
+        </div>
+        <p id="gbpEtat" style="font-size:0.85rem; color:var(--slate); margin-top:8px;"></p>
+      </div>
+    </div>
     </div>
   </div>
 
-  <div id="panel-motsdepasse" class="tab-panel hidden">
-    <div class="app-panel">
-      <h2><i class="ico ico-key-round" aria-hidden="true"></i> Mots de passe — tous les membres</h2>
-      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Onglet visible uniquement par vous. Toujours à jour : ce mot de passe est le vrai mot de passe de connexion, synchronisé automatiquement dès qu'il est créé ou changé.</p>
-      <input type="text" id="rechercheMdp" placeholder="Rechercher un membre..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D4DAE0; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
-      <button class="btn-sm" id="btnExporterMdpExcel" style="margin-bottom:14px;"><i class="ico ico-file-spreadsheet" aria-hidden="true"></i> Exporter en Excel (.xlsx)</button>
-      <div class="data-list" id="listeMotsDePasse"><div class="empty-state">...</div></div>
-    </div>
-  </div>
+  
+
+  
 
 </main>
 
 <div id="modalZone"></div>
 
 <script src="assets/vendor/jspdf-4.2.1.umd.min.js"></script>
-<script src="assets/blog-programme.js?v=V10-046"></script>
-<script src="assets/blog-rendu.js?v=V10-046"></script>
+<script src="assets/blog-programme.js?v=V10-047"></script>
+<script src="assets/blog-rendu.js?v=V10-047"></script>
 <!-- V10-015 : export Excel maison (remplace SheetJS 0.18.5, failles connues) -->
-<script src="assets/vendor/export-xlsx-hla.js?v=V10-046"></script>
+<script src="assets/vendor/export-xlsx-hla.js?v=V10-047"></script>
 <!-- V10-022 : boutons sans onclick (voir assets/actions-securisees.js) -->
-<script src="assets/actions-securisees.js?v=V10-046"></script>
-<script type="module" src="assets/app-admin.js?v=V10-046"></script>
-<script type="module" src="assets/admin-stats.js?v=V10-046"></script>
+<script src="assets/actions-securisees.js?v=V10-047"></script>
+<script type="module" src="assets/app-admin.js?v=V10-047"></script>
+<script type="module" src="assets/admin-stats.js?v=V10-047"></script>
 <div id="versionTagCoin" style="position:fixed; bottom:10px; right:14px; font-size:0.72rem; color:var(--slate-light); opacity:0.55; z-index:30; pointer-events:none; background:var(--white); padding:2px 6px; border-radius:4px;"></div>
 </body>
 </html>

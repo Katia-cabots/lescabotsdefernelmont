@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-047 — 23/12/2026 — Admin : Statistiques et Maintenance réorganisés
+
+- « Statistiques » quitte la barre de tuiles et devient un sous-onglet de « Contenu du site », visible uniquement par le Super Admin (jamais par Katia).
+- « Maintenance » (Super Admin) regroupe 4 sous-onglets : MDP (ouvert par défaut ; ancien onglet « Mots de passe »), Maintenance (outils techniques, compte démo Hexelya…), Sauvegarde (sauvegarde chiffrée et vérification), Publication (texte Google Business de la semaine).
+- Les bandeaux « Faire la sauvegarde » et « Voir le texte » ouvrent directement le bon sous-onglet.
+- Super Admin : 14 tuiles au lieu de 16. Tests : Super Admin et Admin, 1280 et 375 px, sans erreur.
+
 ## V10-046 — 23/12/2026 — Onglets de rubrique dans le prolongement du menu (choix A)
 
 - La bande crème avec pastilles est remplacée par des liens soulignés, dans le bleu du menu : onglet actif en blanc souligné ocre, survol avec demi-trait animé.
