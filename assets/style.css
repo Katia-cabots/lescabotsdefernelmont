@@ -1426,17 +1426,26 @@ body { background: var(--paper); color: var(--ink); }
 .article-body .article-video video { width: 100%; display: block; border-radius: var(--radius); box-shadow: var(--shadow-card); }
 .article-body .article-video-legende { font-size: 0.85rem; color: var(--slate); margin-top: 8px; text-align: center; }
 
-/* V10-041 — Menu allégé : « Le club et Katia », « Activités et tarifs ».
-   Petite barre d'onglets sur ces 4 pages pour passer de l'une à l'autre. */
-.sous-nav { background: var(--paper, #FAF6EE); border-bottom: 1px solid rgba(42, 36, 32, .08); }
-.sous-nav-in { display: flex; gap: 8px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+/* V10-046 — Onglets de rubrique (Le club / Katia / Livre d'or / Partenaires,
+   Activités / Tarifs) : dans le prolongement du menu bleu, liens soulignés
+   (choix A d'Hélène). Pas de bande séparée ; l'onglet actif est souligné en
+   ocre, le survol fait apparaître la moitié du trait. */
+.sous-nav { background: var(--navy); box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .35); }
+.sous-nav-in { display: flex; flex-wrap: wrap; gap: 0 26px; border-top: 1px solid rgba(255, 255, 255, .10); }
 .sous-nav a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px;
-  text-decoration: none; font-weight: 600; color: var(--ink, #2A2420); border: 1px solid rgba(42, 36, 32, .15); background: #FFFFFF;
-  transition: background .2s, color .2s, transform .2s;
+  position: relative; display: inline-flex; align-items: center; min-height: 42px; padding: 0 2px;
+  text-decoration: none; font-size: .92rem; font-weight: 600; color: rgba(255, 255, 255, .7);
+  transition: color .2s ease;
 }
-.sous-nav a:hover { transform: translateY(-1px); }
-.sous-nav a.active { background: var(--terracotta, #B9552E); border-color: var(--terracotta, #B9552E); color: #FFFFFF; }
+.sous-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--ocre, #D9A441); transform: scaleX(0); transition: transform .25s ease;
+}
+.sous-nav a:hover, .sous-nav a:focus-visible { color: #FFFFFF; }
+.sous-nav a:hover::after { transform: scaleX(.4); }
+.sous-nav a.active { color: #FFFFFF; }
+.sous-nav a.active::after { transform: scaleX(1); }
+@media (max-width: 400px) { .sous-nav-in { gap: 0 18px; } .sous-nav a { font-size: .88rem; } }
 
 /* V10-044 — Pas de « saut » de contenu : textes modifiables et cartes
    d'activités masqués (place gardée) le temps de recevoir la bonne version,

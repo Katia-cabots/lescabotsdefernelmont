@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-046 — 23/12/2026 — Onglets de rubrique dans le prolongement du menu (choix A)
+
+- La bande crème avec pastilles est remplacée par des liens soulignés, dans le bleu du menu : onglet actif en blanc souligné ocre, survol avec demi-trait animé.
+- Rubriques : Le club / Katia / Livre d'or / Partenaires et Activités / Tarifs.
+- Tests : 6 pages, 1280 et 360 px, onglets sur une ligne, aucun débordement, aucune erreur.
+
 ## V10-045 — 23/12/2026 — Compteur de pages sans cookie et onglet Statistiques
 
 - Chaque page publique ajoute +1 au compteur du jour (collection `stats_vues`, documents `AAAA-MM-JJ__cle`, champs `n`, `jour`, `cle`). À l'arrivée, +1 aussi pour la provenance (Google, autre moteur, Facebook, Instagram, autre site, accès direct).
