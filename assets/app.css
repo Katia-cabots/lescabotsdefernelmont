@@ -1046,8 +1046,13 @@
 .stats-barre{display:inline-block;height:.6rem;width:calc(var(--l) * .5);min-width:.2rem;max-width:6rem;background:currentColor;opacity:.35;border-radius:4px;margin-right:.4rem;vertical-align:middle}
 @media (max-width:700px){.stats-table td:nth-child(2){min-width:0}.stats-barre{display:none}}
 
-/* V10-053 : filtres au-dessus de la liste des articles (blog public) */
+/* V10-054 : filtres au-dessus de la liste des articles (blog public) */
 .filtres-blog { display: grid; grid-template-columns: 2fr 1.3fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
 .filtres-blog input, .filtres-blog select { width: 100%; min-width: 0; font-size: 16px; min-height: 40px; }
 .filtres-blog .filtres-compte { grid-column: 1 / -1; margin: 0; color: var(--slate); font-size: 0.82rem; }
 @media (max-width: 700px) { .filtres-blog { grid-template-columns: 1fr 1fr; } .filtres-blog input { grid-column: 1 / -1; } }
+
+/* V10-054 — Lien discret « Accès Hexelya » : connexion Google du Super Admin (compte lié à HeleneL). */
+.login-google{text-align:center;margin:12px 0 0}
+.lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--slate);font-size:.85rem;text-decoration:underline;cursor:pointer}
+.lien-discret:hover{color:var(--navy)}

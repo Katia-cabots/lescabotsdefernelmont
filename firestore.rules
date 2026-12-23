@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-053
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-054
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -7,8 +7,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // V10-054 : une connexion Google ne compte que pour le Super Admin (compte HeleneL lié à Google).
+    // Tout autre compte Google est traité comme non connecté.
     function estConnecte() {
-      return request.auth != null;
+      return request.auth != null && (request.auth.token.firebase.sign_in_provider != 'google.com'
+        || get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.get('identifiant', '') == 'HeleneL');
     }
     function estAdmin() {
       return estConnecte() &&

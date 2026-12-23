@@ -1,12 +1,12 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-053
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-054
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
 // Script de la page connexion.html.
 // V10-021 : sorti de la page HTML pour que la règle de sécurité (CSP)
 // puisse interdire tout script écrit directement dans les pages.
-  import { auth, signInWithEmailAndPassword, onAuthStateChanged, identifiantVersEmail, db, doc, getDocFromServer, collection, getDocs, query, where, updateDoc, enregistrerMotDePasse, sendPasswordResetEmail, saisieVersEmailConnexion, estEmailTechnique }
-    from "./firebase-config.js?v=V10-053";
+  import { auth, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithEmailAndPassword, onAuthStateChanged, identifiantVersEmail, db, doc, getDocFromServer, collection, getDocs, query, where, updateDoc, enregistrerMotDePasse, sendPasswordResetEmail, saisieVersEmailConnexion, estEmailTechnique }
+    from "./firebase-config.js?v=V10-054";
 
   const form = document.getElementById('loginForm');
   const errorBox = document.getElementById('loginError');
@@ -128,5 +128,41 @@
       errorBox.classList.add('show');
       loginBtn.disabled = false;
       loginBtn.textContent = 'Se connecter';
+    }
+  });
+
+  // V10-054 — « Accès Hexelya » : connexion Google réservée au Super Admin (HeleneL).
+  // Première fois : saisir l'identifiant et le mot de passe habituels, puis toucher « Accès Hexelya »
+  // pour lier le compte Google au compte HeleneL. Ensuite, le lien seul suffit.
+  // Le compte HeleneL et son mot de passe restent en place (accès de secours).
+  // Un compte Google non lié est supprimé tout de suite : il n'ouvre rien.
+  document.getElementById('btnHexelya').addEventListener('click', async () => {
+    errorBox.classList.remove('show');
+    const fournisseur = new GoogleAuthProvider();
+    fournisseur.setCustomParameters({ prompt: 'select_account' });
+    const superEmail = identifiantVersEmail('HeleneL');
+    const id = document.getElementById('identifiant').value.trim();
+    const mdp = pwInput.value;
+    const erreur = (t) => { errorBox.textContent = t; errorBox.classList.add('show'); };
+    try {
+      if (id && mdp) {
+        const cred = await signInWithEmailAndPassword(auth, saisieVersEmailConnexion(id.charAt(0).toUpperCase() + id.slice(1)), mdp);
+        if (cred.user.email !== superEmail) { await auth.signOut(); erreur("Cet accès est réservé à la développeuse du site."); return; }
+        try { await linkWithPopup(cred.user, fournisseur); }
+        catch (e) { if (e.code !== 'auth/provider-already-linked') throw e; }
+      } else {
+        const res = await signInWithPopup(auth, fournisseur);
+        if (res.user.email !== superEmail) {
+          await res.user.delete().catch(() => auth.signOut());
+          erreur("Compte Google pas encore lié. Saisissez une fois votre identifiant et votre mot de passe, puis touchez « Accès Hexelya ».");
+          return;
+        }
+      }
+      sessionStorage.setItem('cabots_connexion_google', '1');
+      updateDoc(doc(db, 'membres', auth.currentUser.uid), { derniereConnexion: new Date().toISOString() }).catch(() => {});
+      window.location.href = 'admin.html';
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      erreur("Connexion Google impossible (" + (e && e.code || 'erreur') + ").");
     }
   });

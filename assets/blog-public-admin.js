@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-053
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-054
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,7 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-053";
+} from "./firebase-config.js?v=V10-054";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
@@ -91,7 +91,7 @@ async function charger() {
   proposerAlignementDates();
 }
 
-// --- V10-053 : filtres au-dessus de la liste (titre, statut, mois) -----------
+// --- V10-054 : filtres au-dessus de la liste (titre, statut, mois) -----------
 // Le filtre reste en place quand la liste se recharge après une modification.
 const FILTRE = { texte: '', statut: '', mois: '' };
 const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

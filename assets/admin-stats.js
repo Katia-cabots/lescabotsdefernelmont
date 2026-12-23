@@ -61,7 +61,7 @@ async function charger() {
 }
 
 periode.addEventListener('change', charger);
-document.getElementById('sousOngletStatsBtn')?.addEventListener('click', () => { if (!charge) charger(); }); // V10-053 : sous-onglet de « Contenu du site »
+document.getElementById('sousOngletStatsBtn')?.addEventListener('click', () => { if (!charge) charger(); }); // V10-054 : sous-onglet de « Contenu du site »
 onAuthStateChanged(auth, async user => {
   if (!user) return;
   const m = await getDoc(doc(db, 'membres', user.uid));

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-053
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-054
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -17,7 +17,8 @@ import {
   reauthenticateWithCredential,
   EmailAuthProvider,
   sendPasswordResetEmail,
-  verifyBeforeUpdateEmail
+  verifyBeforeUpdateEmail,
+  GoogleAuthProvider, signInWithPopup, linkWithPopup
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
   getFirestore,
@@ -69,6 +70,7 @@ export {
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
   sendPasswordResetEmail, verifyBeforeUpdateEmail,
+  GoogleAuthProvider, signInWithPopup, linkWithPopup,
   doc, getDoc, getDocFromServer, setDoc, updateDoc, deleteDoc, increment,
   collection, collectionGroup, addDoc, getDocs, query, where, orderBy,
   serverTimestamp, onSnapshot, runTransaction, deleteField, Timestamp
