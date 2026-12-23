@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-048 — 23/12/2026 — Blog public : filtres au-dessus de la liste
+
+- Admin et Super Admin, onglet Blog > Blog public : recherche dans le titre (sans tenir compte des accents), filtre par statut (non planifiés = brouillons, programmés, en ligne) et par mois de parution, bouton « Effacer les filtres ».
+- Compteur : articles affichés et total par statut. Le filtre reste en place quand la liste se recharge après une modification.
+- Tests : filtres, rechargement, texte piégé échappé, 360 et 1280 px sans erreur.
+
 ## V10-047 — 23/12/2026 — Admin : Statistiques et Maintenance réorganisés
 
 - « Statistiques » quitte la barre de tuiles et devient un sous-onglet de « Contenu du site », visible uniquement par le Super Admin (jamais par Katia).

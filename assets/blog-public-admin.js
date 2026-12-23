@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-047
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-048
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -19,7 +19,7 @@
 // ==========================================================================
 import {
   db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp
-} from "./firebase-config.js?v=V10-047";
+} from "./firebase-config.js?v=V10-048";
 
 const R = window.BlogRendu;
 const $ = id => document.getElementById(id);
@@ -83,11 +83,55 @@ async function charger() {
   }
   const actifs = articles.filter(a => a.statut !== 'supprime');
   const retires = articles.filter(a => a.statut === 'supprime');
-  zone.innerHTML = actifs.length ? actifs.map(ligne).join('') : '<div class="empty-state">Aucun article pour le moment.</div>';
+  construireFiltres(actifs);
+  afficherFiltres();
   $('listeBlogPublicRetires').innerHTML = retires.length ? retires.map(ligne).join('') : '<div class="empty-state">Aucun article retiré.</div>';
   $('btnVoirBlogPublicRetires').textContent = `Voir les articles retirés du site (${retires.length})`;
   afficherImport();
   proposerAlignementDates();
+}
+
+// --- V10-048 : filtres au-dessus de la liste (titre, statut, mois) -----------
+// Le filtre reste en place quand la liste se recharge après une modification.
+const FILTRE = { texte: '', statut: '', mois: '' };
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const sansAccent = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cleMois = a => /^\d{4}-\d{2}/.test(a.datePublication || '') ? a.datePublication.slice(0, 7) : 'sans';
+const libelleMois = c => c === 'sans' ? 'Sans date' : MOIS_FR[+c.slice(5, 7) - 1] + ' ' + c.slice(0, 4);
+let actifsFiltres = [];
+
+function construireFiltres(actifs) {
+  actifsFiltres = actifs;
+  const z = $('filtresBlogPublic');
+  if (!z) return;
+  const mois = [...new Set(actifs.map(cleMois))].sort();
+  if (FILTRE.mois && !mois.includes(FILTRE.mois)) FILTRE.mois = '';
+  const opt = (v, l, cur) => `<option value="${R.esc(v)}"${v === cur ? ' selected' : ''}>${R.esc(l)}</option>`;
+  z.innerHTML = `
+    <input type="search" id="fbpTexte" placeholder="Chercher un titre" aria-label="Chercher un titre" value="${R.esc(FILTRE.texte)}">
+    <select id="fbpStatut" aria-label="Filtrer par statut">${[['', 'Tous les statuts'], ['brouillon', 'Non planifiés (brouillons)'], ['programme', 'Programmés'], ['publie', 'En ligne']].map(([v, l]) => opt(v, l, FILTRE.statut)).join('')}</select>
+    <select id="fbpMois" aria-label="Filtrer par mois de parution">${opt('', 'Tous les mois', FILTRE.mois)}${mois.map(m => opt(m, libelleMois(m), FILTRE.mois)).join('')}</select>
+    <button class="btn-sm" type="button" id="fbpEffacer">Effacer les filtres</button>
+    <p class="filtres-compte" id="fbpCompte"></p>`;
+  $('fbpTexte').addEventListener('input', e => { FILTRE.texte = e.target.value; afficherFiltres(); });
+  $('fbpStatut').addEventListener('change', e => { FILTRE.statut = e.target.value; afficherFiltres(); });
+  $('fbpMois').addEventListener('change', e => { FILTRE.mois = e.target.value; afficherFiltres(); });
+  $('fbpEffacer').addEventListener('click', () => { FILTRE.texte = FILTRE.statut = FILTRE.mois = ''; construireFiltres(actifsFiltres); afficherFiltres(); });
+}
+
+function afficherFiltres() {
+  const zone = $('listeBlogPublic');
+  const t = sansAccent(FILTRE.texte.trim());
+  const liste = actifsFiltres.filter(a =>
+    (!t || sansAccent(a.titre).includes(t)) &&
+    (!FILTRE.statut || etat(a).cle === FILTRE.statut) &&
+    (!FILTRE.mois || cleMois(a) === FILTRE.mois));
+  zone.innerHTML = liste.length ? liste.map(ligne).join('')
+    : `<div class="empty-state">${actifsFiltres.length ? 'Aucun article ne correspond à ces filtres.' : 'Aucun article pour le moment.'}</div>`;
+  const n = { brouillon: 0, programme: 0, publie: 0 };
+  actifsFiltres.forEach(a => { n[etat(a).cle] = (n[etat(a).cle] || 0) + 1; });
+  const c = $('fbpCompte');
+  if (c) c.textContent = `${liste.length} article${liste.length > 1 ? 's' : ''} affiché${liste.length > 1 ? 's' : ''} sur ${actifsFiltres.length} : ${n.publie} en ligne, ${n.programme} programmé${n.programme > 1 ? 's' : ''}, ${n.brouillon} brouillon${n.brouillon > 1 ? 's' : ''}.`;
 }
 
 // --- Import des articles d'origine (pages blog-xxx.html) -------------------
