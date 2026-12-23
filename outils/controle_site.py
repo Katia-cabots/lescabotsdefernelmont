@@ -45,6 +45,15 @@ for p in glob.glob('blog-*.html'):
         erreurs.append(f'{p} : titre pour Google absent ou de plus de 60 caractères')
     if not d or len(_html.unescape(d.group(1))) > 155:
         erreurs.append(f'{p} : description pour Google absente ou de plus de 155 caractères')
+# Logo HL d'Hélène (lien vers hexelya.web.app) obligatoire sur toutes les pages publiques — règle « en dur ».
+PAGES_PRIVEES = {'admin.html', 'super.html', 'membre.html', 'espace-membre.html', 'corps-mail-invitation.html'}
+for p in sorted(glob.glob('*.html') + glob.glob('blog/*.html')):
+    nom = os.path.basename(p)
+    if nom in PAGES_PRIVEES or nom.startswith('google'):
+        continue
+    s = open(p, encoding='utf-8').read()
+    if not re.search(r'<a href="https://hexelya\.web\.app/index\.html"[^>]*>\s*<img[^>]*(badge-hl|badge-helene)', s):
+        erreurs.append(f'{p} : logo HL (lien Hexelya) absent de cette page publique')
 if erreurs:
     print('\n'.join(sorted(set(erreurs))))
     sys.exit(1)

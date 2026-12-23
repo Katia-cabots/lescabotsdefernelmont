@@ -2,6 +2,7 @@
 
 ## V10-052 — 23/12/2026 — Retour au site de base
 
+- Règle en dur : logo HL (lien vers hexelya.web.app) sur toutes les pages publiques ; contrôle automatique à chaque publication (croix rouge sur GitHub si une page publique n'a pas le logo). Logo ajouté sur la page Connexion.
 - Retour au site de base : habillage de Noël retiré (couleurs, guirlande, neige, boules, carte de vœux, chapeaux). Les fichiers noel.js, noel.css et chapeau-noel.svg sont supprimés.
 
 ## V10-051 — 23/12/2026 — Vœux de Noël et chapeau de Père Noël
