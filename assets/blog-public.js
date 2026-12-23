@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-042
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-043
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -17,7 +17,7 @@
 // Si Firebase ne répond pas, le site retombe sur la liste de secours de
 // blog-programme.js et sur le texte écrit dans les pages d'origine.
 // ==========================================================================
-import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-042";
+import { db, doc, getDoc, collection, getDocs, query, where } from "./firebase-config.js?v=V10-043";
 
 const BP = window.BlogProgramme;
 const R = window.BlogRendu;
@@ -92,15 +92,23 @@ function introuvable() {
   document.head.appendChild(meta);
 }
 
+// V10-043 : empreinte de la liste affichée (titre, date, résumé, page), pour
+// ne redessiner la page Blog que si Firebase change réellement quelque chose.
+const empreinte = () => JSON.stringify(BP.articlesPublies().map(a => [a.fichier, a.date, a.titre, a.resume]));
+
 async function demarrer() {
+  const conteneurListe = document.getElementById('blogListe');
+  const avant = conteneurListe ? empreinte() : '';
   try {
     const liste = await chargerListe();
     if (liste.length) BP.utiliser(liste);
-  } catch (e) { /* liste de secours */ }
+  } catch (e) { /* on garde la liste déjà affichée */ }
 
-  // Page "Blog"
-  const conteneurListe = document.getElementById('blogListe');
-  if (conteneurListe) { BP.afficherListe(conteneurListe); return; }
+  // Page "Blog" : déjà affichée par blog-programme.js ; mise à jour si besoin.
+  if (conteneurListe) {
+    if (empreinte() !== avant || !conteneurListe.querySelector('.blog-item')) BP.afficherListe(conteneurListe);
+    return;
+  }
 
   // Page d'un article
   const estNouvellePage = fichierCourant === 'article.html';

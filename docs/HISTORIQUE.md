@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-043 — 23/12/2026 — Page Blog : plus de liste « brute » au chargement
+
+- Avant : la page Blog montrait quelques secondes la liste de secours (simples liens) en attendant Firebase, puis les cartes.
+- Maintenant : `blog-programme.js` affiche les cartes tout de suite à partir du programme du code ; `blog-public.js` ne redessine la liste après Firebase que si un titre, une date, un résumé ou un article change (empreinte comparée).
+- La liste de liens reste dans la page pour les navigateurs sans JavaScript et pour Google.
+- Tests : Firebase ralenti de 3 s, cartes présentes après 0,3 s, aucune liste brute ; tests du blog 47/47.
+
 ## V10-042 — 23/12/2026 — Menu sur une seule ligne sur ordinateur
 
 - Menu principal : 6 liens (Accueil, Le club, Activités et tarifs, Blog, Nous contacter, Connexion), sur une seule ligne dès 1001 px de large (vérifié à 1024, 1100, 1280, 1366 et 1920 px). En dessous de 1000 px, menu hamburger (avant : 2 lignes entre 701 et 1000 px).
