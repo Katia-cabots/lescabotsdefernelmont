@@ -1,5 +1,15 @@
 # Historique des versions
 
+## V10-040 — 23/12/2026 — Programme 2027 complet (une parution chaque semaine)
+
+- 4 articles écrits pour combler novembre (demande d'Hélène, même style que les autres) :
+  - 08/11 : « Promenades à la nuit tombée : sécurité et sérénité » (annoncé à la fin de l'article jalousie) ;
+  - 15/11 : « Mon chien grogne : faut-il le gronder ? » ;
+  - 22/11 : « Préparer votre chien aux visites chez le vétérinaire » ;
+  - 29/11 : « Pourquoi votre chien mâchonne tout dans la maison » (annonce Saint-Nicolas).
+- Contrôle : chaque semaine de 2027 a désormais un article (du 04/01 au 27/12), programme prolongé jusqu'au 03/01/2028.
+- Tests : 4 articles cachés la veille, visibles le jour même, 360 px sans débordement (8/8).
+
 ## V10-039 — 23/12/2026 — Titres des articles des fêtes choisis par Hélène
 
 - 06/12 « Saint-Nicolas et votre chien : les précautions à prendre » ; 13/12 « Chien et neige : comment protéger ses pattes en hiver ? » ; 20/12 « Noël avec votre chien : les dangers à éviter » ; 27/12 « Nouvel An : comment rassurer votre chien pendant la fête ? » ; 03/01/2028 « Éducation canine : 5 bonnes résolutions pour 2028 ». Tous sous 60 caractères. Changés dans la page (titre Google, titre visible, partage, données structurées) et dans le programme.

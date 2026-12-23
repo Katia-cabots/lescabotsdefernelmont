@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-039
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-040
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -83,6 +83,10 @@
     {"fichier": "blog-noel-chien-repas-sapin-invites.html", "date": "2027-12-20", "titre": "Noël avec votre chien : les dangers à éviter", "resume": "Préparez Noël avec votre chien : sécurisez le sapin, organisez les repas et aménagez un espace tranquille pendant les visites familiales."},
     {"fichier": "blog-reveillon-nouvel-an-chien-securite.html", "date": "2027-12-27", "titre": "Nouvel An : comment rassurer votre chien pendant la fête ?", "resume": "Préparez le réveillon du Nouvel An avec votre chien : bruits, visiteurs et changements d'habitudes demandent une organisation adaptée."},
     {"fichier": "blog-bonnes-resolutions-education-chien.html", "date": "2028-01-03", "titre": "Éducation canine : 5 bonnes résolutions pour 2028", "resume": "Commencez l'année avec cinq objectifs éducatifs concrets pour votre chien, des promenades aux apprentissages, en passant par les moments de repos."},
+    {"fichier": "blog-promenades-nuit-chien-securite.html", "date": "2027-11-08", "titre": "Promenades à la nuit tombée : sécurité et sérénité", "resume": "Les journées raccourcissent. Rendez votre chien visible, choisissez vos itinéraires et gardez des sorties agréables quand il fait noir."},
+    {"fichier": "blog-chien-grogne-avertissement.html", "date": "2027-11-15", "titre": "Mon chien grogne : faut-il le gronder ?", "resume": "Le grognement est un avertissement utile. Voyez ce qu'il signale, comment réagir sur le moment et pourquoi le punir peut rendre le chien plus dangereux."},
+    {"fichier": "blog-habituer-chien-visite-veterinaire.html", "date": "2027-11-22", "titre": "Préparer votre chien aux visites chez le vétérinaire", "resume": "Votre chien tremble dans la salle d'attente ? Des exercices courts à la maison et quelques réglages le jour J rendent la visite plus facile."},
+    {"fichier": "blog-chien-machonne-objets-maison.html", "date": "2027-11-29", "titre": "Pourquoi votre chien mâchonne tout dans la maison", "resume": "Chaussures, coussins, pieds de chaise : votre chien mâchonne tout ? Voyez pourquoi et comment lui offrir de bonnes choses à mâcher."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
