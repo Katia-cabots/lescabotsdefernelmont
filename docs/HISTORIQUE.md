@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-042 — 23/12/2026 — Menu sur une seule ligne sur ordinateur
+
+- Menu principal : 6 liens (Accueil, Le club, Activités et tarifs, Blog, Nous contacter, Connexion), sur une seule ligne dès 1001 px de large (vérifié à 1024, 1100, 1280, 1366 et 1920 px). En dessous de 1000 px, menu hamburger (avant : 2 lignes entre 701 et 1000 px).
+- « Livre d'or » et « Partenaires » rejoignent le groupe « Le club » : barre d'onglets Le club / Katia / Livre d'or / Partenaires sur ces 4 pages. Pages et adresses inchangées.
+- Carte de l'accueil « Le club » : mentionne Katia, le livre d'or et les partenaires.
+
 ## V10-041 — 23/12/2026 — Menu allégé
 
 - Menu principal de toutes les pages publiques : 10 boutons → 8. « Le Club » + « Katia » deviennent « Le club et Katia » (club.html) ; « Activités » + « Tarifs » deviennent « Activités et tarifs » (activites.html). Le bouton reste allumé sur les deux pages du groupe.

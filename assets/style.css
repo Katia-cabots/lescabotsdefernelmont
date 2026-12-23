@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-041 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-042 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -149,9 +149,7 @@ nav.main-nav ul {
   flex-wrap: wrap;
 }
 
-/* Élément invisible pleine largeur qui force le retour à la ligne après le
-   5e lien — 2 lignes fixes de 5 puis 4, centrées, plutôt qu'un retour à la
-   ligne imprévisible qui dépend de la largeur disponible. */
+/* Ancien séparateur de lignes du menu (plus utilisé depuis V10-042). */
 nav.main-nav .nav-break {
   flex-basis: 100%;
   width: 0;
@@ -215,11 +213,15 @@ nav.main-nav {
   margin-left: auto;
 }
 
-/* En dessous de 700px (vrai mobile), le menu 2 lignes ne tient plus
-   confortablement : bascule en hamburger classique. Au-dessus, 2 lignes
-   fixes de 5 puis 4 liens, centrées (voir .nav-break dans le HTML). */
-@media (max-width: 700px) {
+/* V10-042 : sur ordinateur, le menu tient sur UNE seule ligne (6 liens).
+   En dessous de 1000px (tablette, smartphone), menu hamburger. */
+@media (min-width: 1001px) {
+  nav.main-nav ul { flex-wrap: nowrap; }
+  nav.main-nav a { white-space: nowrap; }
+}
+@media (max-width: 1000px) {
   .header-inner { flex-wrap: wrap; }
+  .nav-toggle { margin-left: auto; }
   nav.main-nav { margin-left: 0; }
   .nav-toggle { display: flex; }
   nav.main-nav {
