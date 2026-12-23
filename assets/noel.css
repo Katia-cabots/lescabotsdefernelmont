@@ -1,5 +1,5 @@
 /* Habillage de Noël (jusqu'au 03/01/2027 23 h, heure belge) : tout est sous html.noel, rien ne change sans la classe. */
-html.noel{--noel-rouge:#A3262E;--noel-vert:#2F6B47;--noel-or:#C9A13B;--brass:#A3262E;--terracotta:#A3262E;--terracotta-fonce:#7F1C23;--brass-light:#C9A13B;--ocre:#C9A13B;--sauge:#2F6B47}
+html.noel{--noel-rouge:#A3262E;--noel-vert:#2F6B47;--noel-or:#C9A13B;--chapeau-l:40px;--chapeau-x:-12px;--chapeau-y:-12px;--brass:#A3262E;--terracotta:#A3262E;--terracotta-fonce:#7F1C23;--brass-light:#C9A13B;--ocre:#C9A13B;--sauge:#2F6B47}
 /* ---- Commun : décor de Noël en position fixe, sans effet sur la mise en page, jamais cliquable ---- */
 .noel-decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482999}
 .noel-guirlande{position:absolute;left:0;top:0;width:100%;height:26px}
@@ -7,8 +7,6 @@ html.noel{--noel-rouge:#A3262E;--noel-vert:#2F6B47;--noel-or:#C9A13B;--brass:#A3
 @keyframes noel-brille{0%,100%{opacity:1;filter:drop-shadow(0 0 3px rgba(255,220,120,.95))}50%{opacity:.45;filter:none}}
 .noel-boule{position:absolute;top:10px;transform-origin:50% 0;animation:noel-balance-boule 4.5s ease-in-out infinite alternate}
 @keyframes noel-balance-boule{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.noel-sapin{position:absolute;left:12px;bottom:10px;width:78px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
-.noel-fan .noel-sapin{width:94px}
 .noel-lumiere{animation:noel-brille 1.4s ease-in-out infinite}
 .noel-etoile{transform-origin:50px 14px;animation:noel-etoile 2.6s ease-in-out infinite}
 @keyframes noel-etoile{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px #F2C14E)}50%{transform:scale(1.15);filter:drop-shadow(0 0 7px #F2C14E)}}
@@ -23,3 +21,26 @@ html.noel{--noel-rouge:#A3262E;--noel-vert:#2F6B47;--noel-or:#C9A13B;--brass:#A3
 @media (max-width:699px){.noel-guirlande{height:20px}}
 @media (prefers-reduced-motion: reduce){.noel-decor *{animation:none!important}}
 @media print{.noel-decor{display:none}}
+/* ---- Carte de vœux sous le menu (accueil), visible seulement pendant la période de Noël ---- */
+.voeux-noel{display:none}
+html.noel .voeux-noel{display:block;position:relative;overflow:hidden;color:#FBF3E1;
+  background:radial-gradient(circle at 18% 30%,rgba(242,193,78,.18),transparent 40%),linear-gradient(135deg,#123D27 0%,#1C5A37 55%,#7F1C23 130%)}
+.voeux-noel .voeux-guirlande{position:absolute;left:0;top:0;width:100%;height:22px}
+.voeux-noel .voeux-inner{max-width:1120px;margin:0 auto;padding:34px 24px 28px;display:flex;align-items:center;gap:28px}
+.voeux-noel .voeux-dessin{flex:0 0 150px;width:150px;height:auto}
+.voeux-noel .voeux-titre{font-family:var(--font-display);margin:0 0 6px;font-size:1.7rem;line-height:1.15;color:#F7D57A;font-weight:600}
+.voeux-noel .voeux-texte{margin:0;font-size:1rem;line-height:1.55;color:#FBF3E1;max-width:640px}
+.voeux-noel .voeux-signe{margin:8px 0 0;font-style:italic;color:#F7D57A}
+.voeux-noel .voeux-bouton{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:#F2C14E;color:#2A1A0C;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
+.voeux-noel .voeux-bouton:hover,.voeux-noel .voeux-bouton:focus-visible{background:#FBE3A0}
+.voeux-noel .voeux-cadeau{transform-origin:50% 100%;animation:noel-cadeau 3.2s ease-in-out infinite}
+@keyframes noel-cadeau{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-5deg)}95%{transform:rotate(4deg)}}
+@media (max-width:699px){.voeux-noel .voeux-inner{flex-direction:column;text-align:center;gap:10px;padding:30px 18px 22px}
+  .voeux-noel .voeux-dessin{flex-basis:auto;width:86px}.voeux-noel .voeux-titre{font-size:1.4rem}.voeux-noel .voeux-texte{font-size:.95rem}}
+.voeux-noel .noel-boule-carte{transform-origin:50% 0;animation:noel-balance-boule 3.8s ease-in-out infinite alternate}.voeux-noel .b2{animation-delay:.9s}.voeux-noel .b3{animation-delay:1.6s}
+/* Chapeau de Père Noël posé sur le logo de l'en-tête */
+html.noel a.brand:has(.brand-logo){position:relative}
+html.noel a.brand:has(.brand-logo)::before{content:"";position:absolute;z-index:3;pointer-events:none;
+  background:url("chapeau-noel.svg") no-repeat center/contain;transform:rotate(-22deg);
+  width:var(--chapeau-l,40px);height:calc(var(--chapeau-l,40px)*.8);left:var(--chapeau-x,-12px);top:var(--chapeau-y,-16px)}
+@media print{html.noel a.brand::before{display:none}}

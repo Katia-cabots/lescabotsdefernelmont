@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-050
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-051
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,7 +10,7 @@
 // Katia ET le Super Admin), l'espace membre (VERSION_SITE interne), et le pied de
 // page de toutes les pages publiques.
 // ==========================================================================
-export const VERSION_SITE = 'V10-050';
+export const VERSION_SITE = 'V10-051';
 
 // V10-006 : interrupteur des bannières "du jour" (anniversaires, fêtes,
 // dates spéciales). false = désactivées partout (admin : bannière par

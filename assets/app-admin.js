@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-050
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-051
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-050";
+} from "./firebase-config.js?v=V10-051";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-050";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-050";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-050";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-050";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-051";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-051";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-051";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-051";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-050";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-051";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-050";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-051";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -213,7 +213,7 @@ onAuthStateChanged(auth, async (user) => {
   if (estHeleneL) {
     document.getElementById('versionTagCoin').textContent = VERSION_SITE;
     document.getElementById('versionTag').textContent = VERSION_SITE;
-    // V10-050 : Maintenance regroupe MDP / Maintenance / Sauvegarde /
+    // V10-051 : Maintenance regroupe MDP / Maintenance / Sauvegarde /
     // Publication ; Statistiques est un sous-onglet de « Contenu du site »,
     // visible seulement ici (jamais pour Katia).
     document.getElementById('tabMaintenanceBtn').classList.remove('hidden');

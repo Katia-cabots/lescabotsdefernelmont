@@ -96,7 +96,6 @@
                      : [['6px', 40, '#D7263D', 11, 0], ['32px', 80, '#F2C14E', 8, 0.7],
                         ['calc(100% - 32px)', 36, '#2F9E5B', 11, 0.5], ['calc(100% - 56px)', 76, '#D7263D', 8, 0.2]];
     boules.forEach(function (b) { boule(b[0], b[1], b[2], b[3], b[4]); });
-    sapin();
     if (!calme) neige();
     document.body.appendChild(zone);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(guirlande, 250); });
