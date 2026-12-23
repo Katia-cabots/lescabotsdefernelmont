@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-038 — 23/12/2026 — Articles des fêtes de fin d'année 2027
+
+- 5 articles aux dates prévues (lundis libres) : 06/12 Saint-Nicolas ; 13/12 neige et verglas ; 20/12 Noël ; 27/12 Nouvel An ; 03/01/2028 bonnes résolutions.
+- Trou dans le programme : rien entre le 01/11 (jalousie) et le 06/12. Les articles 41 à 45 (dont celui sur l'obscurité, annoncé à la fin de l'article jalousie) restent à fournir.
+- Passe anti-tics : également, particulièrement, davantage, constitue et « découvrez » retirés.
+- Tests : 5 articles cachés la veille, visibles le jour même, 360 px sans débordement (10/10).
+
 ## V10-037 — 23/12/2026 — Articles de la rentrée à la Toussaint 2027
 
 - 10 articles : 23/08 rentrée ; 06/09 écoute à l'extérieur (distractions) ; 13/09 attention permanente ; 20/09 refus d'avancer ; 27/09 jeux de balle ; 04/10 accepter les soins ; 11/10 mange tout en promenade ; 18/10 promenades d'automne ; 25/10 Halloween ; 01/11 jalousie.
