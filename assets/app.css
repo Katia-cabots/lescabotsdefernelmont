@@ -1033,3 +1033,15 @@
   text-transform: uppercase; letter-spacing: .04em; color: #C0392B;
 }
 .etiquette-nouveau::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #C0392B; }
+
+/* Statistiques (V10-045) */
+.stats-select{max-width:100%;font-size:16px;min-height:44px;margin:0 0 1rem .5rem}
+.stats-chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:0 0 1.25rem}
+.stats-chiffres div{background:var(--bg-soft,#f6f1ea);border-radius:12px;padding:.8rem 1rem}
+.stats-chiffres strong{display:block;font-size:1.6rem}
+.stats-chiffres span{font-size:.9rem}
+.stats-table{width:100%;border-collapse:collapse;margin:0 0 1.5rem}
+.stats-table th,.stats-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid rgba(0,0,0,.08)}
+.stats-table td:nth-child(2){min-width:9rem}
+.stats-barre{display:inline-block;height:.6rem;width:calc(var(--l) * .5);min-width:.2rem;max-width:6rem;background:currentColor;opacity:.35;border-radius:4px;margin-right:.4rem;vertical-align:middle}
+@media (max-width:700px){.stats-table td:nth-child(2){min-width:0}.stats-barre{display:none}}

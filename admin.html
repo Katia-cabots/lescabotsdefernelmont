@@ -1,4 +1,4 @@
-<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-044 -->
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-045 -->
 <!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,9 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration — Les Cabots de Fernelmont</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-044">
-<link rel="stylesheet" href="assets/style.css?v=V10-044">
-<link rel="stylesheet" href="assets/app.css?v=V10-044">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-045">
+<link rel="stylesheet" href="assets/style.css?v=V10-045">
+<link rel="stylesheet" href="assets/app.css?v=V10-045">
 </head>
 <body class="app-body">
 
@@ -288,8 +288,8 @@
        - smartphone (écran ≤ 600 px) : 900x225 (bandeau 4:1, texte plus lisible). -->
   <div id="banniereParDefautAdmin" class="hidden banniere-onglets">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-044">
-      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-044" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
+      <source media="(max-width: 600px)" srcset="assets/088-banniere-objectif-du-jour-admin-mobile.webp?v=V10-045">
+      <img src="assets/088-banniere-objectif-du-jour-admin.webp?v=V10-045" alt="Objectif du jour : une journée fantastique" width="1600" height="200">
     </picture>
   </div>
 
@@ -320,6 +320,7 @@
     <button class="tab-btn" data-tab="contenu" id="tabContenuBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></svg><span class="tuile-texte">Contenu du site</span></button>
     <button class="tab-btn hidden" data-tab="maintenance" id="tabMaintenanceBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><span class="tuile-texte">Maintenance</span></button>
     <button class="tab-btn hidden" data-tab="motsdepasse" id="tabMotsDePasseBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg><span class="tuile-texte">Mots de passe</span></button>
+    <button class="tab-btn hidden" data-tab="statistiques" id="tabStatsBtn"><svg class="tuile-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" /></svg><span class="tuile-texte">Statistiques</span></button>
   </div>
 
   <div id="panel-cesoir" class="tab-panel">
@@ -814,6 +815,16 @@
     </div>
   </div>
 
+  <div id="panel-statistiques" class="tab-panel hidden">
+    <div class="app-panel">
+      <h2>Statistiques du site</h2>
+      <p style="color:var(--slate); font-size:0.85rem; margin-bottom:14px;">Pages vues comptées sans cookie et sans donnée personnelle. Onglet visible uniquement par vous.</p>
+      <label for="statsPeriode">Période</label>
+      <select id="statsPeriode" class="stats-select"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
+      <div id="statsZone"><div class="empty-state">Chargement…</div></div>
+    </div>
+  </div>
+
   <div id="panel-motsdepasse" class="tab-panel hidden">
     <div class="app-panel">
       <h2><i class="ico ico-key-round" aria-hidden="true"></i> Mots de passe — tous les membres</h2>
@@ -829,13 +840,14 @@
 <div id="modalZone"></div>
 
 <script src="assets/vendor/jspdf-4.2.1.umd.min.js"></script>
-<script src="assets/blog-programme.js?v=V10-044"></script>
-<script src="assets/blog-rendu.js?v=V10-044"></script>
+<script src="assets/blog-programme.js?v=V10-045"></script>
+<script src="assets/blog-rendu.js?v=V10-045"></script>
 <!-- V10-015 : export Excel maison (remplace SheetJS 0.18.5, failles connues) -->
-<script src="assets/vendor/export-xlsx-hla.js?v=V10-044"></script>
+<script src="assets/vendor/export-xlsx-hla.js?v=V10-045"></script>
 <!-- V10-022 : boutons sans onclick (voir assets/actions-securisees.js) -->
-<script src="assets/actions-securisees.js?v=V10-044"></script>
-<script type="module" src="assets/app-admin.js?v=V10-044"></script>
+<script src="assets/actions-securisees.js?v=V10-045"></script>
+<script type="module" src="assets/app-admin.js?v=V10-045"></script>
+<script type="module" src="assets/admin-stats.js?v=V10-045"></script>
 <div id="versionTagCoin" style="position:fixed; bottom:10px; right:14px; font-size:0.72rem; color:var(--slate-light); opacity:0.55; z-index:30; pointer-events:none; background:var(--white); padding:2px 6px; border-radius:4px;"></div>
 </body>
 </html>

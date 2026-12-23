@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-045 — 23/12/2026 — Compteur de pages sans cookie et onglet Statistiques
+
+- Chaque page publique ajoute +1 au compteur du jour (collection `stats_vues`, documents `AAAA-MM-JJ__cle`, champs `n`, `jour`, `cle`). À l'arrivée, +1 aussi pour la provenance (Google, autre moteur, Facebook, Instagram, autre site, accès direct).
+- Aucun cookie, aucun stockage sur l'appareil, ni IP ni identifiant : pas de bandeau de consentement. Code en fin de `assets/nav.js` (appel REST Firestore, sans charger Firebase).
+- Pages non comptées : admin, espace membre, connexion. Pas de comptage en local.
+- Règles : un visiteur peut seulement ajouter +1 ; lecture réservée au super admin (HeleneL).
+- Lecture : admin > onglet Statistiques (visible par le super admin seul), sur 7, 30 ou 90 jours. Rapport mensuel le 5 du mois.
+
 ## V10-044 — 23/12/2026 — Plus de « saut » des textes (Activités, Accueil, Le club, Katia)
 
 - Avant : ces pages montraient d'abord les textes d'origine et toutes les cartes d'activités, puis, quand Firebase répondait, les textes modifiés par Katia et les cartes masquées disparaissaient.
