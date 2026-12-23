@@ -1,4 +1,4 @@
-/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-043 */
+/* Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-044 */
 /* © 2026 Hélène Laruelle. Tous droits réservés. Voir LICENSE.txt. */
 
 /* ==========================================================================
@@ -1437,3 +1437,10 @@ body { background: var(--paper); color: var(--ink); }
 }
 .sous-nav a:hover { transform: translateY(-1px); }
 .sous-nav a.active { background: var(--terracotta, #B9552E); border-color: var(--terracotta, #B9552E); color: #FFFFFF; }
+
+/* V10-044 — Pas de « saut » de contenu : textes modifiables et cartes
+   d'activités masqués (place gardée) le temps de recevoir la bonne version,
+   1,5 s au plus (voir assets/contenu-anticipe.js). */
+.contenu-en-attente [data-contenu-id],
+.contenu-en-attente .activity-card { visibility: hidden; }
+[data-contenu-id], .activity-card { transition: opacity .2s ease; }

@@ -1,12 +1,12 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-043
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-044
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
 // Script de la page partenaires.html.
 // V10-021 : sorti de la page HTML pour que la règle de sécurité (CSP)
 // puisse interdire tout script écrit directement dans les pages.
-  import { db, collection, getDocs } from "./firebase-config.js?v=V10-043";
-  import { lienTelephone } from "./regles-club.js?v=V10-043";
+  import { db, collection, getDocs } from "./firebase-config.js?v=V10-044";
+  import { lienTelephone } from "./regles-club.js?v=V10-044";
   // V10-014 : liens et images acceptés seulement en https (ou images du site).
   const lienSur = u => /^https?:\/\//i.test(u || '') ? u : '';
   const imageSure = u => /^(https:\/\/|assets\/)/i.test(u || '') ? u : '';

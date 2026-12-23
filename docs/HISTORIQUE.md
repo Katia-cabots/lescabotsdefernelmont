@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-044 — 23/12/2026 — Plus de « saut » des textes (Activités, Accueil, Le club, Katia)
+
+- Avant : ces pages montraient d'abord les textes d'origine et toutes les cartes d'activités, puis, quand Firebase répondait, les textes modifiés par Katia et les cartes masquées disparaissaient.
+- `assets/contenu-anticipe.js` (chargé dans <head>) : masque les textes modifiables et les cartes d'activités (la place est gardée), applique dès la lecture de la page la dernière version connue (copie gardée dans le navigateur, uniquement des textes publics), puis montre. Sécurité : tout est montré au plus tard après 1,5 s.
+- `assets/contenu-dynamique.js` : applique la version Firebase, met la copie à jour, renumérote les cartes.
+- Règle d'Hélène, en dur sur tous ses sites : jamais d'affichage provisoire qui change sous les yeux du visiteur.
+- Tests (affichage image par image) : 2e visite, bonne version visible en 0,06 à 0,1 s ; 1re visite avec Firebase à 1 s, zones masquées puis bonne version, sans étape intermédiaire. 4 pages, 375 et 1280 px, sans erreur ni débordement.
+
 ## V10-043 — 23/12/2026 — Page Blog : plus de liste « brute » au chargement
 
 - Avant : la page Blog montrait quelques secondes la liste de secours (simples liens) en attendant Firebase, puis les cartes.
