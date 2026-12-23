@@ -1,5 +1,9 @@
 # Historique des versions
 
+## V10-050 — 23/12/2026 — Noël renforcé
+
+- Noël renforcé : guirlande lumineuse qui clignote, sapin illuminé avec étoile, boules qui se balancent, plus de neige. Sapin et boules sur grand écran seulement (dans les marges, rien ne cache le texte ni les boutons) ; sur téléphone : guirlande, neige et couleurs. Arrêt automatique le 03/01/2027 à 23 h.
+
 ## V10-049 — 23/12/2026 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
 
 - `assets/noel.js` et `assets/noel.css` sur toutes les pages : couleurs de Noël (rouge, vert sapin, or), guirlande fine en haut de l'écran, neige légère dessinée en CSS.
