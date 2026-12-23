@@ -1,0 +1,12 @@
+/* Habillage de Noël (jusqu'au 03/01/2027 23 h, heure belge) : tout est sous html.noel, rien ne change sans la classe. */
+html.noel{--noel-rouge:#A3262E;--noel-vert:#2F6B47;--noel-or:#C9A13B;--brass:#A3262E;--terracotta:#A3262E;--terracotta-fonce:#7F1C23;--brass-light:#C9A13B;--ocre:#C9A13B;--sauge:#2F6B47}
+/* ---- Commun : guirlande en haut de l'écran et neige (aucun effet sur la mise en page) ---- */
+html.noel body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:2147483000;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--noel-rouge) 0 22px,var(--noel-or) 22px 30px,var(--noel-vert) 30px 52px,var(--noel-or) 52px 60px)}
+.noel-neige{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482999}
+.noel-flocon{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(40,40,60,.35);
+  animation-name:noel-chute,noel-balance;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes noel-chute{to{transform:translate3d(0,105vh,0)}}
+@keyframes noel-balance{from{margin-left:-14px}to{margin-left:14px}}
+@media (prefers-reduced-motion: reduce){.noel-neige{display:none}}
+@media print{.noel-neige,html.noel body::before{display:none}}

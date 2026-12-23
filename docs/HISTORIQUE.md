@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-049 — 23/12/2026 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
+
+- `assets/noel.js` et `assets/noel.css` sur toutes les pages : couleurs de Noël (rouge, vert sapin, or), guirlande fine en haut de l'écran, neige légère dessinée en CSS.
+- Arrêt automatique le dimanche 3 janvier 2027 à 23 h, heure belge, sans nouvelle publication. Pas de neige si l'appareil demande moins d'animations.
+- Tests : 320, 375 et 1280 px sans débordement ni erreur ; après la date de fin, couleurs d'origine et aucun flocon.
+
 ## V10-048 — 23/12/2026 — Blog public : filtres au-dessus de la liste
 
 - Admin et Super Admin, onglet Blog > Blog public : recherche dans le titre (sans tenir compte des accents), filtre par statut (non planifiés = brouillons, programmés, en ligne) et par mois de parution, bouton « Effacer les filtres ».
