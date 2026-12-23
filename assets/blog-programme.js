@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-038
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-039
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -78,11 +78,11 @@
     {"fichier": "blog-promenades-automne-chien.html", "date": "2027-10-18", "titre": "Promenades d'automne : profitez-en avec votre chien", "resume": "Préparez vos promenades d'automne avec votre chien, variez les activités olfactives et adaptez vos sorties aux journées plus courtes."},
     {"fichier": "blog-halloween-chien-conseils-securite.html", "date": "2027-10-25", "titre": "Halloween avec votre chien : évitez les frayeurs", "resume": "Préparez Halloween avec votre chien : visiteurs déguisés, chocolats et bruits inhabituels demandent quelques précautions faciles à organiser."},
     {"fichier": "blog-jalousie-chien-autres-animaux.html", "date": "2027-11-01", "titre": "Votre chien peut-il réellement être jaloux ?", "resume": "Votre chien s'interpose lorsque vous caressez un autre animal ? Comprenez ces réactions et organisez des interactions plus sereines."},
-    {"fichier": "blog-saint-nicolas-chien-enfants.html", "date": "2027-12-06", "titre": "Saint-Nicolas : une fête réussie avec votre chien", "resume": "Saint-Nicolas apporte des jouets et des gourmandises. Préparez votre chien à cette journée animée et évitez les accidents domestiques."},
-    {"fichier": "blog-chien-neige-verglas-promenade.html", "date": "2027-12-13", "titre": "Votre chien dans la neige : plaisirs et précautions", "resume": "Neige, verglas et sel de déneigement modifient les promenades hivernales. Protégez les pattes de votre chien et adaptez ses activités."},
-    {"fichier": "blog-noel-chien-repas-sapin-invites.html", "date": "2027-12-20", "titre": "Noël avec votre chien : préparer une fête sereine", "resume": "Préparez Noël avec votre chien : sécurisez le sapin, organisez les repas et aménagez un espace tranquille pendant les visites familiales."},
-    {"fichier": "blog-reveillon-nouvel-an-chien-securite.html", "date": "2027-12-27", "titre": "Nouvel An : aidez votre chien à passer le cap", "resume": "Préparez le réveillon du Nouvel An avec votre chien : bruits, visiteurs et changements d'habitudes demandent une organisation adaptée."},
-    {"fichier": "blog-bonnes-resolutions-education-chien.html", "date": "2028-01-03", "titre": "Nouvelle année : cinq bonnes résolutions avec son chien", "resume": "Commencez l'année avec cinq objectifs éducatifs concrets pour votre chien, des promenades aux apprentissages, en passant par les moments de repos."},
+    {"fichier": "blog-saint-nicolas-chien-enfants.html", "date": "2027-12-06", "titre": "Saint-Nicolas et votre chien : les précautions à prendre", "resume": "Saint-Nicolas apporte des jouets et des gourmandises. Préparez votre chien à cette journée animée et évitez les accidents domestiques."},
+    {"fichier": "blog-chien-neige-verglas-promenade.html", "date": "2027-12-13", "titre": "Chien et neige : comment protéger ses pattes en hiver ?", "resume": "Neige, verglas et sel de déneigement modifient les promenades hivernales. Protégez les pattes de votre chien et adaptez ses activités."},
+    {"fichier": "blog-noel-chien-repas-sapin-invites.html", "date": "2027-12-20", "titre": "Noël avec votre chien : les dangers à éviter", "resume": "Préparez Noël avec votre chien : sécurisez le sapin, organisez les repas et aménagez un espace tranquille pendant les visites familiales."},
+    {"fichier": "blog-reveillon-nouvel-an-chien-securite.html", "date": "2027-12-27", "titre": "Nouvel An : comment rassurer votre chien pendant la fête ?", "resume": "Préparez le réveillon du Nouvel An avec votre chien : bruits, visiteurs et changements d'habitudes demandent une organisation adaptée."},
+    {"fichier": "blog-bonnes-resolutions-education-chien.html", "date": "2028-01-03", "titre": "Éducation canine : 5 bonnes résolutions pour 2028", "resume": "Commencez l'année avec cinq objectifs éducatifs concrets pour votre chien, des promenades aux apprentissages, en passant par les moments de repos."},
   ];
 
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

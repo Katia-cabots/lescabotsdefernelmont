@@ -1,5 +1,9 @@
 # Historique des versions
 
+## V10-039 — 23/12/2026 — Titres des articles des fêtes choisis par Hélène
+
+- 06/12 « Saint-Nicolas et votre chien : les précautions à prendre » ; 13/12 « Chien et neige : comment protéger ses pattes en hiver ? » ; 20/12 « Noël avec votre chien : les dangers à éviter » ; 27/12 « Nouvel An : comment rassurer votre chien pendant la fête ? » ; 03/01/2028 « Éducation canine : 5 bonnes résolutions pour 2028 ». Tous sous 60 caractères. Changés dans la page (titre Google, titre visible, partage, données structurées) et dans le programme.
+
 ## V10-038 — 23/12/2026 — Articles des fêtes de fin d'année 2027
 
 - 5 articles aux dates prévues (lundis libres) : 06/12 Saint-Nicolas ; 13/12 neige et verglas ; 20/12 Noël ; 27/12 Nouvel An ; 03/01/2028 bonnes résolutions.
