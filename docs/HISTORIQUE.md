@@ -1,5 +1,10 @@
 # Historique des versions
 
+## V10-057 — 24/12/2026 — Page Katia en mode Noël
+
+- Photo de Katia au bonnet de Père Noël (fournie par Hélène, `assets/094-katia-noel.webp`, 1000×1000, 40 Ko) à la place du portrait habituel, entière (format carré) sur ordinateur et smartphone.
+- Retour automatique au portrait habituel le 03/01/2027 à 23 h, heure belge, avec le même réglage que la bannière de fin d'année (`fetes-2027.js` / `fetes-2027.css`). Aucun saut d'image au chargement.
+
 ## V10-056 — 24/12/2026 — Référencement : contrôle complet
 
 - Titres pour Google raccourcis sous 60 caractères : accueil, Activités, Partenaires, Contact, Katia. Descriptions sous 155 caractères : accueil, Activités, Blog. Partage (Open Graph, Twitter) mis à jour en même temps.
