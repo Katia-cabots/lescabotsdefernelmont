@@ -1,5 +1,10 @@
 # Historique des versions
 
+## V10-055 — 24/12/2026 — Allègement
+
+- « Photo d'illustration » retiré sous les 5 images de la page Activités et sous l'image de l'article de la Saint-Valentin : la mention est déjà écrite sur la photo, bien lisible sur smartphone.
+- Espace de Katia : la bannière fine « Objectif du jour » est supprimée (ne servait plus), avec ses 4 images (088-banniere-objectif-du-jour-admin…). Les bannières des jours spéciaux, déjà désactivées, restent dans le code.
+
 ## V10-054 — 23/12/2026 — Accès Hexelya (connexion Google du Super Admin)
 
 - Lien discret « Accès Hexelya » sous le bouton de connexion. Première fois : saisir l'identifiant HeleneL et son mot de passe, puis toucher « Accès Hexelya » pour lier le compte Google. Ensuite, le lien seul suffit.

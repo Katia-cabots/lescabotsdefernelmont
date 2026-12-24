@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-054
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-055
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-054";
+} from "./firebase-config.js?v=V10-055";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-054";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-054";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-054";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-054";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-055";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-055";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-055";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-055";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-054";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-055";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-054";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-055";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -240,12 +240,8 @@ onAuthStateChanged(auth, async (user) => {
   // V10-006 : bannières "du jour" (anniversaires, fêtes, dates à nous...)
   // DÉSACTIVÉES. Le code et les images sont conservés : repasser
   // BANNIERES_DU_JOUR_ACTIVES à true dans version.js pour les réactiver.
-  // À la place, une seule bannière par défaut est affichée chaque jour
-  // (#banniereParDefautAdmin, "Objectif du jour : une journée fantastique").
-  // V10-007 : uniquement sur le compte de Katia (Admin), jamais pour le super admin.
-  if (user.email === identifiantVersEmail('Admin')) {
-    document.getElementById('banniereParDefautAdmin')?.classList.remove('hidden');
-  }
+  // V10-055 : la bannière fine « Objectif du jour » de Katia est supprimée
+  // (demande d'Hélène, elle ne servait plus).
   try {
   if (BANNIERES_DU_JOUR_ACTIVES && user.email === identifiantVersEmail('Admin')) {
     const aujourdhui = new Date();
@@ -551,9 +547,8 @@ onAuthStateChanged(auth, async (user) => {
     // l'occasion de retirer leur "hidden".
     const uneBanniereDuJourEstVisible = Array.from(document.querySelectorAll('[id^="banniere"]:not(#banniereParDefautAdmin):not(#banniereILoveYouAdmin)'))
       .some(el => !el.classList.contains('hidden'));
-    if (!uneBanniereDuJourEstVisible) {
-      document.getElementById('banniereParDefautAdmin')?.classList.remove('hidden');
-    }
+    // V10-055 : plus de bannière par défaut quand aucune bannière du jour.
+    void uneBanniereDuJourEstVisible;
   }
   } catch (err) {
     console.error('Erreur dans l\'affichage des bannières du jour (sans impact sur le reste de l\'admin) :', err);
