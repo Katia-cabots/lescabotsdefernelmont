@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-056 — 24/12/2026 — Référencement : contrôle complet
+
+- Titres pour Google raccourcis sous 60 caractères : accueil, Activités, Partenaires, Contact, Katia. Descriptions sous 155 caractères : accueil, Activités, Blog. Partage (Open Graph, Twitter) mis à jour en même temps.
+- Adresse canonique ajoutée sur CGV et Confidentialité.
+- `outils/controle_site.py` : les limites 60/155 et l'adresse canonique sont désormais vérifiées sur toutes les pages indexées (plus seulement le blog). Une page trop longue bloque la publication.
+- Vérifié sans changement : aucun titre ni description en double, un seul H1 par page, langue déclarée, 135 blocs de données structurées valides (fiche du club, articles, fil d'Ariane, FAQ, vidéo), toutes les images ont un texte alternatif, pages privées en « noindex » et hors sitemap, articles futurs absents du sitemap.
+
 ## V10-055 — 24/12/2026 — Allègement
 
 - « Photo d'illustration » retiré sous les 5 images de la page Activités et sous l'image de l'article de la Saint-Valentin : la mention est déjà écrite sur la photo, bien lisible sur smartphone.

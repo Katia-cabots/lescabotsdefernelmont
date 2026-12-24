@@ -35,10 +35,17 @@ for p in glob.glob('*.html'):
 for p in textes:
     for m in re.finditer(r'\son(click|change|input|submit|load|error|keydown|keyup|focus|blur)\s*=\s*\\?["\']', open(p, encoding='utf-8').read()):
         erreurs.append(f'{p} : attribut on{m.group(1)}= interdit (utiliser data-on-{m.group(1)})')
-# 5. Blog : titre pour Google 60 caractères maximum, description 155 maximum (V10-027)
+# 5. Référencement (V10-027, étendu en V10-056 à toutes les pages indexées) :
+#    titre pour Google 60 caractères maximum, description 155 maximum,
+#    adresse canonique présente. Pages en « noindex » et fichier de
+#    validation Google exclus.
 import html as _html
-for p in glob.glob('blog-*.html'):
+for p in glob.glob('*.html'):
     contenu = open(p, encoding='utf-8').read()
+    if 'noindex' in contenu.lower() or p.startswith('google') or p == 'article.html':
+        continue
+    if 'rel="canonical"' not in contenu:
+        erreurs.append(f'{p} : adresse canonique absente')
     t = re.search(r'<title>(.*?)</title>', contenu, re.S)
     d = re.search(r'<meta name="description" content="([^"]*)"', contenu)
     if not t or len(_html.unescape(t.group(1)).strip()) > 60:
