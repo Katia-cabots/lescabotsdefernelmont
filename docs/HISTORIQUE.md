@@ -1,5 +1,10 @@
 # Historique des versions
 
+## V10-061 — 25/12/2026 — Search Console : second compte propriétaire
+
+- Ajout du fichier de validation Google `googleba32b5e5b6a34871.html` : le compte site.helene2406@gmail.com devient aussi propriétaire de la Search Console des Cabots (en plus de helene2406@gmail.com, fichier `googlefc7eedc1f91416d4.html`). Comme pour Lar'Allegria.
+- Ne jamais supprimer ces deux fichiers : sinon le compte concerné perd l'accès.
+
 ## V10-060 — 25/12/2026 — Mots de passe : 10 caractères minimum
 
 - Règle commune aux 3 sites (Cabots, Céline, Lar'Allegria) : tout mot de passe de compte fait au moins 10 caractères (avant : 6, et 8 pour le compte démo Hexelya).
