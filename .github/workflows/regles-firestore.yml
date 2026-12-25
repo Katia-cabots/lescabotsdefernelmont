@@ -23,6 +23,14 @@ jobs:
           echo "::error::Émulateur non démarré : $(tail -c 1500 emu.log | tr '\n' ' ')"; exit 1
       - name: Tests des règles
         run: node regles.test.mjs
+      - name: Contre-épreuve (coffre ouvert à tous les connectés, les tests doivent échouer)
+        run: |
+          python3 - <<'PY'
+          s=open('firestore.rules').read(); i=s.index('match /mots_de_passe/'); j=s.index('allow read: if estSuperAdmin();', i)
+          open('firestore.rules','w').write(s[:j]+'allow read: if estConnecte();'+s[j+len('allow read: if estSuperAdmin();'):])
+          PY
+          if node regles.test.mjs > contre.log 2>&1; then echo "::error::Contre-épreuve : les tests n'ont pas vu la faille"; exit 1; fi
+          grep -c "^ECHEC" contre.log
       - name: Journal de l'émulateur en cas d'échec
         if: failure()
         run: echo "::error::$(tail -c 1500 emu.log | tr '\n' ' ')"
