@@ -66,6 +66,11 @@ const T=[
 ['convention : signature avec une autre empreinte refusée',()=>non(setDoc(doc(kat,'contrat_acceptations/v1'),{versionId:'v1',numero:1,empreinte:'b'.repeat(64),nomRepresentant:'Katia R',qualite:'x',uid:'kat',navigateur:'t',dateAcceptation:serverTimestamp()}))],
 ['convention : le super admin ne signe pas pour le club',()=>non(setDoc(doc(sup,'contrat_acceptations/v1'),{versionId:'v1',numero:1,empreinte:H,nomRepresentant:'Hélène',qualite:'x',uid:'sup',navigateur:'t',dateAcceptation:serverTimestamp()}))],
 ['statistiques : lues par le super admin seul',async()=>{await ok(getDocs(collection(sup,'stats_vues'))); await non(getDocs(collection(kat,'stats_vues')));}],
+['veille admin : date lisible par tous',async()=>{await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'public/activite_admin'),{derniere:serverTimestamp()});}); await ok(getDoc(doc(pub,'public/activite_admin')));}],
+['veille admin : Katia note sa connexion',()=>ok(setDoc(doc(kat,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : un membre ne peut pas la changer',()=>non(setDoc(doc(m1,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : date choisie à la main refusée',()=>non(setDoc(doc(kat,'public/activite_admin'),{derniere:new Date('2030-01-01')}))],
+['veille admin : autre document public refusé',()=>non(getDoc(doc(pub,'public/autre')))],
 ];
 let ko=0; for(const [n,f] of T){ try{ await f(); console.log('OK   ',n);}catch(e){ko++;console.log('ECHEC',n,e.message.slice(0,120)); console.log('::error::'+n);} }
 console.log(ko?'GLOBAL ECHEC '+ko:'GLOBAL OK '+T.length); await env.cleanup(); process.exit(ko?1:0);

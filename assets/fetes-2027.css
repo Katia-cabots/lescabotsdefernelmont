@@ -6,7 +6,7 @@
 @media (max-width:699px){.banniere-fetes{margin:12px auto;padding:0 12px}.banniere-fetes--carte{margin:0 0 14px;padding:0}}
 html.fin-fetes .banniere-fetes{display:none}
 @media print{.banniere-fetes{display:none}}
-/* V10-062 : page Katia, photo de Noël jusqu'au 03/01/2027 23 h, puis retour automatique à la photo habituelle */
+/* V10-063 : page Katia, photo de Noël jusqu'au 03/01/2027 23 h, puis retour automatique à la photo habituelle */
 html:not(.fin-fetes) .portrait-normal{display:none}
 html.fin-fetes .portrait-noel{display:none}
 .portrait-frame img.portrait-photo.portrait-noel{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:center}

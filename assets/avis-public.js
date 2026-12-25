@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-062
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-063
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -9,8 +9,8 @@
 // Seuls les avis visibles sont lisibles (règles Firestore). Tout le texte
 // est échappé avant affichage.
 // ==========================================================================
-import { db, collection, getDocs, query, where, doc, getDoc } from "./firebase-config.js?v=V10-062";
-import { echapper, etoilesHtml, dateCourte, lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT } from "./regles-club.js?v=V10-062";
+import { db, collection, getDocs, query, where, doc, getDoc } from "./firebase-config.js?v=V10-063";
+import { echapper, etoilesHtml, dateCourte, lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT } from "./regles-club.js?v=V10-063";
 
 export async function chargerAvisVisibles() {
   const snap = await getDocs(query(collection(db, 'avis'), where('visible', '==', true)));

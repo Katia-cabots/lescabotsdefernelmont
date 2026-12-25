@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-061
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-063
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -745,6 +745,18 @@ service cloud.firestore {
         && (!('image' in request.resource.data) || (request.resource.data.image is string && request.resource.data.image.size() <= 500))
         && (!('liens' in request.resource.data) || (request.resource.data.liens is list && request.resource.data.liens.size() <= 10));
       allow delete: if estAdmin() && resource.data.page == 'article.html?a=' + slug;
+    }
+
+    // V10-063 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Katia ou du
+    // Super Admin, lisible par tous (une date, rien d'autre) pour la veille GitHub :
+    // sans connexion admin pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
+    match /public/{id} {
+      allow get: if id == 'activite_admin';
+      allow list: if false;
+      allow create, update: if estAdmin() && id == 'activite_admin'
+        && request.resource.data.keys().hasOnly(['derniere'])
+        && request.resource.data.derniere == request.time;
+      allow delete: if false;
     }
 
     // V10-020 — RESTAURATION D'UNE SAUVEGARDE (assets/sauvegarde.js)

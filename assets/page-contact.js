@@ -1,12 +1,12 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-062
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-063
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
 // Script de la page contact.html.
 // V10-021 : sorti de la page HTML pour que la règle de sécurité (CSP)
 // puisse interdire tout script écrit directement dans les pages.
-  import { db, collection, addDoc, serverTimestamp } from "./firebase-config.js?v=V10-062";
-  import { appliquerLienAvisGoogle } from "./avis-public.js?v=V10-062";
+  import { db, collection, addDoc, serverTimestamp } from "./firebase-config.js?v=V10-063";
+  import { appliquerLienAvisGoogle } from "./avis-public.js?v=V10-063";
   appliquerLienAvisGoogle();
 
   // V10-014 : demande de cours d'essai gratuit

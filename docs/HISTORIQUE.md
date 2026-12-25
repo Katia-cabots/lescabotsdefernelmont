@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-063 — Veille : site hors ligne après 6 mois sans connexion admin
+
+- Règle fixe d'Hélène : si ni Katia ni le super admin ne se sont connectés depuis 6 mois, le site est mis hors ligne sur GitHub (GitHub Pages désactivé, rien n'est supprimé). Alerte (ticket GitHub) à 5 mois.
+- Chaque ouverture de l'administration écrit la date dans public/activite_admin (une date, rien d'autre, lisible par tous). Automate mensuel .github/workflows/veille-admin.yml + outils/veille_admin.py (5 cas testés, contre-épreuve faite).
+- La désactivation demande un secret PAGES_TOKEN (jeton du compte Katia-cabots) ; sans lui, l'automate ouvre un ticket et passe au rouge.
+- Règles Firestore : bloc public/activite_admin (5 tests ajoutés).
+
 ## V10-062 — Archivage automatique des membres inactifs
 
 - Règle fixe d'Hélène : un membre (jamais Katia, le super admin ni le compte démo Hexelya) qui ne s'est pas connecté depuis 3 mois est archivé automatiquement à la prochaine ouverture de l'administration. Archivage seulement, aucune suppression.

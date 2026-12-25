@@ -1,0 +1,27 @@
+# Règle fixe d'Hélène : site hors ligne (GitHub Pages désactivé, rien n'est supprimé)
+# si ni l'admin ni le super admin ne se sont connectés depuis 6 mois. Alerte à 5 mois.
+name: Veille connexion admin
+on:
+  schedule:
+    - cron: '23 7 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vérifier la dernière connexion admin
+        env:
+          PROJET: cabots-de-fernelmont-901ee
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+        run: python3 outils/veille_admin.py
+      - name: Garder le dépôt actif (sinon GitHub arrête les tâches mensuelles après 60 jours)
+        if: always()
+        run: |
+          git config user.name "veille-admin"; git config user.email "actions@users.noreply.github.com"
+          git add outils/veille-admin.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Veille connexion admin : vérification mensuelle" && git push)
