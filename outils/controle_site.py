@@ -52,7 +52,7 @@ for p in glob.glob('*.html'):
         erreurs.append(f'{p} : titre pour Google absent ou de plus de 60 caractères')
     if not d or len(_html.unescape(d.group(1))) > 155:
         erreurs.append(f'{p} : description pour Google absente ou de plus de 155 caractères')
-# 6. Vidéos (V10-061) : uploadDate avec date, heure et fuseau horaire
+# 6. Vidéos (V10-062) : uploadDate avec date, heure et fuseau horaire
 #    (ex. 2026-11-23T08:00:00+01:00), sinon Search Console signale une erreur.
 for p in glob.glob('*.html'):
     for m in re.finditer(r'"uploadDate"\s*:\s*"([^"]*)"', open(p, encoding='utf-8').read()):

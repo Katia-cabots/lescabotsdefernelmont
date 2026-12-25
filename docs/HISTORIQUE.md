@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-062 — Archivage automatique des membres inactifs
+
+- Règle fixe d'Hélène : un membre (jamais Katia, le super admin ni le compte démo Hexelya) qui ne s'est pas connecté depuis 3 mois est archivé automatiquement à la prochaine ouverture de l'administration. Archivage seulement, aucune suppression.
+- Dernière trace : la plus récente des dates connues (connexion, activité, inscription, réactivation). Une fiche sans aucune date n'est pas touchée.
+- « Remettre actif » note la date de réactivation, pour que le membre ne soit pas réarchivé aussitôt.
+- Test : outils/test_inactivite.mjs (12 cas, contre-épreuve faite). Règles Firestore inchangées.
+
 ## V10-061 — 25/12/2026 — Search Console : second compte propriétaire
 
 - Ajout du fichier de validation Google `googleba32b5e5b6a34871.html` : le compte site.helene2406@gmail.com devient aussi propriétaire de la Search Console des Cabots (en plus de helene2406@gmail.com, fichier `googlefc7eedc1f91416d4.html`). Comme pour Lar'Allegria.

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-061
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-062
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-061";
+} from "./firebase-config.js?v=V10-062";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-061";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-061";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-061";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-061";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-062";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-062";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-062";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-062";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-061";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-062";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-061";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte, aArchiverPourInactivite } from "./regles-club.js?v=V10-062";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -885,10 +885,22 @@ async function chargerMembres() {
   const snap = await getDocs(query(collection(db, 'membres'), where('role', '==', 'membre')));
   currentMembres = [];
   currentMembresArchives = [];
+  const maintenant = new Date();
+  const aArchiver = [];
   snap.forEach(d => {
     const m = { id: d.id, ...d.data() };
+    // Règle fixe d'Hélène : 3 mois sans connexion = archivage automatique.
+    if (aArchiverPourInactivite(m, maintenant)) {
+      Object.assign(m, { archive: true, archiveAuto: true, dateArchivage: maintenant.toISOString() });
+      aArchiver.push(m.id);
+    }
     if (m.archive) currentMembresArchives.push(m); else currentMembres.push(m);
   });
+  for (const id of aArchiver) {
+    updateDoc(doc(db, 'membres', id), { archive: true, archiveAuto: true, dateArchivage: maintenant.toISOString(),
+      motifArchivage: 'Aucune connexion depuis 3 mois (archivage automatique)' })
+      .catch(err => console.error('Archivage automatique impossible :', id, err));
+  }
   // Classement alphabétique (nom du maître) — se répercute automatiquement
   // sur toutes les listes qui filtrent/affichent currentMembres ensuite
   // (membres, archives, membres par groupe, destinataires RDV/messages,
@@ -1092,7 +1104,7 @@ window.archiverMembre = async (id) => {
 };
 
 window.reactiverMembre = async (id) => {
-  await updateDoc(doc(db, 'membres', id), { archive: false });
+  await updateDoc(doc(db, 'membres', id), { archive: false, archiveAuto: false, dateReactivation: new Date().toISOString() });
   chargerMembres().then(() => { chargerConversations(); chargerAnniversaires(); chargerCotisationsARenouveler(); chargerAbonnementsARenouveler(); chargerVaccinsARappeler(); renderMembresArchives(); });
 };
 
@@ -1107,6 +1119,7 @@ function renderMembresArchives() {
       <div class="data-main">
         <div class="data-title">${escapeHtml(m.nomMaitre)}${nomsChiensActifs(m) ? ' — ' + escapeHtml(nomsChiensActifs(m)) : ''}</div>
         <div class="data-sub">Identifiant : <strong>${escapeHtml(m.identifiant || '—')}</strong></div>
+        ${m.archiveAuto ? `<div class="data-sub">Archivé automatiquement le ${escapeHtml(new Date(m.dateArchivage).toLocaleDateString('fr-BE'))} : aucune connexion depuis 3 mois</div>` : ''}
       </div>
       <div class="data-actions">
         <button class="btn-sm primary" data-on-click="window.reactiverMembre('${m.id}')">Remettre actif</button>
@@ -7318,7 +7331,7 @@ async function chargerAcceptationsConvention() {
   return acc;
 }
 
-// V10-061 : entrée en vigueur programmée et délai de lecture de 15 jours.
+// V10-062 : entrée en vigueur programmée et délai de lecture de 15 jours.
 // Le texte peut contenir la ligne « Date d'entrée en vigueur : JJ/MM/AAAA à
 // HH:MM (heure belge) ». Avant cette date, l'Admin ne voit pas la nouvelle
 // version (la précédente reste en vigueur). La date fait partie du texte,
@@ -7396,7 +7409,7 @@ async function chargerConvention() {
   if (!zoneTexte) return;
   try {
     const [versions, acceptations] = await Promise.all([chargerVersionsConvention(), chargerAcceptationsConvention()]);
-    // V10-061 : version en vigueur = la plus récente dont la date d'entrée
+    // V10-062 : version en vigueur = la plus récente dont la date d'entrée
     // en vigueur est passée. Une version programmée reste invisible pour l'Admin.
     const maintenant = Date.now();
     conventionCourante = versions.find(v => dateEffetConvention(v).getTime() <= maintenant) || null;

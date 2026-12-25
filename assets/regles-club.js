@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-061
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-062
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -7,7 +7,7 @@
 // V10-014 — Règles communes (admin, espace membre, pages publiques)
 // Fonctions sans accès à Firebase : faciles à relire et à tester.
 // ==========================================================================
-import { icone } from "./icones.js?v=V10-061";
+import { icone } from "./icones.js?v=V10-062";
 
 // Lien Google d'avis par défaut (modifiable dans l'admin : parametres/avis).
 export const LIEN_AVIS_GOOGLE_DEFAUT = 'https://g.page/r/CQ6BB7NLu9M0ECE/review';
@@ -145,4 +145,34 @@ export function dateCourte(ts) {
   const ms = ts?.seconds ? ts.seconds * 1000 : (ts instanceof Date ? ts.getTime() : null);
   if (!ms) return '';
   return new Date(ms).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// RÈGLE FIXE D'HÉLÈNE (V10-062, tous ses sites) : un membre (jamais un admin,
+// le super admin ni le compte démo) qui ne s'est pas connecté depuis 3 mois
+// est archivé automatiquement. Archivage seulement, jamais de suppression.
+// Dernière trace = la plus récente des dates connues (connexion, activité,
+// inscription, création, réactivation). Sans aucune date : on ne touche à rien.
+export const INACTIVITE_MOIS = 3;
+export function versMs(v) {
+  if (!v) return 0;
+  if (typeof v === 'number') return v;
+  if (typeof v.toMillis === 'function') return v.toMillis();
+  if (typeof v.seconds === 'number') return v.seconds * 1000;
+  if (v instanceof Date) return v.getTime();
+  const t = Date.parse(v);
+  return isNaN(t) ? 0 : t;
+}
+export function derniereTrace(m) {
+  return Math.max(0, ...['derniereConnexion', 'derniereActivite', 'dateInscription', 'dateCreation', 'dateReactivation']
+    .map(c => versMs(m && m[c])));
+}
+export function limiteInactivite(maintenant = new Date()) {
+  const d = new Date(maintenant.getTime());
+  d.setMonth(d.getMonth() - INACTIVITE_MOIS);
+  return d.getTime();
+}
+export function aArchiverPourInactivite(m, maintenant = new Date()) {
+  if (!m || m.role !== 'membre' || m.archive || estCompteDemo(m)) return false;
+  const trace = derniereTrace(m);
+  return trace > 0 && trace < limiteInactivite(maintenant);
 }
