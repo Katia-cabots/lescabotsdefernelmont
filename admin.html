@@ -1,4 +1,4 @@
-<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-063 -->
+<!-- Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064 -->
 <!-- © 2026 Hélène Laruelle. Tous droits réservés. Ce code ne peut être utilisé, copié ou modifié sans autorisation écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt. Contenu du site sous la responsabilité de Katia Renard (LES BEAUX CABOTS SRL). -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,9 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration — Les Cabots de Fernelmont</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-063">
-<link rel="stylesheet" href="assets/style.css?v=V10-063">
-<link rel="stylesheet" href="assets/app.css?v=V10-063">
+<link rel="stylesheet" href="assets/fonts/polices.css?v=V10-064">
+<link rel="stylesheet" href="assets/style.css?v=V10-064">
+<link rel="stylesheet" href="assets/app.css?v=V10-064">
 </head>
 <body class="app-body">
 
@@ -346,6 +346,29 @@
   </div>
 
   <div id="panel-membres" class="tab-panel hidden">
+    <!-- V10-064 : deux sous-onglets. « Membres » (actifs et archivés) et
+         « Demandes » (toutes les demandes à traiter). Point rouge sur
+         l'onglet Membres et sur « Demandes » quand une demande est nouvelle. -->
+    <div class="sous-onglets" role="tablist" aria-label="Membres">
+      <button class="sous-onglet-btn actif" type="button" role="tab" aria-selected="true" data-sous-onglet="membres-liste" id="sousOngletMembresListeBtn">Membres</button>
+      <button class="sous-onglet-btn" type="button" role="tab" aria-selected="false" data-sous-onglet="membres-demandes" id="sousOngletDemandesBtn">Demandes</button>
+    </div>
+    <div class="sous-panel" id="sous-panel-membres-liste">
+    <div class="app-panel">
+      <div class="section-heading">
+        <h2>Membres</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" id="btnImportMembres">Import groupé</button>
+          <button class="btn-sm primary" id="btnAjouterMembre">+ Ajouter un membre</button>
+        </div>
+      </div>
+      <input type="text" id="rechercheMembre" placeholder="Rechercher un membre (nom, chien)..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D4DAE0; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
+      <div class="data-list" id="listeMembres"><div class="empty-state">...</div></div>
+      <button class="btn-sm" id="btnVoirArchives" style="margin-top:14px;">Voir les membres archivés</button>
+      <div class="data-list" id="listeMembresArchives" style="margin-top:10px; display:none;"></div>
+    </div>
+    </div>
+    <div class="sous-panel hidden" id="sous-panel-membres-demandes">
     <div class="app-panel">
       <h3 class="bloc-titre" id="titreDemandesInfo" style="margin-top:0;"><i class="ico ico-mail" aria-hidden="true"></i> Demandes d'information (page "Nous contacter") <span class="bloc-fleche">▾</span></h3>
       <div class="bloc-contenu" id="blocDemandesInfo">
@@ -389,18 +412,6 @@
         <div class="data-list" id="listeLivreOr"><div class="empty-state">...</div></div>
       </div>
     </div>
-    <div class="app-panel">
-      <div class="section-heading">
-        <h2>Membres</h2>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-sm" id="btnImportMembres">Import groupé</button>
-          <button class="btn-sm primary" id="btnAjouterMembre">+ Ajouter un membre</button>
-        </div>
-      </div>
-      <input type="text" id="rechercheMembre" placeholder="Rechercher un membre (nom, chien)..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D4DAE0; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
-      <div class="data-list" id="listeMembres"><div class="empty-state">...</div></div>
-      <button class="btn-sm" id="btnVoirArchives" style="margin-top:14px;">Voir les membres archivés</button>
-      <div class="data-list" id="listeMembresArchives" style="margin-top:10px; display:none;"></div>
     </div>
   </div>
 
@@ -850,14 +861,14 @@
 <div id="modalZone"></div>
 
 <script src="assets/vendor/jspdf-4.2.1.umd.min.js"></script>
-<script src="assets/blog-programme.js?v=V10-063"></script>
-<script src="assets/blog-rendu.js?v=V10-063"></script>
+<script src="assets/blog-programme.js?v=V10-064"></script>
+<script src="assets/blog-rendu.js?v=V10-064"></script>
 <!-- V10-015 : export Excel maison (remplace SheetJS 0.18.5, failles connues) -->
-<script src="assets/vendor/export-xlsx-hla.js?v=V10-063"></script>
+<script src="assets/vendor/export-xlsx-hla.js?v=V10-064"></script>
 <!-- V10-022 : boutons sans onclick (voir assets/actions-securisees.js) -->
-<script src="assets/actions-securisees.js?v=V10-063"></script>
-<script type="module" src="assets/app-admin.js?v=V10-063"></script>
-<script type="module" src="assets/admin-stats.js?v=V10-063"></script>
+<script src="assets/actions-securisees.js?v=V10-064"></script>
+<script type="module" src="assets/app-admin.js?v=V10-064"></script>
+<script type="module" src="assets/admin-stats.js?v=V10-064"></script>
 <div id="versionTagCoin" style="position:fixed; bottom:10px; right:14px; font-size:0.72rem; color:var(--slate-light); opacity:0.55; z-index:30; pointer-events:none; background:var(--white); padding:2px 6px; border-radius:4px;"></div>
 </body>
 </html>

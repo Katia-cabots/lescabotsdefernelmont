@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-063
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-064
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -747,7 +747,7 @@ service cloud.firestore {
       allow delete: if estAdmin() && resource.data.page == 'article.html?a=' + slug;
     }
 
-    // V10-063 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Katia ou du
+    // V10-064 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Katia ou du
     // Super Admin, lisible par tous (une date, rien d'autre) pour la veille GitHub :
     // sans connexion admin pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
     match /public/{id} {

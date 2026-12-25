@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-063
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -6,7 +6,7 @@
 // V10-021 : sorti de la page HTML pour que la règle de sécurité (CSP)
 // puisse interdire tout script écrit directement dans les pages.
   import { auth, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithEmailAndPassword, onAuthStateChanged, identifiantVersEmail, db, doc, getDocFromServer, collection, getDocs, query, where, updateDoc, enregistrerMotDePasse, sendPasswordResetEmail, saisieVersEmailConnexion, estEmailTechnique }
-    from "./firebase-config.js?v=V10-063";
+    from "./firebase-config.js?v=V10-064";
 
   const form = document.getElementById('loginForm');
   const errorBox = document.getElementById('loginError');

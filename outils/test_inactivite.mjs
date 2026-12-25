@@ -1,4 +1,4 @@
-// Test hors navigateur : archivage automatique après 3 mois sans connexion (V10-063).
+// Test hors navigateur : archivage automatique après 3 mois sans connexion (V10-064).
 // Lancer : node outils/test_inactivite.mjs
 import { aArchiverPourInactivite, derniereTrace } from '../assets/regles-club.js';
 const now = new Date('2027-04-15T10:00:00Z');

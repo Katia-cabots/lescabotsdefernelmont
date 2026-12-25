@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-063
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -7,7 +7,7 @@
 // V10-014 — Règles communes (admin, espace membre, pages publiques)
 // Fonctions sans accès à Firebase : faciles à relire et à tester.
 // ==========================================================================
-import { icone } from "./icones.js?v=V10-063";
+import { icone } from "./icones.js?v=V10-064";
 
 // Lien Google d'avis par défaut (modifiable dans l'admin : parametres/avis).
 export const LIEN_AVIS_GOOGLE_DEFAUT = 'https://g.page/r/CQ6BB7NLu9M0ECE/review';
@@ -147,7 +147,7 @@ export function dateCourte(ts) {
   return new Date(ms).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-// RÈGLE FIXE D'HÉLÈNE (V10-063, tous ses sites) : un membre (jamais un admin,
+// RÈGLE FIXE D'HÉLÈNE (V10-064, tous ses sites) : un membre (jamais un admin,
 // le super admin ni le compte démo) qui ne s'est pas connecté depuis 3 mois
 // est archivé automatiquement. Archivage seulement, jamais de suppression.
 // Dernière trace = la plus récente des dates connues (connexion, activité,
