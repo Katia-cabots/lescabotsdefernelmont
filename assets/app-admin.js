@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-059
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-060
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-059";
+} from "./firebase-config.js?v=V10-060";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-059";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-059";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-059";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-059";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-060";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-060";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-060";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-060";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-059";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-060";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-059";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-060";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -1019,8 +1019,8 @@ function ouvrirModalImportMembres() {
       const parts = ligne.split(';').map(p => p.trim());
       if (parts.length < 3) { erreurs.push(`Ligne ignorée (format incomplet) : "${ligne}"`); continue; }
       const [nomMaitre, identifiantBrut, mdp, nomGroupe] = parts;
-      if (!nomMaitre || !identifiantBrut || !mdp || mdp.length < 6) {
-        erreurs.push(`Ligne ignorée (identifiant/mot de passe invalide, 6 caractères min.) : "${ligne}"`);
+      if (!nomMaitre || !identifiantBrut || !mdp || mdp.length < 10) {
+        erreurs.push(`Ligne ignorée (identifiant/mot de passe invalide, 10 caractères min.) : "${ligne}"`);
         continue;
       }
       if (!identifiantValide(identifiantBrut)) {
@@ -1155,7 +1155,7 @@ function ouvrirModalMembre(membre, prefill) {
         ${!isEdit ? `
         <div class="form-grid">
           <div class="field"><label>Identifiant</label><input id="mm-identifiant" placeholder="ex: Sarah.m"></div>
-          <div class="field"><label>Mot de passe initial</label><input id="mm-mdp" placeholder="min. 6 caractères"></div>
+          <div class="field"><label>Mot de passe initial</label><input id="mm-mdp" placeholder="min. 10 caractères"></div>
         </div>` : `
         <div class="form-grid">
           <div class="field"><label>Identifiant</label><input value="${escapeAttr(membre.identifiant||'')}" disabled style="background:var(--paper-warm);"></div>
@@ -1420,8 +1420,8 @@ function ouvrirModalMembre(membre, prefill) {
     } else {
       let identifiant = document.getElementById('mm-identifiant').value.trim();
       const mdp = document.getElementById('mm-mdp').value;
-      if (!identifiant || !mdp || mdp.length < 6) {
-        alert('Identifiant et mot de passe (6 caractères min.) obligatoires.');
+      if (!identifiant || !mdp || mdp.length < 10) {
+        alert('Identifiant et mot de passe (10 caractères min.) obligatoires.');
         return;
       }
       if (!identifiantValide(identifiant)) { alert(MESSAGE_IDENTIFIANT_INVALIDE); return; }
@@ -6434,11 +6434,11 @@ function ouvrirModalMonCompte(oblige) {
         ${oblige ? `<p style="color:var(--ink);">Pour la sécurité de tous, le club impose de changer son mot de passe chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci de définir un nouveau mot de passe pour continuer.</p>
         <ol style="font-size:0.88rem; color:var(--slate); padding-left:20px; margin-bottom:14px;">
           <li>Entrez votre mot de passe actuel</li>
-          <li>Choisissez un nouveau mot de passe (lettres/chiffres, min. 6 caractères)</li>
+          <li>Choisissez un nouveau mot de passe (lettres/chiffres, min. 10 caractères)</li>
           <li>Confirmez-le puis cliquez sur "Changer mon mot de passe"</li>
         </ol>` : ''}
         <div class="field"><label>Mot de passe actuel</label><input type="password" id="cpt-mdpActuel"></div>
-        <div class="field"><label>Nouveau mot de passe (min. 6 caractères)</label><input type="password" id="cpt-mdpNouveau"></div>
+        <div class="field"><label>Nouveau mot de passe (min. 10 caractères)</label><input type="password" id="cpt-mdpNouveau"></div>
         <div class="field"><label>Confirmer le nouveau mot de passe</label><input type="password" id="cpt-mdpConfirme"></div>
         <div class="modal-actions">
           ${oblige ? '' : '<button class="btn-sm" data-on-click="window.fermerModal()">Annuler</button>'}
@@ -6465,7 +6465,7 @@ function ouvrirModalMonCompte(oblige) {
     const confirme = document.getElementById('cpt-mdpConfirme').value;
 
     if (!actuel || !nouveau) { statutEl.textContent = 'Merci de remplir tous les champs.'; return; }
-    if (nouveau.length < 6) { statutEl.textContent = 'Le nouveau mot de passe doit faire au moins 6 caractères.'; return; }
+    if (nouveau.length < 10) { statutEl.textContent = 'Le nouveau mot de passe doit faire au moins 10 caractères.'; return; }
     if (!motDePasseValide(nouveau)) { statutEl.textContent = MESSAGE_MDP_INVALIDE; return; }
     if (nouveau !== confirme) { statutEl.textContent = 'La confirmation ne correspond pas.'; return; }
 
@@ -6522,7 +6522,7 @@ window.changerMotDePasseMembre = (membreId, identifiant) => {
       <div class="modal-box">
         <h3>Changer le mot de passe de ${escapeHtml(identifiant || 'ce membre')}</h3>
         ${!motDePasseActuel ? '<p style="color:#8A2E2E; font-size:0.85rem;"><i class="ico ico-triangle-alert" aria-hidden="true"></i> Le mot de passe actuel de ce membre n\'est pas connu du système (champ vide) — le changement ne pourra pas fonctionner tant qu\'il n\'est pas renseigné dans le champ "Mot de passe (pour référence)" juste au-dessus, avec la vraie valeur actuelle.</p>' : ''}
-        <div class="field"><label>Nouveau mot de passe (min. 6 caractères)</label><input type="password" id="mdpm-nouveau"></div>
+        <div class="field"><label>Nouveau mot de passe (min. 10 caractères)</label><input type="password" id="mdpm-nouveau"></div>
         <div class="modal-actions">
           <button class="btn-sm" data-on-click="document.getElementById('modalOverlayMdpMembre').remove()">Annuler</button>
           <button class="btn-sm primary" id="mdpm-save" ${!motDePasseActuel ? 'disabled' : ''}>Changer le mot de passe</button>
@@ -6535,7 +6535,7 @@ window.changerMotDePasseMembre = (membreId, identifiant) => {
   document.getElementById('mdpm-save').addEventListener('click', async () => {
     const statutEl = document.getElementById('mdpm-statut');
     const nouveau = document.getElementById('mdpm-nouveau').value;
-    if (!nouveau || nouveau.length < 6) { statutEl.textContent = 'Le nouveau mot de passe doit faire au moins 6 caractères.'; return; }
+    if (!nouveau || nouveau.length < 10) { statutEl.textContent = 'Le nouveau mot de passe doit faire au moins 10 caractères.'; return; }
     if (!motDePasseValide(nouveau)) { statutEl.textContent = MESSAGE_MDP_INVALIDE; return; }
 
     statutEl.textContent = 'Changement en cours...';
@@ -6684,7 +6684,7 @@ document.getElementById('btnCreerCompteDemoHexelya')?.addEventListener('click', 
   // Le Super Admin le tape dans le champ prévu.
   const champMdp = document.getElementById('mdpCompteDemoHexelya');
   const mdp = (champMdp?.value || '').trim();
-  if (mdp.length < 8) { zone.textContent = 'Tapez d\'abord un mot de passe de 8 caractères minimum.'; champMdp?.focus(); return; }
+  if (mdp.length < 10) { zone.textContent = 'Tapez d\'abord un mot de passe de 10 caractères minimum.'; champMdp?.focus(); return; }
   if (!confirm('Créer le compte de démonstration "Hexelya" avec le mot de passe tapé ?')) return;
   btn.disabled = true;
   zone.textContent = 'Création en cours...';
@@ -7318,7 +7318,7 @@ async function chargerAcceptationsConvention() {
   return acc;
 }
 
-// V10-059 : entrée en vigueur programmée et délai de lecture de 15 jours.
+// V10-060 : entrée en vigueur programmée et délai de lecture de 15 jours.
 // Le texte peut contenir la ligne « Date d'entrée en vigueur : JJ/MM/AAAA à
 // HH:MM (heure belge) ». Avant cette date, l'Admin ne voit pas la nouvelle
 // version (la précédente reste en vigueur). La date fait partie du texte,
@@ -7396,7 +7396,7 @@ async function chargerConvention() {
   if (!zoneTexte) return;
   try {
     const [versions, acceptations] = await Promise.all([chargerVersionsConvention(), chargerAcceptationsConvention()]);
-    // V10-059 : version en vigueur = la plus récente dont la date d'entrée
+    // V10-060 : version en vigueur = la plus récente dont la date d'entrée
     // en vigueur est passée. Une version programmée reste invisible pour l'Admin.
     const maintenant = Date.now();
     conventionCourante = versions.find(v => dateEffetConvention(v).getTime() <= maintenant) || null;

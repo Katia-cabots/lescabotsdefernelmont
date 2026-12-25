@@ -25,8 +25,8 @@ Le « Contenu du site » est organisé en 4 sous-onglets, identiques pour l'Admi
 |---|---|---|
 | Rédiger / modifier | Super Admin | Zone « Publier une nouvelle version » (visible pour le Super Admin seul). Mise en forme : `## ` titre, `- ` puce, `**gras**` |
 | Publier | Super Admin | « Publier comme nouvelle version » : crée la version N+1, **définitive** (non modifiable, non supprimable) |
-| Signer | Admin | Depuis la V10-059 : 15 jours après l'entrée en vigueur, avec un bandeau de décompte et une fenêtre de signature que l'on peut fermer (« Plus tard »). Après 15 jours : fenêtre bloquante (nom, qualité, case « J'accepte », « Valider et signer », « Exporter mes données », « Me déconnecter ») |
-| Programmer | Super Admin | Ligne « Date d'entrée en vigueur : JJ/MM/AAAA à HH:MM (heure belge). » dans le texte : la version reste invisible pour l'Admin jusqu'à cette date (V10-059) |
+| Signer | Admin | Depuis la V10-060 : 15 jours après l'entrée en vigueur, avec un bandeau de décompte et une fenêtre de signature que l'on peut fermer (« Plus tard »). Après 15 jours : fenêtre bloquante (nom, qualité, case « J'accepte », « Valider et signer », « Exporter mes données », « Me déconnecter ») |
+| Programmer | Super Admin | Ligne « Date d'entrée en vigueur : JJ/MM/AAAA à HH:MM (heure belge). » dans le texte : la version reste invisible pour l'Admin jusqu'à cette date (V10-060) |
 | Consulter | Admin et Super Admin | Texte en vigueur, statut de signature, « Imprimer / PDF ». La date de signature n'est affichée qu'au Super Admin ; l'Admin voit seulement « Convention signée » (V10-005) |
 | Historique | Super Admin | Toutes les versions, date de publication, signature, empreinte |
 

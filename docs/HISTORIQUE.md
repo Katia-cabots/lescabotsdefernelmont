@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-060 — 25/12/2026 — Mots de passe : 10 caractères minimum
+
+- Règle commune aux 3 sites (Cabots, Céline, Lar'Allegria) : tout mot de passe de compte fait au moins 10 caractères (avant : 6, et 8 pour le compte démo Hexelya).
+- Contrôlé partout où un mot de passe est choisi : création de membre (une par une et en lot), mot de passe initial, changement par le membre, changement par l'admin, changement trimestriel, compte démo Hexelya. Textes d'aide mis à jour.
+- Les mots de passe actuels plus courts restent valables pour se connecter ; la règle s'applique au prochain changement (changement trimestriel du 1er janvier).
+- La phrase de passe des sauvegardes reste à 12 caractères minimum.
+
 ## V10-059 — 25/12/2026 — Convention : 15 jours pour signer, entrée en vigueur programmée
 
 - Délai de lecture de 15 jours (article 12 de la convention V02.03) : après l'entrée en vigueur d'une version, Katia continue d'utiliser le site. Un bandeau en haut de l'admin affiche le décompte (jours, puis heures le dernier jour), la date limite, « Lire la convention » (Contenu du site > Convention d'utilisation) et « Signer » (fenêtre avec « Plus tard »).

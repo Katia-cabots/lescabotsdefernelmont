@@ -1057,7 +1057,7 @@
 .lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--slate);font-size:.85rem;text-decoration:underline;cursor:pointer}
 .lien-discret:hover{color:var(--navy)}
 
-/* V10-059 : bandeau de la convention (délai de lecture de 15 jours) */
+/* V10-060 : bandeau de la convention (délai de lecture de 15 jours) */
 .bandeau-convention { background: #FBEFDA; border: 1px solid #EBCB91; border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; color: #6B4A0C; line-height: 1.5; }
 .bandeau-convention p { margin: 0 0 6px; }
 .bandeau-convention .decompte-convention { white-space: nowrap; }

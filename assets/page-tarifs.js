@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-059
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-060
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -7,8 +7,8 @@
 // puisse interdire tout script écrit directement dans les pages.
   // V10-014 : tarifs lus dans la liste "Services" gérée par Katia dans
   // l'admin (onglet Services). Aucun prix n'est écrit dans cette page.
-  import { db, collection, getDocs } from "./firebase-config.js?v=V10-059";
-  import { echapper } from "./regles-club.js?v=V10-059";
+  import { db, collection, getDocs } from "./firebase-config.js?v=V10-060";
+  import { echapper } from "./regles-club.js?v=V10-060";
 
   const aujourdhui = new Date().toISOString().slice(0, 10);
   const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
