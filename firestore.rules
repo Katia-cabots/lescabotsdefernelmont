@@ -1,4 +1,4 @@
-// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-064
+// Projet Firebase : cabots-de-fernelmont-901ee — Site "Les Cabots de Fernelmont" — V10-065
 // Convention de versionnage des livraisons : VJJ-NNN (JJ = numéro du jour de
 // travail sur ce site, pas la date calendaire ; NNN = numéro de livraison
 // dans cette journée de travail, repart à 001 à chaque nouveau jour de
@@ -34,7 +34,7 @@ service cloud.firestore {
                     && request.resource.data.jour is string
                     && request.resource.data.jour.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
                     && request.resource.data.cle is string
-                    && request.resource.data.cle.matches('^[ps]-[a-z0-9-]{1,90}$')
+                    && request.resource.data.cle.matches('^([ma]-)?[ps]-[a-z0-9-]{1,90}$')
                     && id == request.resource.data.jour + '__' + request.resource.data.cle;
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
                     && request.resource.data.n == resource.data.n + 1;
@@ -747,7 +747,7 @@ service cloud.firestore {
       allow delete: if estAdmin() && resource.data.page == 'article.html?a=' + slug;
     }
 
-    // V10-064 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Katia ou du
+    // V10-065 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de Katia ou du
     // Super Admin, lisible par tous (une date, rien d'autre) pour la veille GitHub :
     // sans connexion admin pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
     match /public/{id} {

@@ -33,14 +33,24 @@ async function charger() {
   const debut = jourBxl(new Date(Date.now() - (jours - 1) * 864e5));
   try {
     const snap = await getDocs(query(collection(db, 'stats_vues'), where('jour', '>=', debut)));
+    // V10-065 : vues séparées par catégorie. Sans préfixe = visiteur ;
+    // « m- » = membre ; « a- » = admin. Les vues du Super Admin ne sont
+    // jamais comptées. Les tableaux détaillés montrent les visiteurs seuls.
     const pages = {}, sources = {}, parJour = {};
+    const parCat = { v: 0, m: 0, a: 0 };
+    const pagesCat = {};
     snap.forEach(d => {
       const { cle, n, jour } = d.data();
       if (typeof cle !== 'string' || typeof n !== 'number') return;
-      if (cle.startsWith('p-')) {
-        const c = cle.slice(2); pages[c] = (pages[c] || 0) + n; parJour[jour] = (parJour[jour] || 0) + n;
-      } else if (cle.startsWith('s-')) {
-        const c = cle.slice(2); sources[c] = (sources[c] || 0) + n;
+      const m = /^(?:([ma])-)?([ps])-(.+)$/.exec(cle);
+      if (!m) return;
+      const cat = m[1] || 'v', type = m[2], c = m[3];
+      if (type === 'p') {
+        parCat[cat] += n;
+        (pagesCat[c] = pagesCat[c] || { v: 0, m: 0, a: 0 })[cat] += n;
+        if (cat === 'v') { pages[c] = (pages[c] || 0) + n; parJour[jour] = (parJour[jour] || 0) + n; }
+      } else if (cat === 'v') {
+        sources[c] = (sources[c] || 0) + n;
       }
     });
     const total = Object.values(pages).reduce((a, b) => a + b, 0);
@@ -50,11 +60,20 @@ async function charger() {
     const la = lp.filter(l => l[0].startsWith('Article : '));
     const ls = tri(sources).map(([c, n]) => [SOURCES[c] || c, n]);
     const lj = Object.keys(parJour).sort().reverse().map(j => [j.split('-').reverse().join('/'), parJour[j]]);
-    zone.innerHTML = `<div class="stats-chiffres"><div><strong>${total}</strong><span>pages vues</span></div><div><strong>${arrivees}</strong><span>arrivées sur le site</span></div><div><strong>${total && arrivees ? (total / arrivees).toFixed(1).replace('.', ',') : '0'}</strong><span>pages par arrivée</span></div></div>` +
-      tableau('Pages les plus vues', lp.slice(0, 25), total) +
+    const tousCat = parCat.v + parCat.m + parCat.a;
+    const lignesCat = Object.entries(pagesCat).sort((x, y) => (y[1].v + y[1].m + y[1].a) - (x[1].v + x[1].m + x[1].a)).slice(0, 25);
+    const tableCat = lignesCat.length
+      ? '<h3>Qui regarde quelle page</h3><table class="stats-table"><thead><tr><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Membres</th><th scope="col">Admin</th></tr></thead><tbody>' +
+        lignesCat.map(([c, o]) => `<tr><td>${esc(nomPage(c))}</td><td>${o.v}</td><td>${o.m}</td><td>${o.a}</td></tr>`).join('') + '</tbody></table>'
+      : '';
+    zone.innerHTML = `<div class="stats-chiffres"><div><strong>${parCat.v}</strong><span>vues de visiteurs (hors membres)</span></div><div><strong>${parCat.m}</strong><span>vues de membres</span></div><div><strong>${parCat.a}</strong><span>vues de l'admin</span></div><div><strong>${tousCat ? Math.round(parCat.v / tousCat * 100) : 0}&nbsp;%</strong><span>part des visiteurs</span></div></div>` +
+      `<div class="stats-chiffres"><div><strong>${arrivees}</strong><span>arrivées de visiteurs</span></div><div><strong>${total && arrivees ? (total / arrivees).toFixed(1).replace('.', ',') : '0'}</strong><span>pages par arrivée</span></div></div>` +
+      '<p class="muted">Vos propres vues (Super Admin) ne sont pas comptées. Un membre ou l\'admin est reconnu sur les appareils où il s\'est déjà connecté ; ailleurs, il compte comme visiteur. Les vues d\'avant le 25/12/2026 sont toutes comptées comme visiteurs.</p>' +
+      tableau('Pages les plus vues par les visiteurs', lp.slice(0, 25), total) +
       tableau("D'où viennent les visiteurs", ls, arrivees) +
-      tableau('Articles du blog les plus lus', la.slice(0, 15), total) +
-      tableau('Vues par jour', lj, total);
+      tableau('Articles du blog les plus lus par les visiteurs', la.slice(0, 15), total) +
+      tableau('Vues de visiteurs par jour', lj, total) +
+      tableCat;
   } catch (e) {
     zone.innerHTML = '<p class="muted">Statistiques indisponibles pour le moment.</p>';
   }

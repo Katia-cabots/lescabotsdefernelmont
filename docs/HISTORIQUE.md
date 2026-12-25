@@ -1,5 +1,13 @@
 # Historique des versions
 
+## V10-065 — 25/12/2026 — Statistiques : visiteurs, membres, admin
+
+- Les vues sont séparées par catégorie, sans aucun nom : visiteur (hors membres), membre, admin. Les vues du Super Admin ne sont plus comptées du tout.
+- Fonctionnement : à la connexion, l'espace membre ou l'admin note seulement la catégorie dans le navigateur (localStorage « cabots_stats_categorie » : m, a ou x). Le compteur (assets/nav.js) ajoute alors un préfixe à la clé (« m-… », « a-… ») ou ne compte rien (x). Rien n'est écrit pour un visiteur.
+- Écran Contenu du site > Statistiques : chiffres par catégorie, part des visiteurs, tableaux détaillés sur les visiteurs seuls, tableau « Qui regarde quelle page ».
+- Limite : la catégorie dépend de l'appareil. Un membre sur un appareil où il ne s'est jamais connecté compte comme visiteur. Les vues d'avant le 25/12/2026 sont toutes comptées comme visiteurs.
+- Règles Firestore : la clé accepte le préfixe « m- » ou « a- ». Politique de confidentialité (article 8) complétée.
+
 ## V10-064 — 25/12/2026 — Onglet Membres : sous-onglets « Membres » et « Demandes »
 
 - L'onglet Membres de l'admin a deux sous-onglets : « Membres » (liste, recherche, ajout, import groupé, membres archivés) et « Demandes » (demandes d'information, cours d'essai, avis des membres, demandes de suppression de compte, livre d'or).

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-065
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -13,7 +13,7 @@
 // Un bandeau le rappelle tant que le dernier article paru n'est pas publié.
 // Aucune connexion à Google depuis le site : tout reste manuel et gratuit.
 // ==========================================================================
-import { db, doc, getDoc, setDoc, serverTimestamp, collection, getDocs } from "./firebase-config.js?v=V10-064";
+import { db, doc, getDoc, setDoc, serverTimestamp, collection, getDocs } from "./firebase-config.js?v=V10-065";
 
 const URL_SITE = 'https://katia-cabots.github.io/lescabotsdefernelmont/';
 const LIEN_FICHE = 'https://business.google.com/';

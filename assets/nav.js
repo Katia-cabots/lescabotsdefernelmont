@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-065
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -21,6 +21,11 @@
 // la provenance (Google, Facebook, direct…) à l'arrivée sur le site.
 // Rien n'est écrit sur l'appareil du visiteur (ni cookie, ni stockage
 // local), aucune adresse IP ni identifiant n'est enregistré.
+// V10-065 : sur un appareil où quelqu'un s'est déjà connecté, l'espace
+// membre ou l'admin a noté sa seule catégorie (localStorage
+// « cabots_stats_categorie » : m = membre, a = admin, x = Super Admin).
+// Les vues sont alors comptées à part (clés « m-… », « a-… ») ; celles du
+// Super Admin ne sont jamais comptées. Sans catégorie : visiteur.
 // Collection Firestore "stats_vues" : documents « AAAA-MM-JJ__cle »,
 // champs n, jour, cle. Lecture réservée au super admin.
 // =====================================================================
@@ -37,6 +42,10 @@
     }
     page = page.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 85);
     if (!page || /^(admin|espace-membre|connexion|corps-mail-invitation)$/.test(page)) return;
+    var cat = '';
+    try { cat = localStorage.getItem('cabots_stats_categorie') || ''; } catch (e) {}
+    if (cat === 'x') return;
+    var prefixe = (cat === 'm' || cat === 'a') ? cat + '-' : '';
     var cles = ['p-' + page];
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
@@ -49,6 +58,7 @@
         : 'autre-site';
       cles.push('s-' + src);
     }
+    cles = cles.map(function (c) { return prefixe + c; });
     var d = new Date();
     var jour = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Brussels' }).format(d);
     var base = 'projects/' + PROJET + '/databases/(default)/documents/stats_vues/';

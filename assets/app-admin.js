@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-065
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-064";
+} from "./firebase-config.js?v=V10-065";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-064";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-064";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-064";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-064";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-065";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-065";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-065";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-065";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-064";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-065";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte, aArchiverPourInactivite } from "./regles-club.js?v=V10-064";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte, aArchiverPourInactivite } from "./regles-club.js?v=V10-065";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -192,6 +192,10 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   document.getElementById('adminNom').textContent = mDoc.data().nomMaitre || 'Katia';
+  // V10-065 : catégorie pour les statistiques de pages (voir assets/nav.js).
+  // Aucune donnée personnelle : « x » = Super Admin (vues jamais comptées),
+  // « a » = Admin.
+  try { localStorage.setItem('cabots_stats_categorie', mDoc.data().identifiant === 'HeleneL' ? 'x' : 'a'); } catch (e) {}
 
   // Changement de mot de passe trimestriel obligatoire (1er janvier, avril,
   // juillet, octobre) — pour Katia ET le Super Admin, sans exception.
@@ -205,7 +209,7 @@ onAuthStateChanged(auth, async (user) => {
   // Dernière activité : mise à jour à chaque ouverture de page admin,
   // même quand la session était déjà ouverte depuis avant.
   updateDoc(doc(db, 'membres', user.uid), { derniereActivite: new Date().toISOString() }).catch(() => {});
-  // V10-064 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+  // V10-065 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
   setDoc(doc(db, 'public', 'activite_admin'), { derniere: serverTimestamp() }).catch(() => {});
 
   // Numéro de version : visible UNIQUEMENT pour le Super Admin — invisible
@@ -7031,7 +7035,7 @@ let etatsPointRougeMembres = { demandesInfo: false, livreOr: false, suppression:
 function majPointRougeMembres() {
   const actif = etatsPointRougeMembres.demandesInfo || etatsPointRougeMembres.livreOr || etatsPointRougeMembres.suppression || etatsPointRougeMembres.essai;
   document.getElementById('tabMembresBtn')?.classList.toggle('has-unread', actif);
-  // V10-064 : le même point rouge sur le sous-onglet « Demandes ».
+  // V10-065 : le même point rouge sur le sous-onglet « Demandes ».
   document.getElementById('sousOngletDemandesBtn')?.classList.toggle('has-unread', actif);
 }
 
@@ -7335,7 +7339,7 @@ async function chargerAcceptationsConvention() {
   return acc;
 }
 
-// V10-064 : entrée en vigueur programmée et délai de lecture de 15 jours.
+// V10-065 : entrée en vigueur programmée et délai de lecture de 15 jours.
 // Le texte peut contenir la ligne « Date d'entrée en vigueur : JJ/MM/AAAA à
 // HH:MM (heure belge) ». Avant cette date, l'Admin ne voit pas la nouvelle
 // version (la précédente reste en vigueur). La date fait partie du texte,
@@ -7413,7 +7417,7 @@ async function chargerConvention() {
   if (!zoneTexte) return;
   try {
     const [versions, acceptations] = await Promise.all([chargerVersionsConvention(), chargerAcceptationsConvention()]);
-    // V10-064 : version en vigueur = la plus récente dont la date d'entrée
+    // V10-065 : version en vigueur = la plus récente dont la date d'entrée
     // en vigueur est passée. Une version programmée reste invisible pour l'Admin.
     const maintenant = Date.now();
     conventionCourante = versions.find(v => dateEffetConvention(v).getTime() <= maintenant) || null;

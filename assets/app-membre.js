@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-064
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-065
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -9,11 +9,11 @@ import {
   doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, onSnapshot,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, identifiantVersEmail, enregistrerMotDePasse,
   verifyBeforeUpdateEmail, estEmailTechnique
-} from "./firebase-config.js?v=V10-064";
-import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-064";
-import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-064";
+} from "./firebase-config.js?v=V10-065";
+import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-065";
+import { BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-065";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, prenomInitiale, doitDemanderAvis,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-064";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, AVIS_TEXTE_MIN, AVIS_TEXTE_MAX, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-065";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -122,6 +122,9 @@ onAuthStateChanged(auth, async (user) => {
   }
   membreUid = user.uid;
   membreData = mDoc.data();
+  // V10-065 : catégorie « membre » pour les statistiques de pages (voir
+  // assets/nav.js), sans écraser celle d'un Admin ou du Super Admin.
+  try { if (!/^[ax]$/.test(localStorage.getItem('cabots_stats_categorie') || '')) localStorage.setItem('cabots_stats_categorie', 'm'); } catch (e) {}
   setTimeout(afficherEtatEmailConnexion, 0); // V10-006 : état de l'adresse e-mail de connexion
   activerBlocsRepliables();
 
