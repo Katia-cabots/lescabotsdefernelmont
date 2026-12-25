@@ -1,5 +1,12 @@
 # Historique des versions
 
+## V10-059 — 25/12/2026 — Convention : 15 jours pour signer, entrée en vigueur programmée
+
+- Délai de lecture de 15 jours (article 12 de la convention V02.03) : après l'entrée en vigueur d'une version, Katia continue d'utiliser le site. Un bandeau en haut de l'admin affiche le décompte (jours, puis heures le dernier jour), la date limite, « Lire la convention » (Contenu du site > Convention d'utilisation) et « Signer » (fenêtre avec « Plus tard »).
+- Après 15 jours sans signature : fenêtre de signature bloquante, avec « Me déconnecter » et « Exporter mes données ».
+- Entrée en vigueur programmée : si le texte contient la ligne « Date d'entrée en vigueur : JJ/MM/AAAA à HH:MM (heure belge). », la version reste invisible pour Katia jusqu'à cette date. Le Super Admin la voit « programmée ». La date fait partie du texte, donc de son empreinte SHA-256. Règles Firestore inchangées.
+- Testé (faux Firebase, 360 px et 1280 px) : version programmée invisible, 14 jours restants, dernières heures, délai dépassé (bloquant + export), version signée, vue Super Admin.
+
 ## V10-058 — 25/12/2026 — Vidéo : date de mise en ligne pour Google
 
 - Search Console signalait 2 problèmes non critiques sur la vidéo de l'article « Éducation positive » : fuseau horaire manquant et valeur incorrecte pour `uploadDate`.

@@ -1,4 +1,4 @@
-// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-058
+// Projet : Les Cabots de Fernelmont (cabots-de-fernelmont-901ee) — V10-059
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // Ce code ne peut être utilisé, copié ou modifié sans autorisation
 // écrite d'Hélène Laruelle — voir LICENSE.txt à la racine du dépôt.
@@ -10,19 +10,19 @@ import {
   collection, collectionGroup, addDoc, getDocs, query, where,
   serverTimestamp, identifiantVersEmail, runTransaction,
   enregistrerMotDePasse, deleteField
-} from "./firebase-config.js?v=V10-058";
+} from "./firebase-config.js?v=V10-059";
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-058";
-import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-058";
-import { initialiserGoogleBusiness } from "./google-business.js?v=V10-058";
-import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-058";
+import { VERSION_SITE, BANNIERES_DU_JOUR_ACTIVES } from "./version.js?v=V10-059";
+import { initialiserSauvegarde } from "./sauvegarde.js?v=V10-059";
+import { initialiserGoogleBusiness } from "./google-business.js?v=V10-059";
+import { initialiserBlogPublic, verifierStockArticles } from "./blog-public-admin.js?v=V10-059";
 import { getAuth as getAuthSecondary, createUserWithEmailAndPassword, signOut as signOutSecondary,
   signInWithEmailAndPassword as signInSecondary, updatePassword as updatePasswordSecondary,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, inMemoryPersistence }
   from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
-import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-058";
+import { meteoActuelle, meteoPour, alerteMeteo, iconeCode } from "./meteo.js?v=V10-059";
 import { estCompteDemo, estEnEssai, champsManquantsEssai, ficheEssaiComplete, normaliserTelephoneBelge,
-  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-058";
+  lienHttpsValide, LIEN_AVIS_GOOGLE_DEFAUT, etoilesHtml, dateCourte } from "./regles-club.js?v=V10-059";
 
 // Ajoute automatiquement une croix de fermeture en haut à droite de chaque
 // fenêtre modale qui s'ouvre (en plus du bouton "Fermer/Annuler" existant en
@@ -7318,6 +7318,70 @@ async function chargerAcceptationsConvention() {
   return acc;
 }
 
+// V10-059 : entrée en vigueur programmée et délai de lecture de 15 jours.
+// Le texte peut contenir la ligne « Date d'entrée en vigueur : JJ/MM/AAAA à
+// HH:MM (heure belge) ». Avant cette date, l'Admin ne voit pas la nouvelle
+// version (la précédente reste en vigueur). La date fait partie du texte,
+// donc de son empreinte SHA-256 : elle ne peut pas être changée après coup.
+// Ensuite, l'Admin a 15 jours pour lire et signer (bandeau avec décompte) ;
+// après, la fenêtre de signature devient bloquante (article 12).
+const CONVENTION_DELAI_JOURS = 15;
+let conventionMinuteur = null;
+function heureBelgeVersDate(a, mo, j, h, mi) {
+  // Essaie +01:00 (hiver) puis +02:00 (été) : garde celle qui donne la bonne heure à Bruxelles.
+  for (const decalage of ['+01:00', '+02:00']) {
+    const d = new Date(`${a}-${mo}-${j}T${h}:${mi}:00${decalage}`);
+    const hb = new Intl.DateTimeFormat('fr-BE', { timeZone: 'Europe/Brussels', hour: '2-digit', hourCycle: 'h23' }).format(d);
+    if (Number(hb) === Number(h)) return d;
+  }
+  return new Date(`${a}-${mo}-${j}T${h}:${mi}:00+01:00`);
+}
+function dateEffetConvention(v) {
+  const m = /Date d'entrée en vigueur\s*:\s*(\d{2})\/(\d{2})\/(\d{4}) à (\d{2})[:h](\d{2})/.exec(String(v?.texte || '').replace(/[’]/g, "'"));
+  if (m) return heureBelgeVersDate(m[3], m[2], m[1], m[4], m[5]);
+  const d = v?.datePublication?.toDate ? v.datePublication.toDate() : null;
+  return d || new Date(0);
+}
+function limiteSignatureConvention(v) {
+  return new Date(dateEffetConvention(v).getTime() + CONVENTION_DELAI_JOURS * 86400000);
+}
+function decompteConvention(limite) {
+  const reste = limite.getTime() - Date.now();
+  if (reste <= 0) return null;
+  if (reste < 86400000) { const h = Math.max(1, Math.ceil(reste / 3600000)); return h + (h > 1 ? ' heures' : ' heure'); }
+  const j = Math.ceil(reste / 86400000);
+  return j + (j > 1 ? ' jours' : ' jour');
+}
+function dateCourteConvention(d) {
+  return d.toLocaleString('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function ouvrirOngletConvention() {
+  document.getElementById('tabContenuBtn')?.click();
+  document.getElementById('sousOngletConventionBtn')?.click();
+}
+function afficherBandeauConvention(limite) {
+  let b = document.getElementById('bandeauConvention');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'bandeauConvention';
+    b.className = 'bandeau-convention';
+    const zone = document.querySelector('main') || document.body;
+    zone.insertBefore(b, zone.firstChild);
+  }
+  const maj = () => {
+    const reste = decompteConvention(limite);
+    if (!reste) { clearInterval(conventionMinuteur); b.remove(); ouvrirSignatureConvention(true); return; }
+    b.innerHTML = `<p><strong>Nouvelle convention d'utilisation (version ${conventionCourante.numero}) : il vous reste <span class="decompte-convention">${escapeHtml(reste)}</span> pour la lire et la signer</strong> (jusqu'au ${escapeHtml(dateCourteConvention(limite))}).</p>
+      <p>Vous continuez à utiliser le site normalement. Lisez-la à votre rythme dans Contenu du site &gt; Convention d'utilisation ; le bouton « Imprimer / PDF » permet aussi de l'imprimer ou de l'enregistrer.</p>
+      <div class="bandeau-convention-actions"><button class="btn-sm" type="button" id="bandeauConvLire">Lire la convention</button><button class="btn-sm primary" type="button" id="bandeauConvSigner">Signer</button></div>`;
+    document.getElementById('bandeauConvLire').addEventListener('click', ouvrirOngletConvention);
+    document.getElementById('bandeauConvSigner').addEventListener('click', () => ouvrirSignatureConvention(false));
+  };
+  maj();
+  clearInterval(conventionMinuteur);
+  conventionMinuteur = setInterval(maj, 60000);
+}
+
 function dateConvention(ts) {
   const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : null);
   return d ? d.toLocaleString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
@@ -7332,12 +7396,17 @@ async function chargerConvention() {
   if (!zoneTexte) return;
   try {
     const [versions, acceptations] = await Promise.all([chargerVersionsConvention(), chargerAcceptationsConvention()]);
-    conventionCourante = versions[0] || null;
+    // V10-059 : version en vigueur = la plus récente dont la date d'entrée
+    // en vigueur est passée. Une version programmée reste invisible pour l'Admin.
+    const maintenant = Date.now();
+    conventionCourante = versions.find(v => dateEffetConvention(v).getTime() <= maintenant) || null;
+    const programmee = versions.find(v => dateEffetConvention(v).getTime() > maintenant) || null;
     acceptationCourante = conventionCourante ? (acceptations[conventionCourante.id] || null) : null;
 
     if (!conventionCourante) {
+      if (superAdminActif && programmee) zoneStatut.innerHTML = `<span class="badge badge-warn">Version ${programmee.numero} programmée : entrée en vigueur le ${escapeHtml(dateCourteConvention(dateEffetConvention(programmee)))}</span>`;
       zoneTexte.innerHTML = '<div class="empty-state">Aucune convention publiée pour l\'instant.</div>';
-      zoneStatut.innerHTML = '';
+      if (!(superAdminActif && programmee)) zoneStatut.innerHTML = '';
     } else {
       zoneTexte.innerHTML = conventionEnHtml(conventionCourante.texte);
       // V10-005 : le détail (date, nom) n'est affiché qu'au Super Admin.
@@ -7348,7 +7417,8 @@ async function chargerConvention() {
           : `<span class="badge badge-ok"><i class="ico ico-circle-check" aria-hidden="true"></i> Convention signée (version ${conventionCourante.numero})</span>`)
         : (superAdminActif
           ? `<span class="badge badge-warn">Version ${conventionCourante.numero} publiée le ${dateConvention(conventionCourante.datePublication)} — en attente de signature</span>`
-          : `<span class="badge badge-warn">Version ${conventionCourante.numero} — à signer</span>`);
+          : `<span class="badge badge-warn">Version ${conventionCourante.numero} — à signer${(() => { const r = decompteConvention(limiteSignatureConvention(conventionCourante)); return r ? ` (il reste ${escapeHtml(r)}, jusqu'au ${escapeHtml(dateCourteConvention(limiteSignatureConvention(conventionCourante)))})` : ''; })()}</span>`);
+      if (superAdminActif && programmee) zoneStatut.innerHTML += ` <span class="badge badge-warn">Version ${programmee.numero} programmée : entrée en vigueur le ${escapeHtml(dateCourteConvention(dateEffetConvention(programmee)))}</span>`;
     }
     document.getElementById('btnSignerConvention')?.classList.toggle('hidden', superAdminActif || !conventionCourante || !!acceptationCourante);
 
@@ -7366,7 +7436,7 @@ async function chargerConvention() {
         : versions.map(v => {
           const a = acceptations[v.id];
           return `<div class="data-row"><div class="data-main">
-            <div class="data-title">Version ${v.numero} — publiée le ${dateConvention(v.datePublication)}</div>
+            <div class="data-title">Version ${v.numero} — publiée le ${dateConvention(v.datePublication)}, en vigueur le ${escapeHtml(dateCourteConvention(dateEffetConvention(v)))}</div>
             <div class="data-sub">${a ? `Signée le ${dateConvention(a.dateAcceptation)} par ${escapeHtml(a.nomRepresentant)} (${escapeHtml(a.qualite || '')})` : 'Pas encore signée'}</div>
             <div class="data-sub" style="font-family:monospace; font-size:0.75rem;">Empreinte : ${escapeHtml(v.empreinte || '')}</div>
           </div></div>`;
@@ -7386,7 +7456,11 @@ document.getElementById('btnPublierConvention')?.addEventListener('click', async
   const versions = await chargerVersionsConvention();
   const numero = (versions[0]?.numero || 0) + 1;
   if (versions[0] && versions[0].texte === texte) { statut.textContent = 'Le texte est identique à la version en vigueur : rien à publier.'; return; }
-  if (!confirm(`Publier la version ${numero} de la convention ? Elle sera définitive et l'administratrice devra la signer à sa prochaine connexion.`)) return;
+  const effet = dateEffetConvention({ texte });
+  const programme = effet.getTime() > Date.now();
+  if (!confirm(programme
+    ? `Publier la version ${numero} de la convention, avec entrée en vigueur le ${dateCourteConvention(effet)} ? Elle sera définitive. L'administratrice la verra à cette date et aura ensuite ${CONVENTION_DELAI_JOURS} jours pour la signer.`
+    : `Publier la version ${numero} de la convention ? Elle sera définitive. L'administratrice aura ${CONVENTION_DELAI_JOURS} jours pour la signer.`)) return;
   const btn = document.getElementById('btnPublierConvention');
   btn.disabled = true;
   try {
@@ -7394,7 +7468,7 @@ document.getElementById('btnPublierConvention')?.addEventListener('click', async
     await setDoc(doc(db, 'contrat_versions', 'v' + numero), {
       numero, texte, empreinte, datePublication: serverTimestamp()
     });
-    statut.textContent = `Version ${numero} publiée`;
+    statut.textContent = programme ? `Version ${numero} publiée, entrée en vigueur le ${dateCourteConvention(effet)}` : `Version ${numero} publiée`;
     await chargerConvention();
   } catch (err) {
     statut.textContent = 'Publication impossible : ' + (err.message || err);
@@ -7431,7 +7505,7 @@ function ouvrirSignatureConvention(bloquante) {
     <div class="modal-overlay convention-modale" id="modalOverlayConvention" data-bloquante="${bloquante ? '1' : '0'}">
       <div class="modal-box" style="max-width:720px;">
         <h3><i class="ico ico-pen-line" aria-hidden="true"></i> Convention d'utilisation du site — version ${conventionCourante.numero}</h3>
-        <p style="color:var(--slate); font-size:0.85rem;">Merci de lire la convention ci-dessous et de la valider pour continuer à utiliser l'administration du site.</p>
+        <p style="color:var(--slate); font-size:0.85rem;">${bloquante ? `Le délai de lecture de ${CONVENTION_DELAI_JOURS} jours est écoulé. Merci de lire la convention ci-dessous et de la signer pour continuer à utiliser l'administration du site. Vous pouvez aussi télécharger dès maintenant une copie de toutes vos données avec le bouton « Exporter mes données ».` : 'Prenez le temps de lire la convention. Vous pouvez fermer cette fenêtre et la signer plus tard, avant la fin du délai.'}</p>
         <div class="convention-texte">${conventionEnHtml(conventionCourante.texte)}</div>
         <div class="form-grid" style="margin-top:14px;">
           <div class="field"><label>Nom et prénom</label><input id="cv-nom" value="${escapeAttr(nomParDefaut)}" maxlength="120" autocomplete="name"></div>
@@ -7439,7 +7513,7 @@ function ouvrirSignatureConvention(bloquante) {
         </div>
         <label class="membre-check-row" style="border:1px solid #E3E7EB;"><input type="checkbox" id="cv-accord"><span>J'ai lu la convention et je l'accepte au nom de LES BEAUX CABOTS SRL.</span></label>
         <div class="modal-actions">
-          ${bloquante ? '<button class="btn-sm" type="button" id="cv-deconnexion">Me déconnecter</button>' : '<button class="btn-sm" type="button" id="cv-fermer">Plus tard</button>'}
+          ${bloquante ? '<button class="btn-sm" type="button" id="cv-deconnexion">Me déconnecter</button><button class="btn-sm" type="button" id="cv-exporter">Exporter mes données</button>' : '<button class="btn-sm" type="button" id="cv-fermer">Plus tard</button>'}
           <button class="btn-sm primary" type="button" id="cv-signer">Valider et signer</button>
         </div>
         <p id="cv-statut" style="font-size:0.85rem; color:var(--slate); margin-top:8px;"></p>
@@ -7447,6 +7521,7 @@ function ouvrirSignatureConvention(bloquante) {
     </div>`;
   document.body.insertAdjacentHTML('beforeend', html);
   document.getElementById('cv-deconnexion')?.addEventListener('click', () => signOut(auth).then(() => window.location.href = 'connexion.html'));
+  document.getElementById('cv-exporter')?.addEventListener('click', () => document.getElementById('btnExporterDonneesClub')?.click());
   document.getElementById('cv-fermer')?.addEventListener('click', () => document.getElementById('modalOverlayConvention')?.remove());
   document.getElementById('cv-signer').addEventListener('click', async () => {
     const statut = document.getElementById('cv-statut');
@@ -7473,6 +7548,8 @@ function ouvrirSignatureConvention(bloquante) {
         dateAcceptation: serverTimestamp()
       });
       statut.textContent = 'Merci, la convention est signée';
+      clearInterval(conventionMinuteur);
+      document.getElementById('bandeauConvention')?.remove();
       setTimeout(() => { document.getElementById('modalOverlayConvention')?.remove(); chargerConvention(); }, 1200);
     } catch (err) {
       btn.disabled = false;
@@ -7489,7 +7566,13 @@ async function verifierConventionASigner() {
   if (superAdminActif) return;
   try {
     await chargerConvention();
-    if (conventionCourante && !acceptationCourante) ouvrirSignatureConvention(true);
+    if (conventionCourante && !acceptationCourante) {
+      if (decompteConvention(limiteSignatureConvention(conventionCourante))) afficherBandeauConvention(limiteSignatureConvention(conventionCourante));
+      else ouvrirSignatureConvention(true);
+    } else if (!window.__conventionVeille) {
+      // Page restée ouverte : contrôle toutes les 5 minutes qu'une version programmée n'est pas entrée en vigueur.
+      window.__conventionVeille = setInterval(() => { if (!document.getElementById('bandeauConvention') && !document.getElementById('modalOverlayConvention')) verifierConventionASigner(); }, 300000);
+    }
   } catch (err) {
     console.error('Vérification de la convention impossible :', err);
   }
