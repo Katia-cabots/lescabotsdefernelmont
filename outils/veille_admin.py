@@ -37,6 +37,20 @@ def etat(texte, derniere):
         json.dump({'derniereVerification': maintenant.strftime('%Y-%m-%d'), 'derniereConnexionAdmin': derniere, 'etat': texte}, f, ensure_ascii=False, indent=1)
     print(texte)
 
+def controle_jeton():
+    """Vérifie, sans rien modifier, que PAGES_TOKEN est présent et accepté par GitHub pour ce dépôt."""
+    if not PAGES:
+        print('::warning::Secret PAGES_TOKEN absent : la mise hors ligne après 6 mois ne pourra pas se faire.')
+        return False
+    code, _ = gh('GET', f'/repos/{REPO}/pages', PAGES)
+    if code == 200:
+        print('Jeton PAGES_TOKEN reconnu par GitHub pour ce dépôt (accès Pages).')
+        return True
+    print(f'::warning::Jeton PAGES_TOKEN refusé ({code}) : vérifier le dépôt choisi et les droits Pages + Administration.')
+    return False
+
+JETON_OK = controle_jeton()
+
 url = f'https://firestore.googleapis.com/v1/projects/{PROJET}/databases/(default)/documents/public/activite_admin'
 try:
     with urllib.request.urlopen(url, timeout=30) as r:

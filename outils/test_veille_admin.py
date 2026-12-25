@@ -30,4 +30,5 @@ c,a=run(160); t('5 mois : alerte', c==0 and ('POST','https://api.github.com/repo
 c,a=run(200); t('6 mois sans jeton : échec + ticket', c==1 and not any(m=='DELETE' for m,_ in a))
 c,a=run(200,'x'); t('6 mois avec jeton : Pages désactivé', c==0 and ('DELETE','https://api.github.com/repos/o/r/pages') in a)
 c,a=run(None); t('aucune trace : rien', c==0 and not a)
-print('GLOBAL', ok, '/5')
+c,a=run(30,'x'); t('actif avec jeton : contrôle du jeton seulement', c==0 and a==[('GET','https://api.github.com/repos/o/r/pages')])
+print('GLOBAL', ok, '/6')
