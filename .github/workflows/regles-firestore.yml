@@ -1,0 +1,28 @@
+# Les Cabots de Fernelmont : tests automatiques des règles Firestore (émulateur, aucune vraie donnée).
+name: Règles Firestore
+on:
+  push:
+    paths: ['firestore.rules', 'outils/regles/**', '.github/workflows/regles-firestore.yml']
+  workflow_dispatch:
+jobs:
+  regles:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: outils/regles } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: Démarrer l'émulateur Firestore
+        run: |
+          cp ../../firestore.rules firestore.rules
+          nohup npx firebase emulators:start --only firestore --project demo-cabots > emu.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080 && exit 0; sleep 2; done
+          echo "::error::Émulateur non démarré : $(tail -c 1500 emu.log | tr '\n' ' ')"; exit 1
+      - name: Tests des règles
+        run: node regles.test.mjs
+      - name: Journal de l'émulateur en cas d'échec
+        if: failure()
+        run: echo "::error::$(tail -c 1500 emu.log | tr '\n' ' ')"
