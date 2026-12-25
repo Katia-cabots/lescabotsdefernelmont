@@ -52,6 +52,12 @@ for p in glob.glob('*.html'):
         erreurs.append(f'{p} : titre pour Google absent ou de plus de 60 caractères')
     if not d or len(_html.unescape(d.group(1))) > 155:
         erreurs.append(f'{p} : description pour Google absente ou de plus de 155 caractères')
+# 6. Vidéos (V10-058) : uploadDate avec date, heure et fuseau horaire
+#    (ex. 2026-11-23T08:00:00+01:00), sinon Search Console signale une erreur.
+for p in glob.glob('*.html'):
+    for m in re.finditer(r'"uploadDate"\s*:\s*"([^"]*)"', open(p, encoding='utf-8').read()):
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)', m.group(1)):
+            erreurs.append(f'{p} : uploadDate « {m.group(1)} » sans heure ni fuseau horaire')
 # Logo HL d'Hélène (lien vers hexelya.web.app) obligatoire sur toutes les pages publiques — règle « en dur ».
 PAGES_PRIVEES = {'admin.html', 'super.html', 'membre.html', 'espace-membre.html', 'corps-mail-invitation.html'}
 for p in sorted(glob.glob('*.html') + glob.glob('blog/*.html')):

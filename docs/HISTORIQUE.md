@@ -1,5 +1,11 @@
 # Historique des versions
 
+## V10-058 — 25/12/2026 — Vidéo : date de mise en ligne pour Google
+
+- Search Console signalait 2 problèmes non critiques sur la vidéo de l'article « Éducation positive » : fuseau horaire manquant et valeur incorrecte pour `uploadDate`.
+- `uploadDate` passe de « 2026-11-23 » à « 2026-11-23T08:00:00+01:00 » (date, heure et fuseau horaire). Seule vidéo du site.
+- `outils/controle_site.py` vérifie désormais ce format sur toutes les vidéos.
+
 ## V10-057 — 24/12/2026 — Page Katia en mode Noël
 
 - Photo de Katia au bonnet de Père Noël (fournie par Hélène, `assets/094-katia-noel.webp`, 1000×1000, 40 Ko) à la place du portrait habituel, entière (format carré) sur ordinateur et smartphone.
